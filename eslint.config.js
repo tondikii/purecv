@@ -21,7 +21,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ['eslint.config.js', 'tailwind.config.ts', 'vite.config.ts'],
+    files: ['eslint.config.js', 'tailwind.config.ts', 'vite.config.ts', 'playwright.config.ts'],
     languageOptions: {
       parserOptions: {
         projectService: false,
