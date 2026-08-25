@@ -17,9 +17,10 @@ const empty: ResumeData = {
 describe('templates/types', () => {
   it('formatDateRange', () => {
     expect(formatDateRange('', '')).toBe('')
-    expect(formatDateRange('2021-06', '')).toBe('2021-06 – Present')
-    expect(formatDateRange('', '2024-02')).toBe('2024-02')
-    expect(formatDateRange('2021-06', '2024-02')).toBe('2021-06 – 2024-02')
+    expect(formatDateRange('2021-06', '')).toBe('Jun 2021 – Present')
+    expect(formatDateRange('', '2024-02')).toBe('Feb 2024')
+    expect(formatDateRange('2021-06', '2024-02')).toBe('Jun 2021 – Feb 2024')
+    expect(formatDateRange('2021-06-14', '2021-08-02')).toBe('14 Jun 2021 – 2 Aug 2021')
   })
   it('hasContent false for empty, true when has data', () => {
     expect(hasContent(empty)).toBe(false)

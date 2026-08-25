@@ -13,20 +13,20 @@ export function Select({ label, error, id, className = '', children, ...props }:
 
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={inputId} className="text-sm font-medium text-gray-900">
+      <label htmlFor={inputId} className="text-sm font-medium text-neutral-900">
         {label}
       </label>
       <select
         id={inputId}
         aria-invalid={!!error}
         aria-describedby={errorId}
-        className={`rounded border border-gray-300 bg-white px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 disabled:opacity-50 ${className}`}
+        className={`w-full cursor-pointer rounded-sm border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 transition-colors hover:border-neutral-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-1 disabled:opacity-50 ${className}`}
         {...props}
       >
         {children}
       </select>
       {error && (
-        <p id={errorId} className="text-xs text-red-600" role="alert">
+        <p id={errorId} className="text-xs text-red-700" role="alert">
           {error}
         </p>
       )}

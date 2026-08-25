@@ -1,3 +1,4 @@
+import { formatIsoDate } from '../lib/date'
 import type { ResumeData } from '../types/resume'
 
 export type TemplateProps = {
@@ -6,9 +7,9 @@ export type TemplateProps = {
 
 export function formatDateRange(start: string, end: string): string {
   if (!start && !end) return ''
-  if (!start) return end
-  if (!end) return `${start} – Present`
-  return `${start} – ${end}`
+  if (!start) return formatIsoDate(end)
+  if (!end) return `${formatIsoDate(start)} – Present`
+  return `${formatIsoDate(start)} – ${formatIsoDate(end)}`
 }
 
 export function hasContent(data: ResumeData): boolean {

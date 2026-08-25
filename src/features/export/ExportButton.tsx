@@ -55,7 +55,7 @@ export function ExportButton() {
 
   return (
     <Button
-      variant="accent"
+      variant="primary"
       onClick={handleExport}
       disabled={!isReady || isGenerating}
       aria-label="Export PDF"

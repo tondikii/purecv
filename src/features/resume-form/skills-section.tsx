@@ -1,8 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { Plus } from 'lucide-react'
 
 import { Button } from '../../components/ui/button'
 import { Input } from '../../components/ui/input'
 import { Section } from '../../components/ui/section'
+import { TagInput } from '../../components/ui/tag-input'
 import { useResumeStore } from '../../stores/resumeStore'
 import { useUiStore } from '../../stores/uiStore'
 import type { ResumeData } from '../../types/resume'
@@ -10,7 +12,7 @@ import type { ResumeData } from '../../types/resume'
 type Skill = ResumeData['skills'][number]
 
 function SkillGroup({ category, skills }: { category: string; skills: Skill[] }) {
-  const [draft, setDraft] = useState('')
+  const [catDraft, setCatDraft] = useState(category)
   const addSkill = useResumeStore((s) => s.addSkill)
   const updateSkill = useResumeStore((s) => s.updateSkill)
   const removeSkill = useResumeStore((s) => s.removeSkill)
@@ -18,83 +20,83 @@ function SkillGroup({ category, skills }: { category: string; skills: Skill[] })
   const templateId = useUiStore((s) => s.templateId)
   const showLevel = templateId === 'modern'
 
-  const commitDraft = () => {
-    const parts = draft
-      .split(/[,;\n]+/)
-      .map((p) => p.trim())
-      .filter(Boolean)
-    if (parts.length === 0) return
-    parts.forEach((p) => addSkill(p, category))
-    setDraft('')
+  useEffect(() => {
+    setCatDraft(category)
+  }, [category])
+
+  const commitCategory = () => {
+    const next = catDraft.trim()
+    if (next !== category) renameCategory(category, next)
+    setCatDraft(next)
+  }
+
+  const applyNames = (names: string[]) => {
+    const existing = new Set(skills.map((s) => s.name))
+    const next = new Set(names)
+    // remove dropped named skills (empty-name skills stay as stable group anchors)
+    skills.filter((s) => s.name && !next.has(s.name)).forEach((s) => removeSkill(s.id))
+    // add new skills
+    names.filter((n) => !existing.has(n)).forEach((n) => addSkill(n, category))
   }
 
   return (
-    <div className="rounded border border-gray-200 bg-white p-3">
-      <div className="flex items-center gap-2">
+    <div className="rounded-sm border border-neutral-200 p-3">
+      <div className="mb-2 flex items-center justify-between gap-2">
         <Input
-          label="Category"
-          value={category}
-          onChange={(e) => renameCategory(category, e.target.value)}
-          placeholder="Frameworks"
-          className="max-w-[200px]"
+          label="Category (optional)"
+          value={catDraft}
+          onChange={(e) => setCatDraft(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault()
+              ;(e.target as HTMLInputElement).blur()
+            }
+          }}
+          onBlur={commitCategory}
+          placeholder="e.g. Frameworks"
+          className="max-w-[220px]"
         />
-        <span className="mt-1 text-xs text-gray-500">({skills.length})</span>
+        <span className="mt-1 shrink-0 text-xs text-neutral-400">
+          {skills.length} {skills.length === 1 ? 'skill' : 'skills'}
+        </span>
       </div>
 
-      <div className="mt-2 flex flex-wrap gap-2">
-        {skills.map((sk) =>
-          !sk.name ? null : (
-            <span
-              key={sk.id}
-              className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-2.5 py-1 text-xs font-medium text-teal-900"
-            >
-              {sk.name}
-              {showLevel && (
+      <TagInput
+        label="Skills"
+        tags={skills.map((s) => s.name).filter(Boolean)}
+        onChange={applyNames}
+        placeholder="Spring Boot, React — press Enter or comma"
+      />
+
+      {showLevel && skills.length > 0 && (
+        <div className="mt-2 rounded-sm bg-neutral-50 p-2">
+          <p className="mb-1.5 text-xs font-medium text-neutral-500">
+            Levels (used by Modern template)
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {skills.map((sk) => (
+              <span
+                key={sk.id}
+                className="inline-flex items-center gap-1.5 rounded-sm border border-neutral-200 bg-white px-2 py-1 text-xs text-neutral-700"
+              >
+                {sk.name || '(untitled)'}
                 <select
                   aria-label={`Level for ${sk.name || 'skill'}`}
                   value={sk.level}
                   onChange={(e) => updateSkill(sk.id, { level: Number(e.target.value) })}
-                  className="rounded border-0 bg-transparent text-[10px] text-teal-700 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal-600"
+                  className="cursor-pointer rounded-sm border-0 bg-transparent font-medium text-neutral-900 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-neutral-900"
                 >
                   {[1, 2, 3, 4, 5].map((n) => (
                     <option key={n} value={n}>
-                      {n}
+                      {n}/5
                     </option>
                   ))}
                 </select>
-              )}
-              <button
-                type="button"
-                onClick={() => removeSkill(sk.id)}
-                aria-label={`Remove ${sk.name || 'skill'}`}
-                className="flex h-4 w-4 items-center justify-center rounded-full text-teal-900/50 hover:bg-teal-100 hover:text-teal-900 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal-600"
-              >
-                ×
-              </button>
-            </span>
-          ),
-        )}
-      </div>
-
-      <div className="mt-2 flex items-center gap-2">
-        <Input
-          label="Add skills"
-          value={draft}
-          onChange={(e) => setDraft(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') {
-              e.preventDefault()
-              commitDraft()
-            }
-          }}
-          onBlur={commitDraft}
-          placeholder="Spring Boot, React, Node.js — press Enter or comma"
-          className="flex-1"
-        />
-        <Button variant="secondary" size="sm" className="mt-1" onClick={commitDraft}>
-          Add
-        </Button>
-      </div>
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   )
 }
@@ -114,8 +116,8 @@ export function SkillsSection() {
   return (
     <Section title="Skills">
       {groups.size === 0 && (
-        <p className="mb-3 text-sm text-gray-500">
-          Group your skills like <span className="font-medium">Frameworks</span> or{' '}
+        <p className="mb-3 text-sm text-neutral-500">
+          Group skills like <span className="font-medium">Frameworks</span> or{' '}
           <span className="font-medium">Databases</span> — type a few and press Enter.
         </p>
       )}
@@ -130,6 +132,7 @@ export function SkillsSection() {
         }}
         className="mt-3"
       >
+        <Plus className="mr-1 h-4 w-4" />
         Add category
       </Button>
     </Section>

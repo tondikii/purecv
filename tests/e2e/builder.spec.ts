@@ -29,8 +29,8 @@ test('template picker switches preview', async ({ page }) => {
   await page.goto('/builder')
   // add a skill via badge input to differentiate templates
   await page.getByRole('button', { name: 'Add category' }).click()
-  await page.getByLabel('Add skills').fill('Test Skill')
-  await page.getByLabel('Add skills').press('Enter')
+  await page.getByLabel('Skills').fill('Test Skill')
+  await page.getByLabel('Skills').press('Enter')
   // pick Modern - should show skill bar progressbar
   await page.getByRole('radio', { name: /Modern/ }).click()
   await expect(page.getByRole('radio', { name: /Modern/ })).toHaveAttribute('aria-checked', 'true')

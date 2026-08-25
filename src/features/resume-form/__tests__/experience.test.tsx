@@ -89,12 +89,13 @@ describe('ExperienceSection', () => {
     expect(document.activeElement).toBe(screen.getByLabelText('Achievement 2'))
   })
 
-  it('dates use month input type', () => {
+  it('renders a custom (non-native) date picker', async () => {
     useResumeStore.getState().addExperience()
     render(<ExperienceSection />)
-    const start = screen.getByLabelText('Start date') as HTMLInputElement
-    const end = screen.getByLabelText('End date') as HTMLInputElement
-    expect(start.type).toBe('month')
-    expect(end.type).toBe('month')
+    // native month input must not be used
+    expect(document.querySelector('input[type="month"]')).toBeNull()
+    // two trigger buttons showing "Select date"
+    const triggers = screen.getAllByRole('button', { name: /Select date/i })
+    expect(triggers).toHaveLength(2)
   })
 })

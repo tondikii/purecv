@@ -1,6 +1,9 @@
 import { nanoid } from 'nanoid'
+import { Plus, Trash2 } from 'lucide-react'
 
+import { AutoGrowTextarea } from '../../components/ui/auto-grow-textarea'
 import { Button } from '../../components/ui/button'
+import { DateField } from '../../components/ui/date-field'
 import { Input } from '../../components/ui/input'
 import { Section } from '../../components/ui/section'
 import { useResumeStore } from '../../stores/resumeStore'
@@ -26,84 +29,96 @@ export function ExperienceSection() {
   return (
     <Section title="Experience">
       {experience.length === 0 ? (
-        <p className="mb-3 text-sm text-gray-500">
+        <p className="mb-3 text-sm text-neutral-500">
           Nothing here yet. Add your most recent role — you can reorder them later.
         </p>
       ) : null}
 
-      <div className="space-y-6">
+      <div className="space-y-4">
         {experience.map((exp) => (
-          <div key={exp.id} className="rounded border border-gray-200 p-4">
+          <div key={exp.id} className="rounded-sm border border-neutral-200 p-4">
             <div className="mb-3 flex items-center justify-between">
-              <h3 className="text-sm font-semibold">Role</h3>
+              <h3 className="text-sm font-semibold text-neutral-900">
+                {exp.role || 'Untitled role'}
+              </h3>
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={() => removeExperience(exp.id)}
                 aria-label="Remove experience"
+                className="text-neutral-400 hover:text-red-700"
               >
+                <Trash2 className="mr-1 h-3.5 w-3.5" />
                 Remove
               </Button>
             </div>
+
             <div className="grid gap-3">
-              <Input
-                label="Role"
-                id={`exp-${exp.id}-role`}
-                value={exp.role}
-                onChange={(e) => updateExperience(exp.id, { role: e.target.value })}
-                placeholder="Product Marketing Manager"
-              />
-              <Input
-                label="Company"
-                value={exp.company}
-                onChange={(e) => updateExperience(exp.id, { company: e.target.value })}
-                placeholder="Northstar Labs"
-              />
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid gap-3 sm:grid-cols-2">
                 <Input
-                  label="Start date"
-                  type="month"
-                  value={exp.startDate}
-                  onChange={(e) => updateExperience(exp.id, { startDate: e.target.value })}
+                  label="Role"
+                  id={`exp-${exp.id}-role`}
+                  value={exp.role}
+                  onChange={(e) => updateExperience(exp.id, { role: e.target.value })}
+                  placeholder="Product Marketing Manager"
                 />
                 <Input
+                  label="Company"
+                  value={exp.company}
+                  onChange={(e) => updateExperience(exp.id, { company: e.target.value })}
+                  placeholder="Northstar Labs"
+                />
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                <DateField
+                  label="Start date"
+                  value={exp.startDate}
+                  onChange={(iso) => updateExperience(exp.id, { startDate: iso })}
+                />
+                <DateField
                   label="End date"
-                  type="month"
                   value={exp.endDate}
-                  onChange={(e) => updateExperience(exp.id, { endDate: e.target.value })}
+                  onChange={(iso) => updateExperience(exp.id, { endDate: iso })}
                 />
               </div>
 
               <div>
-                <p className="mb-1 text-sm font-medium text-gray-900">Achievements</p>
+                <div className="mb-2 flex items-center justify-between">
+                  <p className="text-sm font-medium text-neutral-900">Achievements</p>
+                  <span className="text-xs text-neutral-400">
+                    {exp.bullets.length} {exp.bullets.length === 1 ? 'item' : 'items'}
+                  </span>
+                </div>
                 <div className="space-y-2">
                   {exp.bullets.map((bullet, idx) => (
-                    <div key={idx} className="flex gap-2">
-                      <Input
-                        label={`Achievement ${idx + 1}`}
+                    <div key={idx} className="group flex w-full items-start gap-2">
+                      <span
+                        aria-hidden
+                        className="mt-[13px] h-1.5 w-1.5 shrink-0 rounded-full bg-neutral-400"
+                      />
+                      <AutoGrowTextarea
+                        aria-label={`Achievement ${idx + 1}`}
                         id={`exp-${exp.id}-bullet-${idx}`}
                         value={bullet}
                         onChange={(e) => updateBullet(exp.id, idx, e.target.value)}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter') {
-                            e.preventDefault()
-                            addBullet(exp.id)
-                            requestAnimationFrame(() => {
-                              document.getElementById(`exp-${exp.id}-bullet-${idx + 1}`)?.focus()
-                            })
-                          }
+                        onEnter={() => {
+                          addBullet(exp.id)
+                          requestAnimationFrame(() => {
+                            document.getElementById(`exp-${exp.id}-bullet-${idx + 1}`)?.focus()
+                          })
                         }}
                         placeholder="Grew newsletter open rate by 22%"
                         className="flex-1"
                       />
-                      <Button
-                        variant="ghost"
-                        size="sm"
+                      <button
+                        type="button"
                         onClick={() => removeBullet(exp.id, idx)}
-                        aria-label="Remove bullet"
+                        aria-label={`Remove achievement ${idx + 1}`}
+                        className="mt-1 flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-sm text-neutral-300 opacity-0 transition-all hover:bg-red-50 hover:text-red-700 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 group-hover:opacity-100"
                       >
-                        ×
-                      </Button>
+                        <Trash2 className="h-4 w-4" />
+                      </button>
                     </div>
                   ))}
                 </div>
@@ -113,7 +128,8 @@ export function ExperienceSection() {
                   className="mt-2"
                   onClick={() => addBullet(exp.id)}
                 >
-                  Add bullet
+                  <Plus className="mr-1 h-3.5 w-3.5" />
+                  Add achievement
                 </Button>
               </div>
             </div>
@@ -122,6 +138,7 @@ export function ExperienceSection() {
       </div>
 
       <Button onClick={handleAdd} className="mt-4">
+        <Plus className="mr-1 h-4 w-4" />
         Add experience
       </Button>
     </Section>

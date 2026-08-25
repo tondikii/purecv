@@ -2,9 +2,11 @@ import { z } from 'zod'
 
 const templateIdSchema = z.enum(['ats-clean', 'modern', 'minimal'])
 
-const isoDateSchema = z.string().refine((v) => v === '' || /^\d{4}-\d{2}$/.test(v), {
-  message: 'Date must be YYYY-MM or empty',
-})
+const isoDateSchema = z
+  .string()
+  .refine((v) => v === '' || /^\d{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?$/.test(v), {
+    message: 'Date must be YYYY-MM or YYYY-MM-DD, or empty',
+  })
 
 const personalInfoSchema = z.object({
   name: z.string(),

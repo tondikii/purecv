@@ -1,7 +1,7 @@
 import type { ButtonHTMLAttributes } from 'react'
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: 'primary' | 'secondary' | 'ghost' | 'accent'
+  variant?: 'primary' | 'secondary' | 'ghost' | 'danger'
   size?: 'sm' | 'md' | 'lg'
 }
 
@@ -12,12 +12,13 @@ export function Button({
   ...props
 }: ButtonProps) {
   const base =
-    'inline-flex cursor-pointer items-center justify-center rounded-md font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none'
+    'inline-flex cursor-pointer select-none items-center justify-center rounded-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 active:translate-y-px disabled:opacity-50 disabled:pointer-events-none'
   const variants = {
-    primary: 'bg-teal-700 text-white hover:bg-teal-800 focus-visible:ring-teal-600',
-    secondary: 'bg-teal-50 text-teal-800 hover:bg-teal-100 focus-visible:ring-teal-600',
-    ghost: 'text-gray-700 hover:bg-gray-100 focus-visible:ring-teal-600',
-    accent: 'bg-orange-700 text-white hover:bg-orange-800 focus-visible:ring-orange-600',
+    primary: 'bg-neutral-900 text-white hover:bg-neutral-700',
+    secondary:
+      'border border-neutral-300 bg-white text-neutral-900 hover:border-neutral-500 hover:bg-neutral-50',
+    ghost: 'text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900',
+    danger: 'text-red-700 hover:bg-red-50',
   }
   const sizes = {
     sm: 'px-3 py-1.5 text-sm',

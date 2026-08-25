@@ -26,11 +26,13 @@ function PreviewPane() {
   if (!hasAny) {
     return (
       <div>
-        <div className="rounded-lg border border-dashed border-teal-300 bg-white p-10 text-center">
-          <p className="text-sm text-gray-500">Your preview will appear here as you type.</p>
-          <p className="mt-1 text-xs text-gray-400">Start with your name and most recent role.</p>
+        <div className="rounded-lg border border-dashed border-neutral-300 bg-white p-10 text-center">
+          <p className="text-sm text-neutral-500">Your preview will appear here as you type.</p>
+          <p className="mt-1 text-xs text-neutral-400">
+            Start with your name and most recent role.
+          </p>
         </div>
-        <p className="mt-3 text-center text-xs text-gray-400">
+        <p className="mt-3 text-center text-xs text-neutral-400">
           Preview updates as you type — no save button needed.
         </p>
       </div>
@@ -49,7 +51,7 @@ function PreviewPane() {
     <div className="flex flex-col items-center gap-3">
       {/* Fixed A4 paper (210×297mm) */}
       <div className="shrink-0 shadow-md">{content}</div>
-      <p className="text-center text-xs text-gray-400">
+      <p className="text-center text-xs text-neutral-400">
         A4 preview · updates as you type — no save button needed
       </p>
     </div>
@@ -83,7 +85,7 @@ export function Builder() {
           type="button"
           onClick={() => setPreviewTab('form')}
           aria-selected={previewTab === 'form'}
-          className={`flex-1 cursor-pointer py-3 text-sm font-medium ${previewTab === 'form' ? 'border-b-2 border-teal-700 text-teal-800' : 'text-gray-500'}`}
+          className={`flex-1 cursor-pointer py-3 text-sm font-medium ${previewTab === 'form' ? 'border-b-2 border-neutral-900 text-neutral-900' : 'text-neutral-500'}`}
         >
           Form
         </button>
@@ -91,7 +93,7 @@ export function Builder() {
           type="button"
           onClick={() => setPreviewTab('preview')}
           aria-selected={previewTab === 'preview'}
-          className={`flex-1 cursor-pointer py-3 text-sm font-medium ${previewTab === 'preview' ? 'border-b-2 border-teal-700 text-teal-800' : 'text-gray-500'}`}
+          className={`flex-1 cursor-pointer py-3 text-sm font-medium ${previewTab === 'preview' ? 'border-b-2 border-neutral-900 text-neutral-900' : 'text-neutral-500'}`}
         >
           Preview
         </button>
@@ -100,14 +102,14 @@ export function Builder() {
       <div className="flex flex-col md:flex-row">
         {/* Sidebar form — scrolls */}
         <div
-          className={`${previewTab === 'preview' ? 'hidden md:block' : 'block'} w-full border-r border-gray-200 bg-teal-50/40 p-4 md:w-[480px] md:overflow-y-auto md:p-6`}
+          className={`${previewTab === 'preview' ? 'hidden md:block' : 'block'} w-full border-r border-gray-200 bg-neutral-100/60 p-4 md:w-[480px] md:overflow-y-auto md:p-6`}
           style={{ minHeight: 'calc(100vh - 3rem)' }}
         >
           <div className="space-y-4">
             <div className="rounded-lg border border-gray-200 bg-white p-4">
               <h2 className="mb-3 text-sm font-semibold">Export</h2>
               <ExportButton />
-              <p className="mt-2 text-xs text-gray-500">Downloads as PDF, no server.</p>
+              <p className="mt-2 text-xs text-neutral-500">Downloads as PDF, no server.</p>
               <div className="mt-3 border-t border-gray-200 pt-3">
                 <FooterToggle />
               </div>
@@ -128,7 +130,7 @@ export function Builder() {
 
         {/* Preview pane — sticky, always visible, paper scrolls inside */}
         <div
-          className={`${previewTab === 'form' ? 'hidden md:block' : 'block'} flex-1 bg-teal-50/40 md:sticky md:top-0 md:h-screen md:overflow-y-auto md:p-6`}
+          className={`${previewTab === 'form' ? 'hidden md:block' : 'block'} flex-1 bg-neutral-100/60 md:sticky md:top-0 md:h-screen md:overflow-y-auto md:p-6`}
         >
           <PreviewPane />
         </div>
