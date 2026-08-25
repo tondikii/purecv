@@ -14,6 +14,7 @@ import { MinimalPreview } from '../../templates/minimal/MinimalPreview'
 import { ModernPreview } from '../../templates/modern/ModernPreview'
 import { hasContent } from '../../templates/types'
 
+import { BackupControls } from '../export/BackupControls'
 import { ExportButton } from '../export/ExportButton'
 import { FooterToggle } from './FooterToggle'
 import { TemplatePicker } from './TemplatePicker'
@@ -106,6 +107,10 @@ export function Builder() {
           style={{ minHeight: 'calc(100vh - 3rem)' }}
         >
           <div className="space-y-4">
+            <div className="rounded-lg border border-gray-200 bg-white p-4">
+              <h2 className="mb-3 text-sm font-semibold">Data</h2>
+              <BackupControls />
+            </div>
             <div className="rounded-lg border border-gray-200 bg-white p-4">
               <h2 className="mb-3 text-sm font-semibold">Export</h2>
               <ExportButton />

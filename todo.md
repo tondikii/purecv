@@ -1,0 +1,4 @@
+- [x] text area summary linenya harus dinamis menyesuaikan contentnya, jadi bisa memanjang kebawah kalo panjang contentnya
+- [x] tingkatkan lagi UI UX nya khususnya landing pagenya, bawa ke level maksimal ui uxnya yang bisa dicapai produk ini, maksimalkan penggunaan skill ui-ux-pro-max
+- [x] buat full animasi dengan motion
+- [x] hasil export belum sama persis dengan preview, buat sama persis dengan preview.

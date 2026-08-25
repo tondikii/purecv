@@ -1,0 +1,106 @@
+import { test, expect } from '@playwright/test'
+import * as fs from 'fs'
+import * as path from 'path'
+
+test.describe('create-to-export', () => {
+  test('blank → fill → switch 3 templates → export PDF non-empty', async ({ page }) => {
+    await page.goto('/builder')
+    await expect(page.getByText('Personal Info')).toBeVisible()
+
+    // Fill personal info
+    await page.getByLabel('Full name').fill('E2E Tester')
+    await page.getByLabel('Title').fill('Engineer')
+    await page.getByLabel('Email').fill('e2e@example.com')
+
+    // Add 2 experiences
+    const addExp = page.getByRole('button', { name: 'Add experience' })
+    await addExp.click()
+    await page.getByLabel('Role').first().fill('Frontend Engineer')
+    await page.getByLabel('Company').first().fill('Test Co')
+    // Use DateField for dates
+    const startButtons = page.getByRole('button', { name: /Select date/i })
+    await startButtons.first().click()
+    await page.getByRole('button', { name: 'Mar' }).first().click()
+    await addExp.click()
+    await page.getByLabel('Role').nth(1).fill('Backend Engineer')
+    await page.getByLabel('Company').nth(1).fill('Other Co')
+
+    // Education
+    await page.getByRole('button', { name: 'Add education' }).click()
+    await page.getByLabel('Degree').fill('BSc CS')
+
+    // Skills via TagInput
+    await page.getByRole('button', { name: 'Add category' }).click()
+    await page.getByLabel('Skills').fill('React')
+    await page.getByLabel('Skills').press('Enter')
+
+    // Switch 3 templates
+    for (const tmpl of ['ATS Clean', 'Minimal', 'Modern'] as const) {
+      await page.getByRole('radio', { name: new RegExp(tmpl) }).click()
+      await expect(page.getByRole('radio', { name: new RegExp(tmpl) })).toHaveAttribute(
+        'aria-checked',
+        'true',
+      )
+    }
+
+    // Export PDF — wait for download
+    const [download] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByRole('button', { name: 'Export PDF' }).click(),
+    ])
+    expect(download.suggestedFilename()).toMatch(/PureCV.*\.pdf/)
+    const dlPath = await download.path()
+    expect(dlPath).toBeTruthy()
+    const stat = fs.statSync(dlPath!)
+    expect(stat.size).toBeGreaterThan(1000)
+  })
+
+  test('load sample → preview → export', async ({ page }) => {
+    await page.goto('/builder')
+    await page.getByRole('button', { name: 'Load sample' }).click()
+    await expect(page.getByText('Alex Morgan').first()).toBeVisible()
+    const [download] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByRole('button', { name: 'Export PDF' }).click(),
+    ])
+    const p = await download.path()
+    expect(fs.statSync(p!).size).toBeGreaterThan(1000)
+  })
+
+  test('type → refresh → restored', async ({ page }) => {
+    await page.goto('/builder')
+    await page.getByLabel('Full name').fill('Persist Check')
+    await page.waitForTimeout(600)
+    await page.reload()
+    await expect(page.getByLabel('Full name')).toHaveValue('Persist Check')
+  })
+
+  test('export JSON → clear → import → restored', async ({ page }) => {
+    await page.goto('/builder')
+    await page.getByLabel('Full name').fill('JSON Test')
+    await page.waitForTimeout(600)
+
+    // Export JSON
+    const [download] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByRole('button', { name: 'Export JSON' }).click(),
+    ])
+    const dlPath = await download.path()
+    expect(dlPath).toBeTruthy()
+    const jsonText = fs.readFileSync(dlPath!, 'utf-8')
+    expect(jsonText).toContain('JSON Test')
+
+    // Clear
+    page.on('dialog', (d) => d.accept())
+    await page.getByRole('button', { name: 'Clear' }).click()
+    await expect(page.getByLabel('Full name')).toHaveValue('')
+
+    // Import
+    const tmpPath = path.join('/tmp', `purecv-import-${Date.now()}.json`)
+    fs.writeFileSync(tmpPath, jsonText)
+    const fileInput = page.locator('input[aria-label="Import JSON file"]')
+    await fileInput.setInputFiles(tmpPath)
+    await expect(page.getByLabel('Full name')).toHaveValue('JSON Test')
+    fs.unlinkSync(tmpPath)
+  })
+})
