@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /builder
+Sitemap: https://purecv.app/sitemap.xml
