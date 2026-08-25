@@ -8,7 +8,7 @@
 
 > Covers tooling, persistence, state, and routing — everything the builder stands on.
 
-- [ ] **T-01 — Initialize Vite + React + TypeScript (SPA, strict)** — `npm create vite@latest` with `react-ts` template runs; `npm run dev` serves on localhost; `tsconfig.json` has `strict:true`, `noUnusedLocals`; SPA fallback rewrite configured for static host — *Depends: —*
+- [x] **T-01 — Initialize Vite + React + TypeScript (SPA, strict)** — `npm create vite@latest` with `react-ts` template runs; `npm run dev` serves on localhost; `tsconfig.json` has `strict:true`, `noUnusedLocals`; SPA fallback rewrite configured for static host — *Depends: —*
 - [ ] **T-02 — Tailwind CSS + vendored fonts/icons** — `tailwindcss` v3+ via `tailwind.config.ts` + `src/styles/globals.css`; vendored Inter (OFL) under `public/fonts/` via `@font-face` (no Google Fonts request); `lucide-react` or heroicons bundled (no CDN); `npm run build` includes fonts in `dist/assets` — *Depends: T-01*
 - [ ] **T-03 — ESLint (flat config, `typescript-eslint`) + Prettier + pre-commit hook** — `eslint.config.js` flat config + `prettier`; `npm run lint` + `npm run format:check` pass; `husky`/`simple-git-hooks` + `lint-staged` on pre-commit — *Depends: T-01*
 - [ ] **T-04 — Zustand installed, store skeletons** — `zustand` installed; `src/stores/resumeStore.ts` + `src/stores/uiStore.ts` export typed hooks with placeholder state; `tests/unit/stores.test.ts` mounts without throw — *Depends: T-01*
