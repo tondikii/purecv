@@ -24,6 +24,15 @@ type ResumeStore = {
   addEducation: () => void
   updateEducation: (id: string, patch: Partial<Omit<ResumeData['education'][number], 'id'>>) => void
   removeEducation: (id: string) => void
+  addSkill: () => void
+  updateSkill: (id: string, patch: Partial<Omit<ResumeData['skills'][number], 'id'>>) => void
+  removeSkill: (id: string) => void
+  addLanguage: () => void
+  updateLanguage: (id: string, patch: Partial<Omit<ResumeData['languages'][number], 'id'>>) => void
+  removeLanguage: (id: string) => void
+  addProject: () => void
+  updateProject: (id: string, patch: Partial<Omit<ResumeData['projects'][number], 'id'>>) => void
+  removeProject: (id: string) => void
 }
 
 const initialData: ResumeData = {
@@ -139,6 +148,78 @@ export const useResumeStore = create<ResumeStore>((set) => ({
       data: {
         ...s.data,
         education: s.data.education.filter((e) => e.id !== id),
+        meta: { ...s.data.meta, updatedAt: new Date().toISOString() },
+      },
+    })),
+  addSkill: () =>
+    set((s) => ({
+      data: {
+        ...s.data,
+        skills: [...s.data.skills, { id: nanoid(), name: '', level: 3 }],
+        meta: { ...s.data.meta, updatedAt: new Date().toISOString() },
+      },
+    })),
+  updateSkill: (id, patch) =>
+    set((s) => ({
+      data: {
+        ...s.data,
+        skills: s.data.skills.map((sk) => (sk.id === id ? { ...sk, ...patch } : sk)),
+        meta: { ...s.data.meta, updatedAt: new Date().toISOString() },
+      },
+    })),
+  removeSkill: (id) =>
+    set((s) => ({
+      data: {
+        ...s.data,
+        skills: s.data.skills.filter((sk) => sk.id !== id),
+        meta: { ...s.data.meta, updatedAt: new Date().toISOString() },
+      },
+    })),
+  addLanguage: () =>
+    set((s) => ({
+      data: {
+        ...s.data,
+        languages: [...s.data.languages, { id: nanoid(), name: '', proficiency: '' }],
+        meta: { ...s.data.meta, updatedAt: new Date().toISOString() },
+      },
+    })),
+  updateLanguage: (id, patch) =>
+    set((s) => ({
+      data: {
+        ...s.data,
+        languages: s.data.languages.map((l) => (l.id === id ? { ...l, ...patch } : l)),
+        meta: { ...s.data.meta, updatedAt: new Date().toISOString() },
+      },
+    })),
+  removeLanguage: (id) =>
+    set((s) => ({
+      data: {
+        ...s.data,
+        languages: s.data.languages.filter((l) => l.id !== id),
+        meta: { ...s.data.meta, updatedAt: new Date().toISOString() },
+      },
+    })),
+  addProject: () =>
+    set((s) => ({
+      data: {
+        ...s.data,
+        projects: [...s.data.projects, { id: nanoid(), name: '', link: '', description: '' }],
+        meta: { ...s.data.meta, updatedAt: new Date().toISOString() },
+      },
+    })),
+  updateProject: (id, patch) =>
+    set((s) => ({
+      data: {
+        ...s.data,
+        projects: s.data.projects.map((p) => (p.id === id ? { ...p, ...patch } : p)),
+        meta: { ...s.data.meta, updatedAt: new Date().toISOString() },
+      },
+    })),
+  removeProject: (id) =>
+    set((s) => ({
+      data: {
+        ...s.data,
+        projects: s.data.projects.filter((p) => p.id !== id),
         meta: { ...s.data.meta, updatedAt: new Date().toISOString() },
       },
     })),
