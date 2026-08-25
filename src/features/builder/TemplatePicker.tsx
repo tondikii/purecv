@@ -4,8 +4,8 @@ import type { TemplateId } from '../../types/resume'
 
 const OPTIONS: Array<{ id: TemplateId; label: string; desc: string }> = [
   { id: 'ats-clean', label: 'ATS Clean', desc: 'Single column, parser-safe — built to pass ATS' },
-  { id: 'modern', label: 'Modern', desc: 'Accent header + skill bars, two-zone layout' },
   { id: 'minimal', label: 'Minimal', desc: 'Monochrome, typographic hierarchy only' },
+  { id: 'modern', label: 'Modern', desc: 'Accent header + skill bars, two-zone layout' },
 ]
 
 export function TemplatePicker() {

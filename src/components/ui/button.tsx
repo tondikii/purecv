@@ -1,7 +1,7 @@
 import type { ButtonHTMLAttributes } from 'react'
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: 'primary' | 'secondary' | 'ghost'
+  variant?: 'primary' | 'secondary' | 'ghost' | 'accent'
   size?: 'sm' | 'md' | 'lg'
 }
 
@@ -12,11 +12,12 @@ export function Button({
   ...props
 }: ButtonProps) {
   const base =
-    'inline-flex items-center justify-center rounded font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none'
+    'inline-flex cursor-pointer items-center justify-center rounded-md font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none'
   const variants = {
-    primary: 'bg-gray-900 text-white hover:bg-gray-800 focus-visible:ring-gray-900',
-    secondary: 'bg-gray-100 text-gray-900 hover:bg-gray-200 focus-visible:ring-gray-400',
-    ghost: 'text-gray-700 hover:bg-gray-100 focus-visible:ring-gray-400',
+    primary: 'bg-teal-700 text-white hover:bg-teal-800 focus-visible:ring-teal-600',
+    secondary: 'bg-teal-50 text-teal-800 hover:bg-teal-100 focus-visible:ring-teal-600',
+    ghost: 'text-gray-700 hover:bg-gray-100 focus-visible:ring-teal-600',
+    accent: 'bg-orange-700 text-white hover:bg-orange-800 focus-visible:ring-orange-600',
   }
   const sizes = {
     sm: 'px-3 py-1.5 text-sm',

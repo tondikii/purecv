@@ -16,28 +16,48 @@ export function Landing() {
   }, [])
 
   return (
-    <main className="mx-auto max-w-5xl px-6 py-12">
-      <header className="mb-12">
-        <h1 className="text-4xl font-bold">
-          PureCV — Free, Offline Resume Builder That Stays on Your Device
-        </h1>
-        <p className="mt-3 text-lg text-gray-600">
-          Build an ATS-ready resume in minutes. Your data never leaves your browser — no account, no
-          uploads, works offline. Free forever.
-        </p>
-        <Link
-          to="/builder"
-          className="mt-6 inline-block rounded bg-gray-900 px-6 py-3 text-white hover:bg-gray-800"
-        >
-          Start your resume — free
-        </Link>
-      </header>
-      <section>
-        <h2 className="text-2xl font-semibold">Your resume, on your device</h2>
-        <p className="mt-2 text-gray-600">
-          Everything you type lives in your browser. We never see it.
-        </p>
-      </section>
+    <main className="bg-gradient-to-b from-teal-50 to-white">
+      <div className="mx-auto max-w-5xl px-6 py-16">
+        <header className="text-center">
+          <p className="text-sm font-semibold uppercase tracking-widest text-teal-700">
+            Privacy-first · Offline-first · Free
+          </p>
+          <h1 className="mx-auto mt-4 max-w-3xl text-4xl font-bold leading-tight">
+            PureCV — Free, Offline Resume Builder That Stays on Your Device
+          </h1>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-gray-600">
+            Build an ATS-ready resume in minutes. Your data never leaves your browser — no account,
+            no uploads, works offline. Free forever.
+          </p>
+          <Link
+            to="/builder"
+            className="mt-8 inline-block rounded-md bg-orange-700 px-8 py-3.5 text-base font-medium text-white transition-colors hover:bg-orange-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2"
+          >
+            Start your resume — free
+          </Link>
+        </header>
+
+        <section className="mt-16 grid gap-6 md:grid-cols-3">
+          <div className="rounded-lg border border-teal-100 bg-white p-6">
+            <h2 className="text-lg font-semibold">Your resume, on your device</h2>
+            <p className="mt-2 text-sm text-gray-600">
+              Everything you type lives in your browser. We never see it.
+            </p>
+          </div>
+          <div className="rounded-lg border border-teal-100 bg-white p-6">
+            <h2 className="text-lg font-semibold">ATS-ready templates</h2>
+            <p className="mt-2 text-sm text-gray-600">
+              Single-column layouts built so parsers read every word cleanly.
+            </p>
+          </div>
+          <div className="rounded-lg border border-teal-100 bg-white p-6">
+            <h2 className="text-lg font-semibold">Works offline, no account needed</h2>
+            <p className="mt-2 text-sm text-gray-600">
+              One visit is enough — the app keeps working with no internet.
+            </p>
+          </div>
+        </section>
+      </div>
     </main>
   )
 }

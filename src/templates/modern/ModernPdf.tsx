@@ -1,8 +1,9 @@
 import { Document, Page, Text, View, StyleSheet } from '@react-pdf/renderer'
 
-import { formatDateRange } from '../types'
+import { formatDateRange, groupSkills } from '../types'
 import type { TemplateProps } from '../types'
-import { PDF_PAGE } from '../../lib/pdf'
+import '../../lib/pdf'
+import { PDF_PAGE } from '../../lib/pdf-shared'
 
 const styles = StyleSheet.create({
   page: {
@@ -185,15 +186,24 @@ export function ModernPdf({ data }: TemplateProps) {
             {skills.length > 0 ? (
               <View style={styles.section}>
                 <Text style={styles.sectionTitle}>Skills</Text>
-                {skills.map((s) => (
-                  <View key={s.id} style={styles.skillRow}>
-                    <View style={styles.skillName}>
-                      <Text>{s.name}</Text>
-                      <Text>{s.level}/5</Text>
-                    </View>
-                    <View style={styles.barBg}>
-                      <View style={{ ...styles.barFill, width: `${(s.level / 5) * 100}%` }} />
-                    </View>
+                {groupSkills(skills).map((g) => (
+                  <View key={g.category} style={{ marginBottom: 6 }}>
+                    <Text style={{ fontSize: 8, fontWeight: 700, marginBottom: 2 }}>
+                      {g.category}
+                    </Text>
+                    {skills
+                      .filter((s) => (s.category || 'General') === g.category)
+                      .map((s) => (
+                        <View key={s.id} style={styles.skillRow}>
+                          <View style={styles.skillName}>
+                            <Text>{s.name}</Text>
+                            <Text>{s.level}/5</Text>
+                          </View>
+                          <View style={styles.barBg}>
+                            <View style={{ ...styles.barFill, width: `${(s.level / 5) * 100}%` }} />
+                          </View>
+                        </View>
+                      ))}
                   </View>
                 ))}
               </View>

@@ -25,7 +25,7 @@ export type ResumeData = {
     startDate: string
     endDate: string
   }>
-  skills: Array<{ id: string; name: string; level: number }>
+  skills: Array<{ id: string; name: string; category: string; level: number }>
   languages: Array<{ id: string; name: string; proficiency: string }>
   projects: Array<{ id: string; name: string; link: string; description: string }>
   meta: {

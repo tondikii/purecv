@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 
-import { getPdfFilename, PDF_PAGE } from '../pdf'
+import { getPdfFilename, PDF_PAGE } from '../pdf-shared'
 
 describe('pdf helpers', () => {
   it('PDF_PAGE is A4', () => {

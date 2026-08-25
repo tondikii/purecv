@@ -72,4 +72,29 @@ describe('ExperienceSection', () => {
     const roleInput = screen.getByLabelText('Role') as HTMLInputElement
     expect(document.activeElement).toBe(roleInput)
   })
+
+  it('Enter in achievement adds a new bullet', async () => {
+    const user = userEvent.setup()
+    render(<ExperienceSection />)
+    await user.click(screen.getByRole('button', { name: 'Add experience' }))
+    // let the focus-on-new-entry rAF settle, then click the bullet (realistic timing)
+    await new Promise((r) => setTimeout(r, 60))
+    const firstBullet = screen.getByLabelText('Achievement 1')
+    await user.click(firstBullet)
+    await user.keyboard('Did something[Enter]')
+    // new bullet added and focused
+    const exp = useResumeStore.getState().data.experience[0]
+    expect(exp.bullets).toEqual(['Did something', ''])
+    await new Promise((r) => setTimeout(r, 50))
+    expect(document.activeElement).toBe(screen.getByLabelText('Achievement 2'))
+  })
+
+  it('dates use month input type', () => {
+    useResumeStore.getState().addExperience()
+    render(<ExperienceSection />)
+    const start = screen.getByLabelText('Start date') as HTMLInputElement
+    const end = screen.getByLabelText('End date') as HTMLInputElement
+    expect(start.type).toBe('month')
+    expect(end.type).toBe('month')
+  })
 })

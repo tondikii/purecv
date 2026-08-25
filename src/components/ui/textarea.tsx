@@ -30,7 +30,7 @@ export function Textarea({
         id={inputId}
         aria-invalid={!!error}
         aria-describedby={describedBy}
-        className={`rounded border px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 disabled:opacity-50 ${error ? 'border-red-500' : 'border-gray-300'} ${className}`}
+        className={`rounded border px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 disabled:opacity-50 ${error ? 'border-red-500' : 'border-gray-300'} ${className}`}
         {...props}
       />
       {helperText && !error && (

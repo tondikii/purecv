@@ -29,18 +29,36 @@ const reset = () => {
 describe('Skills/Languages/Projects', () => {
   beforeEach(reset)
 
-  it('skills add and level changes with aria-valuenow', async () => {
+  it('skills: add via Enter/comma becomes badges with category', async () => {
     const user = userEvent.setup()
     render(<SkillsSection />)
-    await user.click(screen.getByRole('button', { name: 'Add skill' }))
-    expect(useResumeStore.getState().data.skills).toHaveLength(1)
-    const skillInput = screen.getByLabelText('Skill')
-    await user.type(skillInput, 'SEO')
-    expect(useResumeStore.getState().data.skills[0].name).toBe('SEO')
-    const slider = screen.getByRole('slider') as HTMLInputElement
-    expect(slider).toHaveAttribute('aria-valuenow', '3')
-    await user.click(screen.getByRole('button', { name: 'Add skill' }))
-    expect(useResumeStore.getState().data.skills).toHaveLength(2)
+    // empty state
+    expect(screen.getByText(/Group your skills/)).toBeInTheDocument()
+    // add a category group (General)
+    await user.click(screen.getByRole('button', { name: 'Add category' }))
+    const addInput = screen.getByLabelText('Add skills')
+    await user.type(addInput, 'Spring Boot, React{Enter}')
+    const skills = useResumeStore.getState().data.skills
+    // 1 placeholder (empty name) + 2 named
+    expect(skills).toHaveLength(3)
+    expect(skills.filter((s) => s.name).map((s) => s.name)).toEqual(['Spring Boot', 'React'])
+    expect(skills.every((s) => s.category === 'General')).toBe(true)
+    // badges visible
+    expect(screen.getByText('Spring Boot')).toBeInTheDocument()
+    expect(screen.getByText('React')).toBeInTheDocument()
+  })
+
+  it('skills: rename category updates all', async () => {
+    const user = userEvent.setup()
+    render(<SkillsSection />)
+    await user.click(screen.getByRole('button', { name: 'Add category' }))
+    await user.type(screen.getByLabelText('Add skills'), 'React{Enter}')
+    const categoryInput = screen.getByLabelText('Category')
+    await user.click(categoryInput)
+    await user.keyboard('{Control>}a{/Control}')
+    await user.keyboard('Frameworks')
+    const skills = useResumeStore.getState().data.skills
+    expect(skills.every((s) => s.category === 'Frameworks')).toBe(true)
   })
 
   it('languages add', async () => {

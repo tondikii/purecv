@@ -26,7 +26,7 @@ const minimal: ResumeData = {
     },
   ],
   education: [],
-  skills: [{ id: 's1', name: 'SEO', level: 3 }],
+  skills: [{ id: 's1', name: 'SEO', category: '', level: 3 }],
   languages: [],
   projects: [],
   meta: { templateId: 'modern', updatedAt: new Date().toISOString(), showMadeWithPureCV: false },

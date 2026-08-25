@@ -1,8 +1,9 @@
 import { Document, Page, Text, View, StyleSheet } from '@react-pdf/renderer'
 
-import { formatDateRange } from '../types'
+import { formatDateRange, groupSkills } from '../types'
 import type { TemplateProps } from '../types'
-import { PDF_PAGE } from '../../lib/pdf'
+import '../../lib/pdf'
+import { PDF_PAGE } from '../../lib/pdf-shared'
 
 const styles = StyleSheet.create({
   page: {
@@ -148,7 +149,11 @@ export function MinimalPdf({ data }: TemplateProps) {
         {skills.length > 0 ? (
           <View style={styles.section} wrap={false}>
             <Text style={styles.sectionTitle}>Skills</Text>
-            <Text>{skills.map((s) => s.name).join('  ·  ')}</Text>
+            {groupSkills(skills).map((g) => (
+              <Text key={g.category} style={{ fontSize: 8 }}>
+                {g.category}: {g.names.join('  ·  ')}
+              </Text>
+            ))}
           </View>
         ) : null}
 

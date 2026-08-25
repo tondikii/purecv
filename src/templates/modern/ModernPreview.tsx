@@ -1,4 +1,4 @@
-import { formatDateRange } from '../types'
+import { formatDateRange, groupSkills } from '../types'
 import type { TemplateProps } from '../types'
 
 export function ModernPreview({ data }: TemplateProps) {
@@ -96,25 +96,32 @@ export function ModernPreview({ data }: TemplateProps) {
                 Skills
               </h2>
               <div className="space-y-2">
-                {skills.map((s) => (
-                  <div key={s.id}>
-                    <div className="flex justify-between text-xs">
-                      <span>{s.name}</span>
-                      <span className="text-gray-500">{s.level}/5</span>
-                    </div>
-                    <div
-                      className="mt-1 h-1.5 rounded bg-gray-200"
-                      role="progressbar"
-                      aria-valuenow={s.level}
-                      aria-valuemin={1}
-                      aria-valuemax={5}
-                      aria-label={`Skill level for ${s.name}`}
-                    >
-                      <div
-                        className="h-1.5 rounded bg-gray-900"
-                        style={{ width: `${(s.level / 5) * 100}%` }}
-                      />
-                    </div>
+                {groupSkills(skills).map((g) => (
+                  <div key={g.category} className="mb-3">
+                    <p className="text-xs font-semibold text-gray-900">{g.category}</p>
+                    {skills
+                      .filter((s) => (s.category || 'General') === g.category)
+                      .map((s) => (
+                        <div key={s.id} className="mt-1.5">
+                          <div className="flex justify-between text-xs">
+                            <span>{s.name}</span>
+                            <span className="text-gray-500">{s.level}/5</span>
+                          </div>
+                          <div
+                            className="mt-1 h-1.5 rounded bg-gray-200"
+                            role="progressbar"
+                            aria-valuenow={s.level}
+                            aria-valuemin={1}
+                            aria-valuemax={5}
+                            aria-label={`Skill level for ${s.name}`}
+                          >
+                            <div
+                              className="h-1.5 rounded bg-gray-900"
+                              style={{ width: `${(s.level / 5) * 100}%` }}
+                            />
+                          </div>
+                        </div>
+                      ))}
                   </div>
                 ))}
               </div>

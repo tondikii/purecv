@@ -41,6 +41,7 @@ const educationEntrySchema = z.object({
 const skillEntrySchema = z.object({
   id: z.string().min(1),
   name: z.string(),
+  category: z.string(),
   level: z.number().int().min(1).max(5),
 })
 

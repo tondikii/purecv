@@ -31,7 +31,7 @@ const validFull = {
       endDate: '2021-05',
     },
   ],
-  skills: [{ id: 'sk1', name: 'SEO', level: 4 }],
+  skills: [{ id: 'sk1', name: 'SEO', category: 'Marketing', level: 4 }],
   languages: [{ id: 'l1', name: 'English', proficiency: 'Native' }],
   projects: [
     { id: 'p1', name: 'Campaign Site', link: 'https://example.com', description: 'Built site' },
@@ -87,12 +87,12 @@ describe('resumeDataSchema', () => {
   })
 
   it('fails when skill level 6', () => {
-    const bad = { ...validFull, skills: [{ id: 'sk1', name: 'SEO', level: 6 }] }
+    const bad = { ...validFull, skills: [{ id: 'sk1', name: 'SEO', category: '', level: 6 }] }
     expect(safeParseResumeData(bad).success).toBe(false)
   })
 
   it('fails when level 0', () => {
-    const bad = { ...validFull, skills: [{ id: 'sk1', name: 'SEO', level: 0 }] }
+    const bad = { ...validFull, skills: [{ id: 'sk1', name: 'SEO', category: '', level: 0 }] }
     expect(safeParseResumeData(bad).success).toBe(false)
   })
 

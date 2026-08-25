@@ -213,11 +213,11 @@ type ResumeData = {
     startDate: string
     endDate: string
   }>
-  skills: Array<{ id: string; name: string; level: number }> // level 1-5
+  skills: Array<{ id: string; name: string; category: string; level: number }> // category e.g. "Frameworks"; level 1-5 shown only in Modern
   languages: Array<{ id: string; name: string; proficiency: string }>
   projects: Array<{ id: string; name: string; link: string; description: string }>
   meta: {
-    templateId: 'ats-clean' | 'modern' | 'minimal'
+    templateId: 'ats-clean' | 'minimal' | 'modern' // picker order: ATS Clean, Minimal, Modern
     updatedAt: string
     showMadeWithPureCV: boolean
   }
@@ -225,7 +225,8 @@ type ResumeData = {
 ```
 
 - All list entries have stable `id` (nanoid/uuid) for reordering (`SR-01`).
-- Dates are ISO strings (YYYY-MM) for neutral formatting (`PRD.md:45`).
+- Dates are ISO strings (YYYY-MM) for neutral formatting (`PRD.md:45`). Form inputs use `type="month"`.
+- Skills are grouped by `category` (e.g. "Frameworks", "Databases") via `groupSkills` in `templates/types.ts`. Level is only displayed in the Modern template and its form badge.
 - Dexie schema versions must be additive; never destructive without a migration. See `lib/db.ts` and the `dexie-migrations` skill.
 
 ---
@@ -242,10 +243,10 @@ Three templates, locked visual direction:
 
 Each template implements **two components** sharing one prop type (`ResumeData`):
 
-- `*Preview.tsx` — DOM node for live preview (`FR-03`), styled with Tailwind, responsive.
+- `*Preview.tsx` — DOM node for live preview (`FR-03`), styled with Tailwind, rendered on a **fixed A4 paper (210×297mm)** using the same `pt`-based type scale and spacing as the PDF so the two trees match visually.
 - `*Pdf.tsx` — `@react-pdf/renderer` tree for export (`FR-05`), with locally registered fonts, A4 page, explicit pagination rule (single page if fits; otherwise paginate cleanly — no orphaned headings or clipped bullets).
 
-Do not let preview and PDF drift in content coverage — every field rendered in one must appear in the other.
+Do not let preview and PDF drift in content coverage or typography — every field rendered in one must appear in the other, with matching sizes (`text-[9pt]` ↔ `fontSize: 9`), spacing, and fonts.
 
 ---
 

@@ -12,7 +12,7 @@ type ResumeStore = {
   setSummary: (summary: string) => void
   setData: (data: ResumeData) => void
   reset: () => void
-  addExperience: () => void
+  addExperience: (id?: string) => void
   updateExperience: (
     id: string,
     patch: Partial<Omit<ResumeData['experience'][number], 'id'>>,
@@ -24,9 +24,10 @@ type ResumeStore = {
   addEducation: () => void
   updateEducation: (id: string, patch: Partial<Omit<ResumeData['education'][number], 'id'>>) => void
   removeEducation: (id: string) => void
-  addSkill: () => void
+  addSkill: (name: string, category: string) => void
   updateSkill: (id: string, patch: Partial<Omit<ResumeData['skills'][number], 'id'>>) => void
   removeSkill: (id: string) => void
+  renameSkillCategory: (from: string, to: string) => void
   addLanguage: () => void
   updateLanguage: (id: string, patch: Partial<Omit<ResumeData['languages'][number], 'id'>>) => void
   removeLanguage: (id: string) => void
@@ -66,13 +67,13 @@ export const useResumeStore = create<ResumeStore>((set) => ({
       data: { ...data, meta: { ...data.meta, updatedAt: new Date().toISOString() } },
     }),
   reset: () => set({ data: initialData }),
-  addExperience: () =>
+  addExperience: (id) =>
     set((s) => ({
       data: {
         ...s.data,
         experience: [
           ...s.data.experience,
-          { id: nanoid(), role: '', company: '', startDate: '', endDate: '', bullets: [''] },
+          { id: id ?? nanoid(), role: '', company: '', startDate: '', endDate: '', bullets: [''] },
         ],
         meta: { ...s.data.meta, updatedAt: new Date().toISOString() },
       },
@@ -152,11 +153,11 @@ export const useResumeStore = create<ResumeStore>((set) => ({
         meta: { ...s.data.meta, updatedAt: new Date().toISOString() },
       },
     })),
-  addSkill: () =>
+  addSkill: (name, category) =>
     set((s) => ({
       data: {
         ...s.data,
-        skills: [...s.data.skills, { id: nanoid(), name: '', level: 3 }],
+        skills: [...s.data.skills, { id: nanoid(), name, category, level: 3 }],
         meta: { ...s.data.meta, updatedAt: new Date().toISOString() },
       },
     })),
@@ -173,6 +174,14 @@ export const useResumeStore = create<ResumeStore>((set) => ({
       data: {
         ...s.data,
         skills: s.data.skills.filter((sk) => sk.id !== id),
+        meta: { ...s.data.meta, updatedAt: new Date().toISOString() },
+      },
+    })),
+  renameSkillCategory: (from, to) =>
+    set((s) => ({
+      data: {
+        ...s.data,
+        skills: s.data.skills.map((sk) => (sk.category === from ? { ...sk, category: to } : sk)),
         meta: { ...s.data.meta, updatedAt: new Date().toISOString() },
       },
     })),

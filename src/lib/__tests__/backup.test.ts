@@ -88,7 +88,10 @@ describe('backup', () => {
   })
 
   it('import with level 6 fails', async () => {
-    const bad = JSON.stringify({ ...sample, skills: [{ id: 's1', name: 'SEO', level: 6 }] })
+    const bad = JSON.stringify({
+      ...sample,
+      skills: [{ id: 's1', name: 'SEO', category: '', level: 6 }],
+    })
     await expect(importBackupFromText(bad)).rejects.toThrow(
       /That file doesn't look like a PureCV backup/,
     )

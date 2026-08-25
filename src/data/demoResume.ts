@@ -48,11 +48,11 @@ export const demoResume: ResumeData = {
     },
   ],
   skills: [
-    { id: 'sk-1', name: 'Product positioning', level: 5 },
-    { id: 'sk-2', name: 'Lifecycle email', level: 4 },
-    { id: 'sk-3', name: 'Customer research', level: 4 },
-    { id: 'sk-4', name: 'Figma', level: 3 },
-    { id: 'sk-5', name: 'SQL (basics)', level: 2 },
+    { id: 'sk-1', name: 'Product positioning', category: 'Strategy', level: 5 },
+    { id: 'sk-2', name: 'Lifecycle email', category: 'Strategy', level: 4 },
+    { id: 'sk-3', name: 'Customer research', category: 'Strategy', level: 4 },
+    { id: 'sk-4', name: 'Figma', category: 'Tools', level: 3 },
+    { id: 'sk-5', name: 'SQL (basics)', category: 'Tools', level: 2 },
   ],
   languages: [
     { id: 'lang-en', name: 'English', proficiency: 'Native' },

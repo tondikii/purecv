@@ -1,4 +1,4 @@
-import { useRef, useEffect } from 'react'
+import { nanoid } from 'nanoid'
 
 import { Button } from '../../components/ui/button'
 import { Input } from '../../components/ui/input'
@@ -14,21 +14,14 @@ export function ExperienceSection() {
   const updateBullet = useResumeStore((s) => s.updateBullet)
   const removeBullet = useResumeStore((s) => s.removeBullet)
 
-  const lastAddedRef = useRef<string | null>(null)
-  const prevLengthRef = useRef(experience.length)
-
-  useEffect(() => {
-    if (experience.length > prevLengthRef.current) {
-      const last = experience[experience.length - 1]
-      lastAddedRef.current = last.id
-      // focus the role input of new entry on next tick
-      requestAnimationFrame(() => {
-        const el = document.getElementById(`exp-${last.id}-role`) as HTMLInputElement | null
-        el?.focus()
-      })
-    }
-    prevLengthRef.current = experience.length
-  }, [experience])
+  const handleAdd = () => {
+    const id = nanoid()
+    addExperience(id)
+    requestAnimationFrame(() => {
+      const el = document.getElementById(`exp-${id}-role`) as HTMLInputElement | null
+      el?.focus()
+    })
+  }
 
   return (
     <Section title="Experience">
@@ -69,13 +62,13 @@ export function ExperienceSection() {
               <div className="grid grid-cols-2 gap-3">
                 <Input
                   label="Start date"
-                  placeholder="2021-06"
+                  type="month"
                   value={exp.startDate}
                   onChange={(e) => updateExperience(exp.id, { startDate: e.target.value })}
                 />
                 <Input
                   label="End date"
-                  placeholder="2024-02"
+                  type="month"
                   value={exp.endDate}
                   onChange={(e) => updateExperience(exp.id, { endDate: e.target.value })}
                 />
@@ -88,8 +81,18 @@ export function ExperienceSection() {
                     <div key={idx} className="flex gap-2">
                       <Input
                         label={`Achievement ${idx + 1}`}
+                        id={`exp-${exp.id}-bullet-${idx}`}
                         value={bullet}
                         onChange={(e) => updateBullet(exp.id, idx, e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') {
+                            e.preventDefault()
+                            addBullet(exp.id)
+                            requestAnimationFrame(() => {
+                              document.getElementById(`exp-${exp.id}-bullet-${idx + 1}`)?.focus()
+                            })
+                          }
+                        }}
                         placeholder="Grew newsletter open rate by 22%"
                         className="flex-1"
                       />
@@ -118,7 +121,7 @@ export function ExperienceSection() {
         ))}
       </div>
 
-      <Button onClick={addExperience} className="mt-4">
+      <Button onClick={handleAdd} className="mt-4">
         Add experience
       </Button>
     </Section>

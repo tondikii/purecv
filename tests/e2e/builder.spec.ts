@@ -27,13 +27,13 @@ test('builder desktop shows both form and preview', async ({ page }) => {
 
 test('template picker switches preview', async ({ page }) => {
   await page.goto('/builder')
-  // ensure we have a skill to differentiate templates
-  await page.getByRole('button', { name: 'Add skill' }).click()
-  await page.getByRole('textbox', { name: 'Skill' }).fill('Test Skill')
+  // add a skill via badge input to differentiate templates
+  await page.getByRole('button', { name: 'Add category' }).click()
+  await page.getByLabel('Add skills').fill('Test Skill')
+  await page.getByLabel('Add skills').press('Enter')
   // pick Modern - should show skill bar progressbar
   await page.getByRole('radio', { name: /Modern/ }).click()
   await expect(page.getByRole('radio', { name: /Modern/ })).toHaveAttribute('aria-checked', 'true')
-  // Modern preview has skill bars (progressbar)
   await expect(page.getByRole('progressbar').first()).toBeVisible()
   // pick ATS Clean - no progressbar
   await page.getByRole('radio', { name: /ATS Clean/ }).click()

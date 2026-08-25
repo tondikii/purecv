@@ -1,46 +1,46 @@
-import { formatDateRange } from '../types'
+import { formatDateRange, groupSkills } from '../types'
 import type { TemplateProps } from '../types'
 
+// A4 paper at fixed size — matches MinimalPdf layout (pt units for parity)
 export function MinimalPreview({ data }: TemplateProps) {
   const { personalInfo, summary, experience, education, skills, languages, projects } = data
+  const skillGroups = groupSkills(skills)
 
   return (
-    <div className="mx-auto max-w-[700px] bg-white p-8 text-gray-900">
-      <header className="mb-8">
-        <h1 className="text-4xl font-light tracking-tight">{personalInfo.name || 'Your Name'}</h1>
+    <div className="w-[210mm] min-h-[297mm] bg-white p-[14mm] text-[9pt] leading-[1.6] text-gray-900">
+      <header className="mb-[16px]">
+        <h1 className="text-[22pt] font-bold tracking-[-0.5px]">
+          {personalInfo.name || 'Your Name'}
+        </h1>
         {personalInfo.title && (
-          <p className="mt-2 text-sm uppercase tracking-widest text-gray-500">
+          <p className="mt-[4px] text-[8pt] uppercase tracking-[1px] text-gray-500">
             {personalInfo.title}
           </p>
         )}
-        <div className="mt-3 text-xs text-gray-500">
+        <p className="mt-[4px] text-[7pt] text-gray-500">
           {[personalInfo.email, personalInfo.phone, personalInfo.location, personalInfo.website]
             .filter(Boolean)
             .join(' · ')}
-        </div>
+        </p>
       </header>
 
-      {summary && (
-        <section className="mb-8">
-          <p className="text-sm leading-relaxed text-gray-700">{summary}</p>
-        </section>
-      )}
+      {summary && <section className="mb-[12px]">{summary}</section>}
 
       {experience.length > 0 && (
-        <section className="mb-8">
-          <h2 className="mb-4 border-b border-gray-200 pb-1 text-xs font-semibold uppercase tracking-widest">
+        <section className="mb-[12px]">
+          <h2 className="mb-[6px] border-b border-gray-200 pb-[2px] text-[7pt] font-bold uppercase tracking-[1px]">
             Experience
           </h2>
           {experience.map((exp) => (
-            <div key={exp.id} className="mb-4">
+            <div key={exp.id} className="mb-[6px] break-inside-avoid">
               <div className="flex justify-between">
-                <h3 className="text-sm font-medium">{exp.role}</h3>
-                <span className="text-xs text-gray-500">
+                <h3 className="text-[9pt] font-medium">{exp.role}</h3>
+                <span className="text-[7pt] text-gray-500">
                   {formatDateRange(exp.startDate, exp.endDate)}
                 </span>
               </div>
-              {exp.company && <p className="text-xs italic text-gray-600">{exp.company}</p>}
-              <ul className="ml-4 mt-1 list-disc text-sm text-gray-700">
+              {exp.company && <p className="text-[7pt] text-gray-600">{exp.company}</p>}
+              <ul className="ml-[8px] mt-[1px] list-disc text-[8pt] text-gray-700">
                 {exp.bullets.map((b, i) => (
                   <li key={i}>{b}</li>
                 ))}
@@ -51,14 +51,14 @@ export function MinimalPreview({ data }: TemplateProps) {
       )}
 
       {education.length > 0 && (
-        <section className="mb-8">
-          <h2 className="mb-4 border-b border-gray-200 pb-1 text-xs font-semibold uppercase tracking-widest">
+        <section className="mb-[12px]">
+          <h2 className="mb-[6px] border-b border-gray-200 pb-[2px] text-[7pt] font-bold uppercase tracking-[1px]">
             Education
           </h2>
           {education.map((edu) => (
-            <div key={edu.id} className="mb-3">
-              <p className="text-sm font-medium">{edu.degree}</p>
-              <p className="text-xs text-gray-600">
+            <div key={edu.id} className="mb-[6px] break-inside-avoid">
+              <p className="text-[9pt] font-medium">{edu.degree}</p>
+              <p className="text-[7pt] text-gray-600">
                 {edu.institution}{' '}
                 {formatDateRange(edu.startDate, edu.endDate)
                   ? `· ${formatDateRange(edu.startDate, edu.endDate)}`
@@ -70,20 +70,24 @@ export function MinimalPreview({ data }: TemplateProps) {
       )}
 
       {skills.length > 0 && (
-        <section className="mb-8">
-          <h2 className="mb-3 border-b border-gray-200 pb-1 text-xs font-semibold uppercase tracking-widest">
+        <section className="mb-[12px]">
+          <h2 className="mb-[6px] border-b border-gray-200 pb-[2px] text-[7pt] font-bold uppercase tracking-[1px]">
             Skills
           </h2>
-          <p className="text-sm text-gray-700">{skills.map((s) => s.name).join('  ·  ')}</p>
+          {skillGroups.map((g) => (
+            <p key={g.category} className="text-[8pt] text-gray-700">
+              <span className="font-medium">{g.category}:</span> {g.names.join('  ·  ')}
+            </p>
+          ))}
         </section>
       )}
 
       {languages.length > 0 && (
-        <section className="mb-8">
-          <h2 className="mb-3 border-b border-gray-200 pb-1 text-xs font-semibold uppercase tracking-widest">
+        <section className="mb-[12px]">
+          <h2 className="mb-[6px] border-b border-gray-200 pb-[2px] text-[7pt] font-bold uppercase tracking-[1px]">
             Languages
           </h2>
-          <p className="text-sm text-gray-700">
+          <p className="text-[8pt] text-gray-700">
             {languages
               .map((l) => `${l.name}${l.proficiency ? ` — ${l.proficiency}` : ''}`)
               .join('  ·  ')}
@@ -92,16 +96,16 @@ export function MinimalPreview({ data }: TemplateProps) {
       )}
 
       {projects.length > 0 && (
-        <section className="mb-8">
-          <h2 className="mb-3 border-b border-gray-200 pb-1 text-xs font-semibold uppercase tracking-widest">
+        <section className="mb-[12px]">
+          <h2 className="mb-[6px] border-b border-gray-200 pb-[2px] text-[7pt] font-bold uppercase tracking-[1px]">
             Projects
           </h2>
           {projects.map((p) => (
-            <div key={p.id} className="mb-3">
-              <p className="text-sm font-medium">
-                {p.name} <span className="text-xs font-normal text-gray-500">{p.link}</span>
+            <div key={p.id} className="mb-[6px] break-inside-avoid">
+              <p className="text-[9pt] font-medium">
+                {p.name} <span className="text-[7pt] font-normal text-gray-500">{p.link}</span>
               </p>
-              <p className="text-sm text-gray-700">{p.description}</p>
+              <p className="text-[8pt] text-gray-700">{p.description}</p>
             </div>
           ))}
         </section>

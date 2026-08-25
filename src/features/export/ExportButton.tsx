@@ -1,8 +1,7 @@
 import { useState, useEffect } from 'react'
-import { pdf } from '@react-pdf/renderer'
 
 import { Button } from '../../components/ui/button'
-import { getPdfFilename } from '../../lib/pdf'
+import { getPdfFilename } from '../../lib/pdf-shared'
 import { useResumeStore } from '../../stores/resumeStore'
 import { useUiStore } from '../../stores/uiStore'
 
@@ -22,8 +21,10 @@ export function ExportButton() {
       const data = useResumeStore.getState().data
       const templateId = useUiStore.getState().templateId
 
+      // Lazy-load the PDF runtime so the landing/main chunk stays small
+      const pdfMod = await import('@react-pdf/renderer')
+      await import('../../lib/pdf') // side-effect: registers fonts
       let PdfComponent: React.ComponentType<{ data: typeof data }>
-
       if (templateId === 'modern') {
         const mod = await import('../../templates/modern/ModernPdf')
         PdfComponent = mod.ModernPdf
@@ -35,7 +36,7 @@ export function ExportButton() {
         PdfComponent = mod.AtsCleanPdf
       }
 
-      const blob = await pdf(<PdfComponent data={data} />).toBlob()
+      const blob = await pdfMod.pdf(<PdfComponent data={data} />).toBlob()
       const url = URL.createObjectURL(blob)
       const a = document.createElement('a')
       a.href = url
@@ -53,7 +54,12 @@ export function ExportButton() {
   }
 
   return (
-    <Button onClick={handleExport} disabled={!isReady || isGenerating} aria-label="Export PDF">
+    <Button
+      variant="accent"
+      onClick={handleExport}
+      disabled={!isReady || isGenerating}
+      aria-label="Export PDF"
+    >
       {isGenerating ? 'Generating…' : 'Export PDF'}
     </Button>
   )

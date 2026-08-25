@@ -39,13 +39,13 @@ export function EducationSection() {
               <div className="grid grid-cols-2 gap-3">
                 <Input
                   label="Start date"
-                  placeholder="2015-09"
+                  type="month"
                   value={edu.startDate}
                   onChange={(e) => updateEducation(edu.id, { startDate: e.target.value })}
                 />
                 <Input
                   label="End date"
-                  placeholder="2019-05"
+                  type="month"
                   value={edu.endDate}
                   onChange={(e) => updateEducation(edu.id, { endDate: e.target.value })}
                 />
