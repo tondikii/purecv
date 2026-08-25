@@ -77,7 +77,7 @@
 
 > A11y, performance, and full test coverage — the gate to shipping.
 
-- [ ] **T-43 — A11y audit & fixes (`PRD.md:116`)** — Contrast ≥4.5:1 (axe + picker) including placeholders/disabled; keyboard Tab landing→builder→form→preview→export, Enter/Space, focus-visible; every input `label` + `aria-describedby`; axe zero critical/serious in CI; VoiceOver/NVDA order — _Depends: T-16, T-22, T-38_
+- [x] **T-43 — A11y audit & fixes (`PRD.md:116`)** — Contrast ≥4.5:1 (axe + picker) including placeholders/disabled; keyboard Tab landing→builder→form→preview→export, Enter/Space, focus-visible; every input `label` + `aria-describedby`; axe zero critical/serious in CI; VoiceOver/NVDA order — _Depends: T-16, T-22, T-38_
 - [ ] **T-44 — Microcopy & empty/error states polish** — Empty, validation, confirm dialogs use copywriting strings (e.g., "That email doesn't look right..." not "Invalid input"); placeholders not labels; `aria-live` where needed — _Depends: T-41_
 - [ ] **T-45 — Performance audit (`PRD.md:111`)** — First load <2s (Lighthouse Perf ≥90, LCP <2.5s); builder chunk deferred; 10+ entries no lag (no sync on keystroke, async debounced autosave only); bundle size documented; PDF dynamically imported — _Depends: T-22, T-27, T-33, T-38_
 - [ ] **T-46 — Unit/component test coverage** — `vitest run` green: `schema.test.ts`, `db.test.ts` (fake-indexeddb save/load/migration), `stores.test.ts`, `seo.test.ts` (lengths/keywords/URLs), template render tests (each preview + PDF tree empty/minimal/full no-throw `PRD.md:111`), `export.test.ts` blob — _Depends: T-09→T-14, T-23→T-33, T-37_
