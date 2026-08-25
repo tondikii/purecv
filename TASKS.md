@@ -67,7 +67,7 @@
 - [x] **T-39 — Landing feature sections (benefit-led, ATS + offline + privacy)** — Sections "Your resume, on your device" (privacy) + "ATS-ready templates" + "Works offline, no account needed" — H2s for search intent; semantic HTML, descriptive links, alt text; CTA hero + bottom — _Depends: T-38_
 - [x] **T-40 — Static SEO assets (`public/`)** — `og-image.png` 1200×630 (static + precached), `favicon.svg`, `robots.txt` (`Allow:/`, `Disallow:/builder`, `Sitemap: https://<host>/sitemap.xml`), `sitemap.xml` single `<url>` for canonical `/`; `curl` 200 — _Depends: T-38_
 - [x] **T-41 — Copywriting pass (via copywriter subagent + `copywriting` skill)** — All landing, buttons, empty states, tooltips, errors, `demoResume.ts` via copywriter subagent; checklist passes (natural rhythm, zero clichés unlock/seamlessly/revolutionize/empower, concrete/specific, contractions); reviewer approves — _Depends: T-38, T-39, T-14_
-- [ ] **T-42 — SEO verification** — Lighthouse SEO ≥95 + Perf ≥90 on `/`; `view-source` head without JS; social preview opengraph.xyz/Twitter validator screenshot; `/builder` `noindex,nofollow` via view-source + Playwright — _Depends: T-38→T-40_
+- [x] **T-42 — SEO verification** — Lighthouse SEO ≥95 + Perf ≥90 on `/`; `view-source` head without JS; social preview opengraph.xyz/Twitter validator screenshot; `/builder` `noindex,nofollow` via view-source + Playwright — _Depends: T-38→T-40_
 
 > **Checkpoint 3 — Offline & Landing Ready.** App works fully offline after first load; landing is indexable with human, keyword-aware copy; builder is `noindex`. Lighthouse + social preview artifacts attached. **Pause for go-ahead** before final QA.
 
