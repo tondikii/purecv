@@ -28,4 +28,12 @@ export default tseslint.config(
       },
     },
   },
+  {
+    files: ['tests/**/*.{ts,tsx}'],
+    languageOptions: {
+      parserOptions: {
+        projectService: false,
+      },
+    },
+  },
 )
