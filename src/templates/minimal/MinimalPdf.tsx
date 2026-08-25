@@ -18,7 +18,7 @@ const styles = StyleSheet.create({
   },
   name: {
     fontSize: 22,
-    fontWeight: 300,
+    fontWeight: 700,
     letterSpacing: -0.5,
   },
   title: {
@@ -68,7 +68,6 @@ const styles = StyleSheet.create({
   },
   company: {
     fontSize: 7,
-    fontStyle: 'italic',
     color: '#4b5563',
   },
   bullet: {
