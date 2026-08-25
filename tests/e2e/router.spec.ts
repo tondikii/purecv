@@ -15,5 +15,5 @@ test('landing has index,follow and builder has noindex', async ({ page }) => {
 test('direct navigation to /builder returns 200 via SPA fallback', async ({ page }) => {
   const resp = await page.goto('/builder')
   expect(resp?.status()).toBe(200)
-  await expect(page.locator('text=Builder')).toBeVisible()
+  await expect(page.getByText('Personal Info')).toBeVisible()
 })
