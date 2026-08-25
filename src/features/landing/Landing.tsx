@@ -1,18 +1,38 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 
+import { seoConfig } from '../../lib/seo'
+
 export function Landing() {
   useEffect(() => {
-    document.title = 'PureCV — Free, Offline Resume Builder That Stays on Your Device'
-    let meta = document.querySelector('meta[name="robots"]') as HTMLMetaElement | null
-    if (!meta) {
-      meta = document.createElement('meta')
-      meta.name = 'robots'
-      document.head.appendChild(meta)
+    document.title = seoConfig.title
+    const setMeta = (name: string, content: string) => {
+      let el = document.querySelector(`meta[name="${name}"]`) as HTMLMetaElement | null
+      if (!el) {
+        el = document.createElement('meta')
+        el.name = name
+        document.head.appendChild(el)
+      }
+      el.content = content
     }
-    meta.content = 'index, follow'
+    const setOg = (property: string, content: string) => {
+      let el = document.querySelector(`meta[property="${property}"]`) as HTMLMetaElement | null
+      if (!el) {
+        el = document.createElement('meta')
+        el.setAttribute('property', property)
+        document.head.appendChild(el)
+      }
+      el.content = content
+    }
+    setMeta('description', seoConfig.description)
+    setMeta('robots', seoConfig.robots.landing)
+    setOg('og:title', seoConfig.og.title)
+    setOg('og:description', seoConfig.og.description)
+    setOg('og:image', seoConfig.og.image)
+    setOg('og:url', seoConfig.og.url)
     const canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null
-    if (canonical) canonical.href = window.location.origin + '/'
+    if (canonical) canonical.href = seoConfig.canonical
+    // JSON-LD is static in index.html; no need to update via JS
   }, [])
 
   return (
@@ -23,7 +43,7 @@ export function Landing() {
             Privacy-first · Offline-first · Free
           </p>
           <h1 className="mx-auto mt-4 max-w-3xl text-4xl font-bold leading-tight">
-            PureCV — Free, Offline Resume Builder That Stays on Your Device
+            {seoConfig.title}
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-gray-600">
             Build an ATS-ready resume in minutes. Your data never leaves your browser — no account,
