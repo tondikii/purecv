@@ -77,6 +77,19 @@ export function Landing() {
             </p>
           </div>
         </section>
+
+        <section className="mt-16 rounded-lg border border-neutral-900 bg-neutral-900 p-8 text-center text-white">
+          <h2 className="text-2xl font-bold">Ready to build your resume?</h2>
+          <p className="mx-auto mt-2 max-w-xl text-sm text-neutral-300">
+            Free, offline, no account. Your next ATS-ready PDF is one click away.
+          </p>
+          <Link
+            to="/builder"
+            className="mt-6 inline-block rounded-sm bg-white px-8 py-3 text-sm font-medium text-neutral-900 transition-colors hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900"
+          >
+            Start your resume — free
+          </Link>
+        </section>
       </div>
     </main>
   )
