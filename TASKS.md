@@ -34,7 +34,7 @@
 
 - [x] **T-16 — Shared UI primitives (`src/components/ui/`)** — `Button`, `Input`, `Textarea`, `Select`, `Section` (collapsible), `Badge` — Tailwind only, a11y defaults (`<button>`, `label`+`id`+`aria-describedby`, `focus-visible:ring`); axe zero violations — _Depends: T-02_
 - [x] **T-17 — Personal Info section (`FR-01` partial)** — Fields name/title/email/phone/location/website; controlled `useResumeStore`; email format validation + `aria-invalid`; blank empty state; test typing updates store — _Depends: T-11, T-16_
-- [ ] **T-18 — Summary section** — `Textarea` bound to `summary`; human placeholder (copywriting skill); helper text guidance — _Depends: T-11_
+- [x] **T-18 — Summary section** — `Textarea` bound to `summary`; human placeholder (copywriting skill); helper text guidance — _Depends: T-11_
 - [ ] **T-19 — Experience multi-entry (`FR-01` core)** — Add/remove/reorder (nanoid), role/company/startDate(YYYY-MM)/endDate/bullets list; ISO dates; empty state "Nothing here yet. Add your most recent role — ..." (copywriting approved); focus moves to new entry; test add 3 → remove middle → order — _Depends: T-11, T-16_
 - [ ] **T-20 — Education section** — Multi-entry degree/institution/dates; required validation — _Depends: T-11_
 - [ ] **T-21 — Skills (level 1-5) + Languages + Projects** — `Skills` (name + level slider/dots `aria-valuenow`), `Languages` (name+proficiency), `Projects` (name/link/description optional); stable `id` — _Depends: T-11_
