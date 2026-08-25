@@ -7,49 +7,42 @@ import { PersonalInfoSection } from '../resume-form/personal-info-section'
 import { ProjectsSection } from '../resume-form/projects-section'
 import { SkillsSection } from '../resume-form/skills-section'
 import { SummarySection } from '../resume-form/summary-section'
-import { hydrateResumeStore, useResumeStore } from '../../stores/resumeStore'
+import { hydrateResumeStore } from '../../stores/resumeStore'
+import { useResumeStore } from '../../stores/resumeStore'
 import { useUiStore } from '../../stores/uiStore'
+import { AtsCleanPreview } from '../../templates/ats-clean/AtsCleanPreview'
+import { MinimalPreview } from '../../templates/minimal/MinimalPreview'
+import { ModernPreview } from '../../templates/modern/ModernPreview'
 
 function PreviewPane() {
   const data = useResumeStore((s) => s.data)
-  return (
-    <div className="rounded border border-gray-200 bg-white p-6">
-      <h2 className="text-xl font-bold">{data.personalInfo.name || 'Your name'}</h2>
-      <p className="text-sm text-gray-600">{data.personalInfo.title || 'Title'}</p>
-      <p className="mt-2 text-sm">{data.summary || 'Summary will appear here.'}</p>
-      {data.experience.length > 0 && (
-        <div className="mt-4">
-          <h3 className="font-semibold">Experience</h3>
-          {data.experience.map((e) => (
-            <div key={e.id} className="mt-2">
-              <p className="text-sm font-medium">
-                {e.role || 'Role'} — {e.company || 'Company'}
-              </p>
-              <p className="text-xs text-gray-500">
-                {e.startDate} – {e.endDate}
-              </p>
-              <ul className="ml-4 list-disc text-sm">
-                {e.bullets.map((b, i) => (
-                  <li key={i}>{b || 'Achievement'}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      )}
-      {data.education.length > 0 && (
-        <div className="mt-4">
-          <h3 className="font-semibold">Education</h3>
-          {data.education.map((e) => (
-            <p key={e.id} className="text-sm">
-              {e.degree} — {e.institution}
-            </p>
-          ))}
-        </div>
-      )}
-      <div className="mt-4 text-xs text-gray-400">
-        Preview updates as you type — no save button needed.
+  const templateId = useUiStore((s) => s.templateId)
+
+  // Also sync uiStore templateId to persisted meta.templateId on change via store effect (handled in picker)
+  const hasAny = data.personalInfo.name || data.summary || data.experience.length > 0
+  if (!hasAny) {
+    return (
+      <div className="rounded border border-dashed border-gray-300 bg-white p-8 text-center">
+        <p className="text-sm text-gray-500">Your preview will appear here as you type.</p>
+        <p className="mt-1 text-xs text-gray-400">Start with your name and most recent role.</p>
       </div>
+    )
+  }
+
+  const content =
+    templateId === 'modern' ? (
+      <ModernPreview data={data} />
+    ) : templateId === 'minimal' ? (
+      <MinimalPreview data={data} />
+    ) : (
+      <AtsCleanPreview data={data} />
+    )
+  return (
+    <div>
+      {content}
+      <p className="mt-3 text-center text-xs text-gray-400">
+        Preview updates as you type — no save button needed.
+      </p>
     </div>
   )
 }
