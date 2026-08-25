@@ -28,7 +28,7 @@ describe('ExperienceSection', () => {
   it('shows empty state and adds experience', async () => {
     const user = userEvent.setup()
     render(<ExperienceSection />)
-    expect(screen.getByText(/Nothing here yet/)).toBeInTheDocument()
+    expect(screen.getByText(/No experience yet/)).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Add experience' }))
     expect(useResumeStore.getState().data.experience).toHaveLength(1)
     // typing into role updates store

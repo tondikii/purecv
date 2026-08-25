@@ -1,4 +1,5 @@
 import { useId, useRef, useState } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
 import { X } from 'lucide-react'
 
 type TagInputProps = {
@@ -48,25 +49,31 @@ export function TagInput({
         onClick={() => inputRef.current?.focus()}
         className="flex cursor-text flex-wrap items-center gap-1.5 rounded-sm border border-neutral-300 bg-white px-2 py-1.5 transition-colors hover:border-neutral-400 focus-within:border-neutral-900 focus-within:ring-2 focus-within:ring-neutral-900 focus-within:ring-offset-1"
       >
-        {tags.filter(Boolean).map((tag) => (
-          <span
-            key={tag}
-            className="inline-flex items-center gap-1 rounded-sm bg-neutral-900 px-2 py-0.5 text-xs font-medium text-white"
-          >
-            {tag}
-            <button
-              type="button"
-              aria-label={`Remove ${tag}`}
-              onClick={(e) => {
-                e.stopPropagation()
-                removeTag(tag)
-              }}
-              className="flex h-3.5 w-3.5 cursor-pointer items-center justify-center rounded-sm hover:bg-white/20 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white"
+        <AnimatePresence>
+          {tags.filter(Boolean).map((tag) => (
+            <motion.span
+              key={tag}
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.9 }}
+              transition={{ duration: 0.15 }}
+              className="inline-flex items-center gap-1 rounded-sm bg-neutral-900 px-2 py-0.5 text-xs font-medium text-white"
             >
-              <X className="h-2.5 w-2.5" />
-            </button>
-          </span>
-        ))}
+              {tag}
+              <button
+                type="button"
+                aria-label={`Remove ${tag}`}
+                onClick={(e) => {
+                  e.stopPropagation()
+                  removeTag(tag)
+                }}
+                className="flex h-3.5 w-3.5 cursor-pointer items-center justify-center rounded-sm hover:bg-white/20 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white"
+              >
+                <X className="h-2.5 w-2.5" />
+              </button>
+            </motion.span>
+          ))}
+        </AnimatePresence>
         <input
           ref={inputRef}
           id={inputId}

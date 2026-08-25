@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
 
 import { EducationSection } from '../resume-form/education-section'
 import { ExperienceSection } from '../resume-form/experience-section'
@@ -9,6 +10,7 @@ import { SkillsSection } from '../resume-form/skills-section'
 import { SummarySection } from '../resume-form/summary-section'
 import { hydrateResumeStore, useResumeStore } from '../../stores/resumeStore'
 import { useUiStore } from '../../stores/uiStore'
+import { ResponsivePaper } from '../../components/ui/responsive-paper'
 import { AtsCleanPreview } from '../../templates/ats-clean/AtsCleanPreview'
 import { MinimalPreview } from '../../templates/minimal/MinimalPreview'
 import { ModernPreview } from '../../templates/modern/ModernPreview'
@@ -16,7 +18,6 @@ import { hasContent } from '../../templates/types'
 
 import { BackupControls } from '../export/BackupControls'
 import { ExportButton } from '../export/ExportButton'
-import { FooterToggle } from './FooterToggle'
 import { TemplatePicker } from './TemplatePicker'
 
 function PreviewPane() {
@@ -26,7 +27,11 @@ function PreviewPane() {
   const hasAny = hasContent(data)
   if (!hasAny) {
     return (
-      <div>
+      <motion.div
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.35 }}
+      >
         <div className="rounded-lg border border-dashed border-neutral-300 bg-white p-10 text-center">
           <p className="text-sm text-neutral-500">Your preview will appear here as you type.</p>
           <p className="mt-1 text-xs text-neutral-400">
@@ -36,22 +41,32 @@ function PreviewPane() {
         <p className="mt-3 text-center text-xs text-neutral-400">
           Preview updates as you type — no save button needed.
         </p>
-      </div>
+      </motion.div>
     )
   }
 
-  const content =
-    templateId === 'modern' ? (
-      <ModernPreview data={data} />
-    ) : templateId === 'minimal' ? (
-      <MinimalPreview data={data} />
-    ) : (
-      <AtsCleanPreview data={data} />
-    )
   return (
     <div className="flex flex-col items-center gap-3">
-      {/* Fixed A4 paper (210×297mm) */}
-      <div className="shrink-0 shadow-md">{content}</div>
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={templateId}
+          initial={{ opacity: 0, y: 8, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: -8, scale: 0.98 }}
+          transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+          className="w-full max-w-[794px]"
+        >
+          <ResponsivePaper className="shadow-md">
+            {templateId === 'modern' ? (
+              <ModernPreview data={data} />
+            ) : templateId === 'minimal' ? (
+              <MinimalPreview data={data} />
+            ) : (
+              <AtsCleanPreview data={data} />
+            )}
+          </ResponsivePaper>
+        </motion.div>
+      </AnimatePresence>
       <p className="text-center text-xs text-neutral-400">
         A4 preview · updates as you type — no save button needed
       </p>
@@ -81,19 +96,25 @@ export function Builder() {
   return (
     <main className="mx-auto max-w-[1600px]">
       {/* Mobile tabs */}
-      <div className="flex border-b border-gray-200 md:hidden">
+      <div
+        role="tablist"
+        aria-label="Builder view"
+        className="flex border-b border-gray-200 md:hidden"
+      >
         <button
           type="button"
-          onClick={() => setPreviewTab('form')}
+          role="tab"
           aria-selected={previewTab === 'form'}
+          onClick={() => setPreviewTab('form')}
           className={`flex-1 cursor-pointer py-3 text-sm font-medium ${previewTab === 'form' ? 'border-b-2 border-neutral-900 text-neutral-900' : 'text-neutral-500'}`}
         >
           Form
         </button>
         <button
           type="button"
-          onClick={() => setPreviewTab('preview')}
+          role="tab"
           aria-selected={previewTab === 'preview'}
+          onClick={() => setPreviewTab('preview')}
           className={`flex-1 cursor-pointer py-3 text-sm font-medium ${previewTab === 'preview' ? 'border-b-2 border-neutral-900 text-neutral-900' : 'text-neutral-500'}`}
         >
           Preview
@@ -102,27 +123,43 @@ export function Builder() {
 
       <div className="flex flex-col md:flex-row">
         {/* Sidebar form — scrolls */}
-        <div
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.4 }}
           className={`${previewTab === 'preview' ? 'hidden md:block' : 'block'} w-full border-r border-gray-200 bg-neutral-100/60 p-4 md:w-[480px] md:overflow-y-auto md:p-6`}
           style={{ minHeight: 'calc(100vh - 3rem)' }}
         >
           <div className="space-y-4">
-            <div className="rounded-lg border border-gray-200 bg-white p-4">
-              <h2 className="mb-3 text-sm font-semibold">Data</h2>
-              <BackupControls />
-            </div>
-            <div className="rounded-lg border border-gray-200 bg-white p-4">
-              <h2 className="mb-3 text-sm font-semibold">Export</h2>
-              <ExportButton />
-              <p className="mt-2 text-xs text-neutral-500">Downloads as PDF, no server.</p>
-              <div className="mt-3 border-t border-gray-200 pt-3">
-                <FooterToggle />
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.05 }}
+              className="rounded-lg border border-neutral-200 bg-white p-4"
+            >
+              <h2 className="mb-3 text-sm font-semibold">Manage</h2>
+              <div className="space-y-3">
+                <div className="w-full">
+                  <ExportButton />
+                  <p className="mt-1.5 text-xs text-neutral-500">
+                    A4 PDF with embedded fonts — downloads straight to your device.
+                  </p>
+                </div>
+                <div className="border-t border-neutral-100 pt-3">
+                  <p className="mb-2 text-xs font-medium text-neutral-500">Backup &amp; sample</p>
+                  <BackupControls />
+                </div>
               </div>
-            </div>
-            <div className="rounded-lg border border-gray-200 bg-white p-4">
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.08 }}
+              className="rounded-lg border border-neutral-200 bg-white p-4"
+            >
               <h2 className="mb-3 text-sm font-semibold">Template</h2>
               <TemplatePicker />
-            </div>
+            </motion.div>
             <PersonalInfoSection />
             <SummarySection />
             <ExperienceSection />
@@ -131,7 +168,7 @@ export function Builder() {
             <LanguagesSection />
             <ProjectsSection />
           </div>
-        </div>
+        </motion.div>
 
         {/* Preview pane — sticky, always visible, paper scrolls inside */}
         <div

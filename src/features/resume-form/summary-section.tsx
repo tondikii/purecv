@@ -15,9 +15,6 @@ export function SummarySection() {
         onChange={(e) => setSummary(e.target.value)}
         minRows={3}
       />
-      <p className="mt-1 text-xs text-neutral-500">
-        2–3 sentences works best. You can leave this empty.
-      </p>
     </Section>
   )
 }

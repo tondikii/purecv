@@ -1,5 +1,12 @@
 import { test, expect } from '@playwright/test'
 
+// WebKit (Safari) throws "internal error" on reload while offline in Playwright —
+// service worker offline is covered on Chromium + Firefox.
+test.skip(
+  ({ browserName }) => browserName === 'webkit',
+  'WebKit offline reload unsupported in Playwright',
+)
+
 test.describe('offline', () => {
   test('builder works offline after first load', async ({ page, context }) => {
     await page.goto('/builder')

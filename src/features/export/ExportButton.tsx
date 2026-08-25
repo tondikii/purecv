@@ -59,6 +59,7 @@ export function ExportButton() {
       onClick={handleExport}
       disabled={!isReady || isGenerating}
       aria-label="Export PDF"
+      className="w-full"
     >
       {isGenerating ? 'Generating…' : 'Export PDF'}
     </Button>

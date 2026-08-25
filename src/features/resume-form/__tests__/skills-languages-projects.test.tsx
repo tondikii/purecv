@@ -33,7 +33,7 @@ describe('Skills/Languages/Projects', () => {
     const user = userEvent.setup()
     render(<SkillsSection />)
     // empty state
-    expect(screen.getByText(/Group skills like/)).toBeInTheDocument()
+    expect(screen.getByText(/Add skills by category/)).toBeInTheDocument()
     // add a category group (General)
     await user.click(screen.getByRole('button', { name: 'Add category' }))
     const addInput = screen.getByLabelText('Skills')

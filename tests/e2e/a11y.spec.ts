@@ -4,6 +4,10 @@ import { test, expect } from '@playwright/test'
 test.describe('a11y', () => {
   test('landing has no critical/serious axe violations', async ({ page }) => {
     await page.goto('/')
+    // trigger whileInView motion sections by scrolling, then let animations settle
+    await page.mouse.wheel(0, 2000)
+    await page.mouse.wheel(0, 2000)
+    await page.waitForTimeout(900)
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
       .analyze()
@@ -17,6 +21,8 @@ test.describe('a11y', () => {
     await page.goto('/builder')
     // ensure form is loaded
     await expect(page.getByText('Personal Info')).toBeVisible()
+    // wait for motion enter animations to finish (opacity 0 → 1)
+    await page.waitForTimeout(800)
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
       .analyze()

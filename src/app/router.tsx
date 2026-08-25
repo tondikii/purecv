@@ -1,6 +1,8 @@
 import { lazy, Suspense } from 'react'
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 
+import { Footer } from '../components/layout/Footer'
+import { Navbar } from '../components/layout/Navbar'
 import { Landing } from '../features/landing/Landing'
 
 const Builder = lazy(() =>
@@ -15,14 +17,29 @@ function BuilderFallback() {
   )
 }
 
-export function AppRouter() {
+function Shell() {
+  const { pathname } = useLocation()
+  const isLanding = pathname === '/'
+
   return (
-    <BrowserRouter>
-      <Suspense fallback={<BuilderFallback />}>
+    <div className="flex min-h-screen flex-col bg-white">
+      <Navbar />
+      <div className="flex-1">
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="/builder" element={<Builder />} />
         </Routes>
+      </div>
+      {isLanding && <Footer />}
+    </div>
+  )
+}
+
+export function AppRouter() {
+  return (
+    <BrowserRouter>
+      <Suspense fallback={<BuilderFallback />}>
+        <Shell />
       </Suspense>
     </BrowserRouter>
   )

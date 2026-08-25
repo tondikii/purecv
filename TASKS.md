@@ -83,7 +83,7 @@
 - [x] **T-46 — Unit/component test coverage** — `vitest run` green: `schema.test.ts`, `db.test.ts` (fake-indexeddb save/load/migration), `stores.test.ts`, `seo.test.ts` (lengths/keywords/URLs), template render tests (each preview + PDF tree empty/minimal/full no-throw `PRD.md:111`), `export.test.ts` blob — _Depends: T-09→T-14, T-23→T-33, T-37_
 - [x] **T-47 — E2E create-to-export flow (`PRD.md:117`)** — `tests/e2e/create-to-export.spec.ts`: (a) blank → fill personal +2 experiences +education+skills → switch 3 templates → export non-empty PDF; (b) load sample → preview → export; (c) type→refresh→restored; (d) export JSON→clear→import→restored; CI green — _Depends: T-22, T-28, T-33, T-13_
 - [x] **T-48 — Privacy & network audit** — Grep `fetch|axios|XMLHttpRequest|sendBeacon|WebSocket|EventSource` static-asset only; Network tab idle after load exercising every flow; cache inspection no user data; reviewer `PRIVACY PASS` — _Depends: T-35, T-33_
-- [ ] **T-49 — Final Lighthouse & cross-browser QA** — Lighthouse `/` + `/builder` SEO ≥95, A11y ≥95, PWA ≥90, Perf ≥90; Chrome/Edge/Safari/Firefox (Playwright browsers); installability Android+iOS; PDF empty/1-page/3-page pagination — _Depends: T-42, T-43, T-35_
+- [x] **T-49 — Final Lighthouse & cross-browser QA** — Lighthouse `/` + `/builder` SEO ≥95, A11y ≥95, PWA ≥90, Perf ≥90; Chrome/Edge/Safari/Firefox (Playwright browsers); installability Android+iOS; PDF empty/1-page/3-page pagination — _Depends: T-42, T-43, T-35_
 
 ---
 

@@ -29,9 +29,7 @@ export function ExperienceSection() {
   return (
     <Section title="Experience">
       {experience.length === 0 ? (
-        <p className="mb-3 text-sm text-neutral-500">
-          Nothing here yet. Add your most recent role — you can reorder them later.
-        </p>
+        <p className="mb-3 text-sm text-neutral-500">No experience yet. Add your latest role.</p>
       ) : null}
 
       <div className="space-y-4">

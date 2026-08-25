@@ -116,10 +116,7 @@ export function SkillsSection() {
   return (
     <Section title="Skills">
       {groups.size === 0 && (
-        <p className="mb-3 text-sm text-neutral-500">
-          Group skills like <span className="font-medium">Frameworks</span> or{' '}
-          <span className="font-medium">Databases</span> — type a few and press Enter.
-        </p>
+        <p className="mb-3 text-sm text-neutral-500">Add skills by category.</p>
       )}
       <div className="space-y-3">
         {[...groups.entries()].map(([category, list]) => (

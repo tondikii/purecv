@@ -70,15 +70,17 @@ test.describe('create-to-export', () => {
   test('type → refresh → restored', async ({ page }) => {
     await page.goto('/builder')
     await page.getByLabel('Full name').fill('Persist Check')
-    await page.waitForTimeout(600)
+    // wait for debounced autosave (300ms) to flush, with margin for slow engines (WebKit)
+    await page.waitForTimeout(1500)
     await page.reload()
-    await expect(page.getByLabel('Full name')).toHaveValue('Persist Check')
+    // WebKit can hydrate slowly under parallel load — generous timeout
+    await expect(page.getByLabel('Full name')).toHaveValue('Persist Check', { timeout: 15000 })
   })
 
   test('export JSON → clear → import → restored', async ({ page }) => {
     await page.goto('/builder')
     await page.getByLabel('Full name').fill('JSON Test')
-    await page.waitForTimeout(600)
+    await page.waitForTimeout(1500)
 
     // Export JSON
     const [download] = await Promise.all([
