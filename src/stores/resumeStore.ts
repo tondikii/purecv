@@ -21,6 +21,9 @@ type ResumeStore = {
   addBullet: (expId: string) => void
   updateBullet: (expId: string, index: number, value: string) => void
   removeBullet: (expId: string, index: number) => void
+  addEducation: () => void
+  updateEducation: (id: string, patch: Partial<Omit<ResumeData['education'][number], 'id'>>) => void
+  removeEducation: (id: string) => void
 }
 
 const initialData: ResumeData = {
@@ -109,6 +112,33 @@ export const useResumeStore = create<ResumeStore>((set) => ({
         experience: s.data.experience.map((e) =>
           e.id === expId ? { ...e, bullets: e.bullets.filter((_, i) => i !== index) } : e,
         ),
+        meta: { ...s.data.meta, updatedAt: new Date().toISOString() },
+      },
+    })),
+  addEducation: () =>
+    set((s) => ({
+      data: {
+        ...s.data,
+        education: [
+          ...s.data.education,
+          { id: nanoid(), degree: '', institution: '', startDate: '', endDate: '' },
+        ],
+        meta: { ...s.data.meta, updatedAt: new Date().toISOString() },
+      },
+    })),
+  updateEducation: (id, patch) =>
+    set((s) => ({
+      data: {
+        ...s.data,
+        education: s.data.education.map((e) => (e.id === id ? { ...e, ...patch } : e)),
+        meta: { ...s.data.meta, updatedAt: new Date().toISOString() },
+      },
+    })),
+  removeEducation: (id) =>
+    set((s) => ({
+      data: {
+        ...s.data,
+        education: s.data.education.filter((e) => e.id !== id),
         meta: { ...s.data.meta, updatedAt: new Date().toISOString() },
       },
     })),
