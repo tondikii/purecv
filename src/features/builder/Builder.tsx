@@ -7,24 +7,30 @@ import { PersonalInfoSection } from '../resume-form/personal-info-section'
 import { ProjectsSection } from '../resume-form/projects-section'
 import { SkillsSection } from '../resume-form/skills-section'
 import { SummarySection } from '../resume-form/summary-section'
-import { hydrateResumeStore } from '../../stores/resumeStore'
-import { useResumeStore } from '../../stores/resumeStore'
+import { hydrateResumeStore, useResumeStore } from '../../stores/resumeStore'
 import { useUiStore } from '../../stores/uiStore'
 import { AtsCleanPreview } from '../../templates/ats-clean/AtsCleanPreview'
 import { MinimalPreview } from '../../templates/minimal/MinimalPreview'
 import { ModernPreview } from '../../templates/modern/ModernPreview'
+import { hasContent } from '../../templates/types'
+
+import { TemplatePicker } from './TemplatePicker'
 
 function PreviewPane() {
   const data = useResumeStore((s) => s.data)
   const templateId = useUiStore((s) => s.templateId)
 
-  // Also sync uiStore templateId to persisted meta.templateId on change via store effect (handled in picker)
-  const hasAny = data.personalInfo.name || data.summary || data.experience.length > 0
+  const hasAny = hasContent(data)
   if (!hasAny) {
     return (
-      <div className="rounded border border-dashed border-gray-300 bg-white p-8 text-center">
-        <p className="text-sm text-gray-500">Your preview will appear here as you type.</p>
-        <p className="mt-1 text-xs text-gray-400">Start with your name and most recent role.</p>
+      <div>
+        <div className="rounded border border-dashed border-gray-300 bg-white p-8 text-center">
+          <p className="text-sm text-gray-500">Your preview will appear here as you type.</p>
+          <p className="mt-1 text-xs text-gray-400">Start with your name and most recent role.</p>
+        </div>
+        <p className="mt-3 text-center text-xs text-gray-400">
+          Preview updates as you type — no save button needed.
+        </p>
       </div>
     )
   }
@@ -60,7 +66,10 @@ export function Builder() {
       document.head.appendChild(meta)
     }
     meta.content = 'noindex, nofollow'
-    hydrateResumeStore()
+    hydrateResumeStore().then(() => {
+      const data = useResumeStore.getState().data
+      useUiStore.getState().setTemplateId(data.meta.templateId)
+    })
   }, [])
 
   return (
@@ -92,6 +101,10 @@ export function Builder() {
           style={{ minHeight: 'calc(100vh - 3rem)' }}
         >
           <div className="space-y-4">
+            <div className="rounded border border-gray-200 bg-white p-4">
+              <h2 className="mb-3 text-sm font-semibold">Template</h2>
+              <TemplatePicker />
+            </div>
             <PersonalInfoSection />
             <SummarySection />
             <ExperienceSection />
