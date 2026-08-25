@@ -50,7 +50,7 @@
 - [x] **T-31 — Modern PDF tree** — `ModernPdf.tsx` mirrors Modern preview (accent `StyleSheet`, `<View>` skill bars); same pagination/footer; coverage as T-30 — _Depends: T-29, T-25_
 - [x] **T-32 — Minimal PDF tree** — `MinimalPdf.tsx` mirrors Minimal preview (monochrome hierarchy) — _Depends: T-29, T-26_
 - [x] **T-33 — One-click Export PDF flow (`FR-05`)** — Button `pdf(getPdfDocument(...)).toBlob()` → `URL.createObjectURL` → anchor `download="PureCV-Resume.pdf"` → `revokeObjectURL`; disabled until hydrated + spinner; no server; dynamically imported so landing <2s; Playwright download non-empty — _Depends: T-30→T-32, T-11_
-- [ ] **T-34 — Footer credit opt-in wiring** — `meta.showMadeWithPureCV` default `false` via toggle (copywriting label); true → discreet `<Text> Made with PureCV</Text>` last page bottom (`fontSize:7, color:#999`), false → no space; test both — _Depends: T-30→T-33_
+- [x] **T-34 — Footer credit opt-in wiring** — `meta.showMadeWithPureCV` default `false` via toggle (copywriting label); true → discreet `<Text> Made with PureCV</Text>` last page bottom (`fontSize:7, color:#999`), false → no space; test both — _Depends: T-30→T-33_
 
 > **Checkpoint 2 — Builder Ready.** Blank → fill any section → live preview in 3 templates → A4 PDF download, all bound to store and autosaved. Verify empty/minimal/10+ entries; `vitest` + `playwright` smoke for builder→export. **Pause for go-ahead** before offline/landing.
 

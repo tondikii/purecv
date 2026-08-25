@@ -15,6 +15,7 @@ import { ModernPreview } from '../../templates/modern/ModernPreview'
 import { hasContent } from '../../templates/types'
 
 import { ExportButton } from '../export/ExportButton'
+import { FooterToggle } from './FooterToggle'
 import { TemplatePicker } from './TemplatePicker'
 
 function PreviewPane() {
@@ -106,6 +107,9 @@ export function Builder() {
               <h2 className="mb-3 text-sm font-semibold">Export</h2>
               <ExportButton />
               <p className="mt-2 text-xs text-gray-500">Downloads as PDF, no server.</p>
+              <div className="mt-3 border-t border-gray-200 pt-3">
+                <FooterToggle />
+              </div>
             </div>
             <div className="rounded border border-gray-200 bg-white p-4">
               <h2 className="mb-3 text-sm font-semibold">Template</h2>
