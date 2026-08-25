@@ -1,3 +1,4 @@
+import { nanoid } from 'nanoid'
 import { create } from 'zustand'
 
 import { loadResume, saveResume } from '../lib/db'
@@ -11,6 +12,15 @@ type ResumeStore = {
   setSummary: (summary: string) => void
   setData: (data: ResumeData) => void
   reset: () => void
+  addExperience: () => void
+  updateExperience: (
+    id: string,
+    patch: Partial<Omit<ResumeData['experience'][number], 'id'>>,
+  ) => void
+  removeExperience: (id: string) => void
+  addBullet: (expId: string) => void
+  updateBullet: (expId: string, index: number, value: string) => void
+  removeBullet: (expId: string, index: number) => void
 }
 
 const initialData: ResumeData = {
@@ -43,6 +53,65 @@ export const useResumeStore = create<ResumeStore>((set) => ({
       data: { ...data, meta: { ...data.meta, updatedAt: new Date().toISOString() } },
     }),
   reset: () => set({ data: initialData }),
+  addExperience: () =>
+    set((s) => ({
+      data: {
+        ...s.data,
+        experience: [
+          ...s.data.experience,
+          { id: nanoid(), role: '', company: '', startDate: '', endDate: '', bullets: [''] },
+        ],
+        meta: { ...s.data.meta, updatedAt: new Date().toISOString() },
+      },
+    })),
+  updateExperience: (id, patch) =>
+    set((s) => ({
+      data: {
+        ...s.data,
+        experience: s.data.experience.map((e) => (e.id === id ? { ...e, ...patch } : e)),
+        meta: { ...s.data.meta, updatedAt: new Date().toISOString() },
+      },
+    })),
+  removeExperience: (id) =>
+    set((s) => ({
+      data: {
+        ...s.data,
+        experience: s.data.experience.filter((e) => e.id !== id),
+        meta: { ...s.data.meta, updatedAt: new Date().toISOString() },
+      },
+    })),
+  addBullet: (expId) =>
+    set((s) => ({
+      data: {
+        ...s.data,
+        experience: s.data.experience.map((e) =>
+          e.id === expId ? { ...e, bullets: [...e.bullets, ''] } : e,
+        ),
+        meta: { ...s.data.meta, updatedAt: new Date().toISOString() },
+      },
+    })),
+  updateBullet: (expId, index, value) =>
+    set((s) => ({
+      data: {
+        ...s.data,
+        experience: s.data.experience.map((e) =>
+          e.id === expId
+            ? { ...e, bullets: e.bullets.map((b, i) => (i === index ? value : b)) }
+            : e,
+        ),
+        meta: { ...s.data.meta, updatedAt: new Date().toISOString() },
+      },
+    })),
+  removeBullet: (expId, index) =>
+    set((s) => ({
+      data: {
+        ...s.data,
+        experience: s.data.experience.map((e) =>
+          e.id === expId ? { ...e, bullets: e.bullets.filter((_, i) => i !== index) } : e,
+        ),
+        meta: { ...s.data.meta, updatedAt: new Date().toISOString() },
+      },
+    })),
 }))
 
 // --- Autosave (FR-02): debounced ~300ms, UI not blocked ---
