@@ -18,4 +18,19 @@ describe('stores', () => {
     expect(state.setTemplateId).toBeDefined()
     expect(state.isDark).toBe(false)
   })
+
+  it('uiStore toggles template and previewTab', () => {
+    const s = useUiStore.getState()
+    expect(s.templateId).toBe('ats-clean')
+    s.setTemplateId('modern')
+    expect(useUiStore.getState().templateId).toBe('modern')
+    s.setPreviewTab('preview')
+    expect(useUiStore.getState().previewTab).toBe('preview')
+    s.setIsDark(true)
+    expect(useUiStore.getState().isDark).toBe(true)
+    // reset
+    s.setTemplateId('ats-clean')
+    s.setPreviewTab('form')
+    s.setIsDark(false)
+  })
 })
