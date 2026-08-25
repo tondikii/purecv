@@ -42,7 +42,7 @@
 - [x] **T-23 — Template contract (`src/templates/types.ts`)** — `TemplateProps = { data: ResumeData }` + helpers `formatDateRange`/`hasContent`; single prop shape; test type-checks — _Depends: T-08_
 - [x] **T-24 — ATS Clean DOM preview (`FR-04` partial)** — `AtsCleanPreview.tsx` single-column, no color/graphics, whitespace, parser-safe headings/bullets; all fields covered (empty sections hidden); contrast ≥4.5:1; test minimal/full no-throw — _Depends: T-23_
 - [x] **T-25 — Modern DOM preview** — `ModernPreview.tsx` accent color + skill bars (`aria-valuenow`), header name/title/contact, two-zone layout; readable without CSS — _Depends: T-23_
-- [ ] **T-26 — Minimal DOM preview** — `MinimalPreview.tsx` single-column, monochrome, typographic hierarchy only — _Depends: T-23_
+- [x] **T-26 — Minimal DOM preview** — `MinimalPreview.tsx` single-column, monochrome, typographic hierarchy only — _Depends: T-23_
 - [ ] **T-27 — Live preview orchestrator (`FR-03`)** — `PreviewPane` subscribes `useResumeStore` + `uiStore.templateId`; renders selected preview in real time; empty-state copywriting approved; input→preview <100ms, no network — _Depends: T-11, T-12, T-24→T-26_
 - [ ] **T-28 — Template picker UI** — Segmented control/cards `ats-clean`/`modern`/`minimal` with human descriptions; updates `uiStore` + `meta.templateId`; keyboard operable; Playwright pick each → preview changes — _Depends: T-12, T-27_
 - [ ] **T-29 — PDF helpers + font registration (`src/lib/pdf.ts`)** — `Font.register` vendored Inter Regular/Bold from `/fonts/*.woff2`; `getPdfDocument(templateId, data)`; A4 margins 15mm; no remote fetch; test valid element — _Depends: T-02, T-08_
