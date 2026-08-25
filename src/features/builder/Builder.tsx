@@ -14,6 +14,7 @@ import { MinimalPreview } from '../../templates/minimal/MinimalPreview'
 import { ModernPreview } from '../../templates/modern/ModernPreview'
 import { hasContent } from '../../templates/types'
 
+import { ExportButton } from '../export/ExportButton'
 import { TemplatePicker } from './TemplatePicker'
 
 function PreviewPane() {
@@ -101,6 +102,11 @@ export function Builder() {
           style={{ minHeight: 'calc(100vh - 3rem)' }}
         >
           <div className="space-y-4">
+            <div className="rounded border border-gray-200 bg-white p-4">
+              <h2 className="mb-3 text-sm font-semibold">Export</h2>
+              <ExportButton />
+              <p className="mt-2 text-xs text-gray-500">Downloads as PDF, no server.</p>
+            </div>
             <div className="rounded border border-gray-200 bg-white p-4">
               <h2 className="mb-3 text-sm font-semibold">Template</h2>
               <TemplatePicker />
