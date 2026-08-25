@@ -41,7 +41,7 @@
 - [x] **T-22 — Builder layout — sidebar form + responsive preview tab** — Desktop `flex` sidebar (scrollable) + right preview pane; mobile tabs "Form"/"Preview" via `uiStore.previewTab`; no lag with 10+ entries (`PRD.md:111`); Playwright 375px tab switch — _Depends: T-15, T-17→T-21_
 - [x] **T-23 — Template contract (`src/templates/types.ts`)** — `TemplateProps = { data: ResumeData }` + helpers `formatDateRange`/`hasContent`; single prop shape; test type-checks — _Depends: T-08_
 - [x] **T-24 — ATS Clean DOM preview (`FR-04` partial)** — `AtsCleanPreview.tsx` single-column, no color/graphics, whitespace, parser-safe headings/bullets; all fields covered (empty sections hidden); contrast ≥4.5:1; test minimal/full no-throw — _Depends: T-23_
-- [ ] **T-25 — Modern DOM preview** — `ModernPreview.tsx` accent color + skill bars (`aria-valuenow`), header name/title/contact, two-zone layout; readable without CSS — _Depends: T-23_
+- [x] **T-25 — Modern DOM preview** — `ModernPreview.tsx` accent color + skill bars (`aria-valuenow`), header name/title/contact, two-zone layout; readable without CSS — _Depends: T-23_
 - [ ] **T-26 — Minimal DOM preview** — `MinimalPreview.tsx` single-column, monochrome, typographic hierarchy only — _Depends: T-23_
 - [ ] **T-27 — Live preview orchestrator (`FR-03`)** — `PreviewPane` subscribes `useResumeStore` + `uiStore.templateId`; renders selected preview in real time; empty-state copywriting approved; input→preview <100ms, no network — _Depends: T-11, T-12, T-24→T-26_
 - [ ] **T-28 — Template picker UI** — Segmented control/cards `ats-clean`/`modern`/`minimal` with human descriptions; updates `uiStore` + `meta.templateId`; keyboard operable; Playwright pick each → preview changes — _Depends: T-12, T-27_
