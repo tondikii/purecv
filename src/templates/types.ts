@@ -1,0 +1,25 @@
+import type { ResumeData } from '../types/resume'
+
+export type TemplateProps = {
+  data: ResumeData
+}
+
+export function formatDateRange(start: string, end: string): string {
+  if (!start && !end) return ''
+  if (!start) return end
+  if (!end) return `${start} – Present`
+  return `${start} – ${end}`
+}
+
+export function hasContent(data: ResumeData): boolean {
+  return !!(
+    data.personalInfo.name ||
+    data.personalInfo.title ||
+    data.summary ||
+    data.experience.length ||
+    data.education.length ||
+    data.skills.length ||
+    data.languages.length ||
+    data.projects.length
+  )
+}
