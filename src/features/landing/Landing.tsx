@@ -5,6 +5,7 @@ import { ArrowRight, FileText, WifiOff } from 'lucide-react'
 
 import { demoResume } from '../../data/demoResume'
 import { ResponsivePaper } from '../../components/ui/responsive-paper'
+import { groupSkills } from '../../templates/types'
 import { seoConfig } from '../../lib/seo'
 
 export function Landing() {
@@ -86,63 +87,108 @@ export function Landing() {
             >
               <ResponsivePaper className="p-1">
                 <div style={{ fontFamily: 'Inter, system-ui, sans-serif' }}>
-                  <div className="p-[14mm] text-[9px] leading-[1.5] text-neutral-900">
+                  {/* A4 ratio: 794 × 1123px at 96dpi */}
+                  <div className="min-h-[1123px] p-[14mm] text-[10pt] leading-[1.5] text-neutral-900">
                     <div className="border-b border-neutral-200 pb-[8px]">
-                      <div className="text-[18px] font-bold">{demoResume.personalInfo.name}</div>
-                      <div className="text-[9px] text-neutral-500">
+                      <div className="text-[22pt] font-bold">{demoResume.personalInfo.name}</div>
+                      <div className="text-[10pt] text-neutral-500">
                         {demoResume.personalInfo.title}
                       </div>
-                      <div className="flex gap-[8px] text-[7px] text-neutral-500">
+                      <div className="mt-[4px] flex flex-wrap gap-x-[8px] text-[8pt] text-neutral-500">
                         <span>{demoResume.personalInfo.email}</span>
-                        <span>·</span>
+                        <span>{demoResume.personalInfo.phone}</span>
                         <span>{demoResume.personalInfo.location}</span>
+                        <span>{demoResume.personalInfo.website}</span>
                       </div>
                     </div>
 
                     {demoResume.summary && (
-                      <div className="mb-[10px]">
-                        <div className="text-[8px] font-bold uppercase tracking-[1px]">Summary</div>
-                        <p className="mt-[2px]">{demoResume.summary}</p>
+                      <div className="mb-[10px] mt-[10px]">
+                        <div className="text-[10pt] font-bold uppercase tracking-[1px]">
+                          Summary
+                        </div>
+                        <p className="mt-[3px]">{demoResume.summary}</p>
                       </div>
                     )}
 
-                    {demoResume.experience.slice(0, 2).map((exp) => (
-                      <div key={exp.id} className="mb-[8px]">
-                        <div className="text-[8px] font-bold uppercase tracking-[1px]">
-                          Experience
-                        </div>
-                        <div className="text-[9px] font-bold">
-                          {exp.role} — {exp.company}
-                        </div>
-                        <div className="text-[7px] text-neutral-500">
-                          {exp.startDate} – {exp.endDate}
-                        </div>
-                        <ul className="ml-[8px] list-disc text-[8px]">
-                          {exp.bullets.slice(0, 2).map((b, i) => (
-                            <li key={i}>{b}</li>
-                          ))}
-                        </ul>
+                    <div className="mb-[10px]">
+                      <div className="text-[10pt] font-bold uppercase tracking-[1px]">
+                        Experience
                       </div>
-                    ))}
+                      {demoResume.experience.map((exp) => (
+                        <div key={exp.id} className="mb-[8px] mt-[4px]">
+                          <div className="text-[11pt] font-bold">
+                            {exp.role} — {exp.company}
+                          </div>
+                          <div className="text-[8pt] text-neutral-500">
+                            {exp.startDate} – {exp.endDate}
+                          </div>
+                          <ul className="ml-[10px] mt-[2px] list-disc text-[10pt]">
+                            {exp.bullets.map((b, i) => (
+                              <li key={i}>{b}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
 
                     {demoResume.education.length > 0 && (
-                      <div className="mb-[8px]">
-                        <div className="text-[8px] font-bold uppercase tracking-[1px]">
+                      <div className="mb-[10px]">
+                        <div className="text-[10pt] font-bold uppercase tracking-[1px]">
                           Education
                         </div>
-                        <div className="text-[9px] font-bold">{demoResume.education[0].degree}</div>
-                        <div className="text-[7px] text-neutral-500">
-                          {demoResume.education[0].institution}
-                        </div>
+                        {demoResume.education.map((edu) => (
+                          <div key={edu.id} className="mt-[4px]">
+                            <div className="text-[11pt] font-bold">{edu.degree}</div>
+                            <div className="text-[8pt] text-neutral-500">
+                              {edu.institution} · {edu.startDate} – {edu.endDate}
+                            </div>
+                          </div>
+                        ))}
                       </div>
                     )}
 
                     {demoResume.skills.length > 0 && (
-                      <div>
-                        <div className="text-[8px] font-bold uppercase tracking-[1px]">Skills</div>
-                        <p className="text-[8px]">
-                          {demoResume.skills.map((s) => s.name).join(' · ')}
+                      <div className="mb-[10px]">
+                        <div className="text-[10pt] font-bold uppercase tracking-[1px]">Skills</div>
+                        {groupSkills(demoResume.skills).map((g) => (
+                          <p key={g.category} className="mt-[2px]">
+                            <span className="font-semibold">{g.category}:</span>{' '}
+                            {g.names.join(' · ')}
+                          </p>
+                        ))}
+                      </div>
+                    )}
+
+                    {demoResume.languages.length > 0 && (
+                      <div className="mb-[10px]">
+                        <div className="text-[10pt] font-bold uppercase tracking-[1px]">
+                          Languages
+                        </div>
+                        <p>
+                          {demoResume.languages
+                            .map((l) => `${l.name} (${l.proficiency})`)
+                            .join(' · ')}
                         </p>
+                      </div>
+                    )}
+
+                    {demoResume.projects.length > 0 && (
+                      <div>
+                        <div className="text-[10pt] font-bold uppercase tracking-[1px]">
+                          Projects
+                        </div>
+                        {demoResume.projects.map((p) => (
+                          <div key={p.id} className="mt-[4px]">
+                            <div className="text-[11pt] font-bold">
+                              {p.name}{' '}
+                              <span className="text-[8pt] font-normal text-neutral-500">
+                                — {p.link}
+                              </span>
+                            </div>
+                            <p>{p.description}</p>
+                          </div>
+                        ))}
                       </div>
                     )}
                   </div>
