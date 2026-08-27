@@ -47,7 +47,6 @@ export function ResponsivePaper({ children, className = '' }: ResponsivePaperPro
     if (availableW <= 0) return
 
     const widthScale = Math.min(1, availableW / A4_WIDTH)
-    // scrollHeight measures the unscaled layout height (transform doesn't affect it)
     const naturalH = Math.max(A4_HEIGHT, stage.scrollHeight)
     const singlePage = naturalH <= A4_HEIGHT + 4
 
