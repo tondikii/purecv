@@ -6,7 +6,7 @@
 
 ## 1. Overview
 
-**Product name:** PureCV _(working name — can change)_
+**Product name:** PureCV
 
 **One-liner:** A resume builder that never leaves your device — your data stays local, PDF export is free forever, it works offline, and there's no account to create.
 
@@ -64,7 +64,7 @@ Ship a resume builder where a first-time visitor can go from a blank page to a d
 ## 8. Core User Flow
 
 1. Land on the marketing page (hero + a single clear "Get Started" action)
-2. Choose **"Start blank"** or **"Load sample"**
+2. Start from a blank resume (default), or click **"Load sample"** in the builder sidebar to start from the demo data
 3. Fill in the resume form section by section, in a left-hand sidebar
 4. Watch a live preview render on the right (desktop) or in a separate tab (mobile)
 5. Pick one of 3 templates
@@ -77,15 +77,15 @@ Ship a resume builder where a first-time visitor can go from a blank page to a d
 
 ### Must-have (MVP)
 
-| ID    | Feature            | Detail                                                                                                                                                                                                                |
-| ----- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| FR-01 | Resume data form   | Sections: Personal Info (name, title, email, phone, location, website), Summary, Experience (multi-entry: role, company, dates, achievement bullets), Education, Skills (with proficiency level), Languages, Projects |
-| FR-02 | Autosave           | Every keystroke is persisted to IndexedDB; a refresh or closed tab does not lose data                                                                                                                                 |
-| FR-03 | Live preview       | Resume renders in real time, in the selected template, as the form is filled in                                                                                                                                       |
-| FR-04 | 3 templates        | **ATS Clean** (single column, no graphics — built to pass parsers), **Modern** (accent color, skill bars), **Minimal** (clean typography, no color)                                                                   |
-| FR-05 | PDF export         | Single A4 page (or a clearly defined pagination rule for longer resumes), embedded fonts, one-click download                                                                                                          |
-| FR-06 | Demo data          | One click loads a sample resume (Lina's) so the product can be evaluated instantly, with no data entry                                                                                                                |
-| FR-07 | Import/Export JSON | Backup and restore all user data via a `.json` file                                                                                                                                                                   |
+| ID    | Feature            | Detail                                                                                                                                                                                                                                                    |
+| ----- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| FR-01 | Resume data form   | Sections: Personal Info (name, title, email, phone, location, website), Summary, Experience (multi-entry: role, company, dates, achievement bullets), Education, Skills (grouped by category, optional 1–5 level surfaced in Modern), Languages, Projects |
+| FR-02 | Autosave           | Every change is persisted to IndexedDB on a ~300ms debounce at the persistence layer; a refresh or closed tab does not lose data                                                                                                                          |
+| FR-03 | Live preview       | Resume renders in real time, in the selected template, as the form is filled in                                                                                                                                                                           |
+| FR-04 | 3 templates        | **ATS Clean** (single column, no graphics — built to pass parsers), **Modern** (accent color, skill bars), **Minimal** (clean typography, no color)                                                                                                       |
+| FR-05 | PDF export         | A4 PDF via `@react-pdf/renderer`: embedded fonts, pagination that never splits an entry or orphans a heading, one-click download; opt-in "Made with PureCV" footer credit off by default                                                                  |
+| FR-06 | Demo data          | One click loads a neutral-global sample resume (Alex Morgan, Product Marketing Manager, Toronto) so the product can be evaluated instantly, with no data entry                                                                                            |
+| FR-07 | Import/Export JSON | Backup and restore all user data via a `.json` file                                                                                                                                                                                                       |
 
 ### Should-have (if time allows)
 
@@ -121,16 +121,13 @@ Ship a resume builder where a first-time visitor can go from a blank page to a d
 
 ## 11. Recommended Technical Approach
 
-Given the "no server, no account" constraint, the following stack is a strong starting point. It's a recommendation, not a final decision — the setup phase (AGENTS.md) should lock in the final choices so every task written afterward can assume one unambiguous stack.
+Given the "no server, no account" constraint, the following stack is locked (final choices made in the setup phase and recorded in `AGENTS.md` §2):
 
 - **Framework:** React + TypeScript + Vite, built as an installable PWA (SPA). Leverages existing React / React Native experience.
 - **Local persistence:** IndexedDB via **Dexie.js** — a cleaner API than raw IndexedDB, well suited to the structured, multi-entry data in FR-01.
 - **State management:** **Zustand** — lightweight, minimal boilerplate, pairs naturally with autosave-on-change.
 - **Styling:** Tailwind CSS.
-- **PDF export:** two viable approaches, and this is a real open decision (see section 14):
-  - render the resume to a fixed-layout DOM node and use a DOM-to-PDF approach (e.g. `react-to-print` combined with the browser's print-to-PDF, or `html2canvas` + `jsPDF`), or
-  - use `@react-pdf/renderer` for a purpose-built, pixel-accurate PDF render tree with properly embedded fonts.
-    This choice affects whether the screen preview and the PDF share one render tree or use two — worth deciding deliberately rather than defaulting.
+- **PDF export:** `@react-pdf/renderer` (locked) — a purpose-built, pixel-accurate PDF render tree with embedded fonts and deterministic A4 pagination. Screen preview and PDF use **two render trees** (DOM preview vs `@react-pdf` tree); this is deliberate. `window.print` may be added later as a secondary path only, not the primary export.
 - **PWA / offline:** `vite-plugin-pwa` for service worker generation, manifest, and installability.
 - **Testing:** Vitest + Testing Library for unit/component tests, Playwright for end-to-end tests.
 - **Hosting:** any static host (Vercel, Netlify, GitHub Pages) — no backend required.
@@ -151,11 +148,11 @@ The entire value proposition of this product rests on trust and clarity. Copy th
 
 ---
 
-## 14. Open Questions
+## 14. Resolved Decisions (from setup phase)
 
-To resolve during the setup phase, before TASKS.md is finalized:
+These were open questions during setup; each is now locked and reflected in `AGENTS.md` and the code:
 
-1. Final choice between `@react-pdf/renderer` and a DOM-to-PDF approach for FR-05 (see section 11).
-2. Rough visual direction for the 3 templates — at minimum a one-line description of each beyond the brief's naming, so template implementation tasks aren't guessing at layout.
-3. Whether the FR-06 demo data stays as Lina's Indonesia-based profile or shifts to a more geography-neutral profile, given the "Global" target in section 6.
-4. Default state of the "Made with PureCV" footer credit mentioned in section 13 — opt-in, opt-out, or always-on.
+1. **PDF export (FR-05):** `@react-pdf/renderer` — dedicated PDF render tree with embedded fonts and deterministic A4 pagination; screen preview and PDF use two render trees by design.
+2. **Template directions:** locked one-liners per template (ATS Clean = single-column parser-safe; Modern = accent + skill bars, two-zone; Minimal = monochrome typographic hierarchy), see `AGENTS.md` §6.
+3. **Demo data (FR-06):** a neutral-global profile (Alex Morgan, Product Marketing Manager, Toronto) rather than Indonesia-specific, matching the global target in section 6.
+4. **"Made with PureCV" footer credit:** opt-in, off by default; controlled by an explicit user toggle and rendered only when enabled.
