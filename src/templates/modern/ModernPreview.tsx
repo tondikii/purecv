@@ -21,9 +21,9 @@ export function ModernPreview({ data }: TemplateProps) {
         </div>
       </header>
 
-      <div className="flex">
-        {/* Main column */}
-        <div className="min-w-0 flex-[1.7] p-[16pt]">
+      <div className="grid grid-cols-[1.7fr_0.9fr]">
+        {/* Main column: 1.7fr = exact PDF track ratio */}
+        <div className="min-w-0 p-[16pt]">
           {summary && (
             <section className="mb-[10pt]">
               <h2 className="mb-[4pt] text-[8pt] font-bold uppercase leading-[12pt] tracking-[1px]">
@@ -93,7 +93,7 @@ export function ModernPreview({ data }: TemplateProps) {
         </div>
 
         {/* Sidebar accent for skills/languages — matches PDF sidebar */}
-        <div className="min-w-0 flex-[0.9] bg-neutral-50 p-[12pt]">
+        <div className="basis-0 flex-[0.9_1_0px] bg-neutral-50 p-[12pt]">
           {skills.length > 0 && (
             <section className="mb-[10pt]">
               <h2 className="mb-[4pt] text-[8pt] font-bold uppercase leading-[12pt] tracking-[1px]">

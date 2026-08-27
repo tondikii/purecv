@@ -7,7 +7,7 @@ export function MinimalPreview({ data }: TemplateProps) {
   const skillGroups = groupSkills(skills)
 
   return (
-    <div className="w-[210mm] min-h-[297mm] bg-white p-[14mm] text-[9pt] leading-[14.4pt] text-gray-900">
+    <div className="w-[210mm] min-h-[297mm] bg-white p-[14.11mm] text-[9pt] leading-[14.4pt] text-gray-900">
       <header className="mb-[16pt]">
         <h1 className="text-[22pt] font-bold tracking-[-0.5px]">
           {personalInfo.name || 'Your Name'}
