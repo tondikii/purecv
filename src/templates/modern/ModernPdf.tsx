@@ -27,7 +27,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 9,
     color: '#d1d5db',
-    marginTop: 2,
+    marginTop: 6,
   },
   contact: {
     flexDirection: 'row',

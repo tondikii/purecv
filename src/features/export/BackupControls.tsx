@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { Trash2 } from 'lucide-react'
 
 import { Button } from '../../components/ui/button'
 import { createBackupBlob, getBackupFilename, importBackupFromFile } from '../../lib/backup'
@@ -38,20 +39,29 @@ export function BackupControls() {
   }
 
   const handleClear = async () => {
+    const confirmed = window.confirm(
+      'Clear everything on this page? Your resume will be emptied — this can’t be undone.',
+    )
+    if (!confirmed) return
     const { clearResume } = await import('../../lib/db')
     await clearResume()
     useResumeStore.getState().reset()
   }
 
   return (
-    <div className="flex flex-wrap gap-2">
-      <Button variant="secondary" size="sm" onClick={handleLoadSample}>
+    <div className="grid grid-cols-2 gap-2">
+      <Button variant="secondary" size="sm" className="w-full" onClick={handleLoadSample}>
         Load sample
       </Button>
-      <Button variant="secondary" size="sm" onClick={handleExport}>
+      <Button variant="secondary" size="sm" className="w-full" onClick={handleExport}>
         Export JSON
       </Button>
-      <Button variant="secondary" size="sm" onClick={() => fileRef.current?.click()}>
+      <Button
+        variant="secondary"
+        size="sm"
+        className="w-full"
+        onClick={() => fileRef.current?.click()}
+      >
         Import JSON
       </Button>
       <input
@@ -62,12 +72,8 @@ export function BackupControls() {
         onChange={handleImport}
         aria-label="Import JSON file"
       />
-      <Button
-        variant="ghost"
-        size="sm"
-        onClick={handleClear}
-        className="text-red-700 hover:bg-red-50"
-      >
+      <Button variant="dangerOutline" size="sm" className="w-full" onClick={handleClear}>
+        <Trash2 className="mr-1.5 h-3.5 w-3.5" />
         Clear
       </Button>
     </div>

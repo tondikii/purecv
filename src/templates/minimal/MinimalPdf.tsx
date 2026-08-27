@@ -27,7 +27,7 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     letterSpacing: 1,
     color: '#6b7280',
-    marginTop: 4,
+    marginTop: 6,
   },
   contact: {
     fontSize: 7,

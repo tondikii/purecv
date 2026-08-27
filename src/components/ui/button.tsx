@@ -1,7 +1,7 @@
 import type { ButtonHTMLAttributes } from 'react'
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: 'primary' | 'secondary' | 'ghost' | 'danger'
+  variant?: 'primary' | 'secondary' | 'ghost' | 'danger' | 'dangerOutline'
   size?: 'sm' | 'md' | 'lg'
 }
 
@@ -19,6 +19,8 @@ export function Button({
       'border border-neutral-300 bg-white text-neutral-900 hover:border-neutral-500 hover:bg-neutral-50',
     ghost: 'text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900',
     danger: 'text-red-700 hover:bg-red-50',
+    dangerOutline:
+      'border border-red-200 bg-white text-red-700 hover:border-red-500 hover:bg-red-50',
   }
   const sizes = {
     sm: 'px-3 py-1.5 text-sm',

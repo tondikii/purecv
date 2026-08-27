@@ -9,20 +9,20 @@ test.describe('create-to-export', () => {
 
     // Fill personal info
     await page.getByLabel('Full name').fill('E2E Tester')
-    await page.getByLabel('Title').fill('Engineer')
+    await page.getByLabel('Job title', { exact: true }).fill('Engineer')
     await page.getByLabel('Email').fill('e2e@example.com')
 
     // Add 2 experiences
     const addExp = page.getByRole('button', { name: 'Add experience' })
     await addExp.click()
-    await page.getByLabel('Role').first().fill('Frontend Engineer')
+    await page.getByLabel('Role', { exact: true }).first().fill('Frontend Engineer')
     await page.getByLabel('Company').first().fill('Test Co')
     // Use DateField for dates
     const startButtons = page.getByRole('button', { name: /Select date/i })
     await startButtons.first().click()
     await page.getByRole('button', { name: 'Mar' }).first().click()
     await addExp.click()
-    await page.getByLabel('Role').nth(1).fill('Backend Engineer')
+    await page.getByLabel('Role', { exact: true }).nth(1).fill('Backend Engineer')
     await page.getByLabel('Company').nth(1).fill('Other Co')
 
     // Education

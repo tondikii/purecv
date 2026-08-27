@@ -8,16 +8,16 @@ export function MinimalPreview({ data }: TemplateProps) {
 
   return (
     <div className="w-[210mm] min-h-[297mm] bg-white p-[14mm] text-[9pt] leading-[1.6] text-gray-900">
-      <header className="mb-[16px]">
+      <header className="mb-[16pt]">
         <h1 className="text-[22pt] font-bold tracking-[-0.5px]">
           {personalInfo.name || 'Your Name'}
         </h1>
         {personalInfo.title && (
-          <p className="mt-[4px] text-[8pt] uppercase tracking-[1px] text-gray-500">
+          <p className="mt-[6pt] text-[8pt] uppercase tracking-[1px] text-gray-500">
             {personalInfo.title}
           </p>
         )}
-        <p className="mt-[4px] text-[7pt] text-gray-500">
+        <p className="mt-[4pt] text-[7pt] text-gray-500">
           {[personalInfo.email, personalInfo.phone, personalInfo.location, personalInfo.website]
             .filter(Boolean)
             .join(' · ')}

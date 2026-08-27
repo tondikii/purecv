@@ -135,9 +135,11 @@ export function Builder() {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.05 }}
-              className="rounded-lg border border-neutral-200 bg-white p-4"
+              className="rounded-sm border border-neutral-200 bg-white p-4"
             >
-              <h2 className="mb-3 text-sm font-semibold">Manage</h2>
+              <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-neutral-900">
+                Manage
+              </h2>
               <div className="space-y-3">
                 <div className="w-full">
                   <ExportButton />
@@ -146,7 +148,9 @@ export function Builder() {
                   </p>
                 </div>
                 <div className="border-t border-neutral-100 pt-3">
-                  <p className="mb-2 text-xs font-medium text-neutral-500">Backup &amp; sample</p>
+                  <p className="mb-2 text-xs font-medium uppercase tracking-wide text-neutral-500">
+                    Backup &amp; data
+                  </p>
                   <BackupControls />
                 </div>
               </div>
@@ -155,7 +159,7 @@ export function Builder() {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.08 }}
-              className="rounded-lg border border-neutral-200 bg-white p-4"
+              className="rounded-sm border border-neutral-200 bg-white p-4"
             >
               <h2 className="mb-3 text-sm font-semibold">Template</h2>
               <TemplatePicker />

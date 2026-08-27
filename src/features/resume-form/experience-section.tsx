@@ -3,9 +3,11 @@ import { Plus, Trash2 } from 'lucide-react'
 
 import { AutoGrowTextarea } from '../../components/ui/auto-grow-textarea'
 import { Button } from '../../components/ui/button'
+import { ComboBox } from '../../components/ui/combobox'
 import { DateField } from '../../components/ui/date-field'
 import { Input } from '../../components/ui/input'
 import { Section } from '../../components/ui/section'
+import { JOB_TITLES } from '../../data/options'
 import { useResumeStore } from '../../stores/resumeStore'
 
 export function ExperienceSection() {
@@ -53,11 +55,12 @@ export function ExperienceSection() {
 
             <div className="grid gap-3">
               <div className="grid gap-3 sm:grid-cols-2">
-                <Input
+                <ComboBox
                   label="Role"
+                  options={JOB_TITLES}
                   id={`exp-${exp.id}-role`}
                   value={exp.role}
-                  onChange={(e) => updateExperience(exp.id, { role: e.target.value })}
+                  onChange={(v) => updateExperience(exp.id, { role: v })}
                   placeholder="Product Marketing Manager"
                 />
                 <Input

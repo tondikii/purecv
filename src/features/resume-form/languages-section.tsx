@@ -1,7 +1,8 @@
 import { Button } from '../../components/ui/button'
-import { Input } from '../../components/ui/input'
+import { ComboBox } from '../../components/ui/combobox'
 import { Section } from '../../components/ui/section'
 import { useResumeStore } from '../../stores/resumeStore'
+import { LANGUAGES, PROFICIENCY_LEVELS } from '../../data/options'
 
 export function LanguagesSection() {
   const languages = useResumeStore((s) => s.data.languages)
@@ -15,18 +16,20 @@ export function LanguagesSection() {
         {languages.map((lang) => (
           <div key={lang.id} className="flex gap-2">
             <div className="flex-1">
-              <Input
+              <ComboBox
                 label="Language"
+                options={LANGUAGES}
                 value={lang.name}
-                onChange={(e) => updateLanguage(lang.id, { name: e.target.value })}
+                onChange={(v) => updateLanguage(lang.id, { name: v })}
                 placeholder="English"
               />
             </div>
             <div className="flex-1">
-              <Input
+              <ComboBox
                 label="Proficiency"
+                options={PROFICIENCY_LEVELS}
                 value={lang.proficiency}
-                onChange={(e) => updateLanguage(lang.id, { proficiency: e.target.value })}
+                onChange={(v) => updateLanguage(lang.id, { proficiency: v })}
                 placeholder="Native"
               />
             </div>

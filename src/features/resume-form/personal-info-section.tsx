@@ -1,6 +1,8 @@
 import { useResumeStore } from '../../stores/resumeStore'
+import { ComboBox } from '../../components/ui/combobox'
 import { Input } from '../../components/ui/input'
 import { Section } from '../../components/ui/section'
+import { JOB_TITLES } from '../../data/options'
 
 export function PersonalInfoSection() {
   const personalInfo = useResumeStore((s) => s.data.personalInfo)
@@ -20,11 +22,12 @@ export function PersonalInfoSection() {
           value={personalInfo.name}
           onChange={(e) => setPersonalInfo({ name: e.target.value })}
         />
-        <Input
-          label="Title"
+        <ComboBox
+          label="Job title"
+          options={JOB_TITLES}
           placeholder="Product Marketing Manager"
           value={personalInfo.title}
-          onChange={(e) => setPersonalInfo({ title: e.target.value })}
+          onChange={(v) => setPersonalInfo({ title: v })}
         />
         <Input
           label="Email"

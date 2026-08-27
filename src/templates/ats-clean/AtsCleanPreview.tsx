@@ -1,20 +1,26 @@
 import { formatDateRange, groupSkills } from '../types'
 import type { TemplateProps } from '../types'
 
+type AtsCleanPreviewProps = TemplateProps & {
+  /** When rendered as a decorative sample (landing), avoid a second page-level h1 */
+  nameAs?: 'h1' | 'p'
+}
+
 // A4 paper at fixed size — matches AtsCleanPdf layout (pt units for parity)
-export function AtsCleanPreview({ data }: TemplateProps) {
+export function AtsCleanPreview({ data, nameAs = 'h1' }: AtsCleanPreviewProps) {
+  const NameTag = nameAs
   const { personalInfo, summary, experience, education, skills, languages, projects } = data
   const skillGroups = groupSkills(skills)
 
   return (
     <div className="w-[210mm] min-h-[297mm] bg-white p-[14mm] text-[9pt] leading-[1.5] text-gray-900">
       {/* Header */}
-      <header className="mb-[12px] border-b border-gray-200 pb-[8px]">
-        <h1 className="text-[18pt] font-bold">{personalInfo.name || 'Your Name'}</h1>
+      <header className="mb-[12pt] border-b border-gray-200 pb-[8pt]">
+        <NameTag className="text-[18pt] font-bold">{personalInfo.name || 'Your Name'}</NameTag>
         {personalInfo.title && (
-          <p className="mt-[2px] text-[9pt] text-gray-500">{personalInfo.title}</p>
+          <p className="mt-[6pt] text-[9pt] text-gray-500">{personalInfo.title}</p>
         )}
-        <div className="mt-[4px] flex flex-wrap gap-x-[8px] gap-y-[4px] text-[7pt] text-gray-500">
+        <div className="mt-[4pt] flex flex-wrap gap-x-[8pt] gap-y-[4pt] text-[7pt] text-gray-500">
           {personalInfo.email && <span>{personalInfo.email}</span>}
           {personalInfo.phone && <span>{personalInfo.phone}</span>}
           {personalInfo.location && <span>{personalInfo.location}</span>}

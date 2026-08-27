@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 
-// A4 width in px at 96dpi: 210mm ≈ 793.7px
+// A4 at 96dpi: 210mm ≈ 794px wide, 297mm ≈ 1123px tall (portrait resume page).
 const A4_WIDTH = 794
+const A4_HEIGHT = 1123
+const VERTICAL_MARGIN = 40
 
 type ResponsivePaperProps = {
   children: ReactNode
@@ -10,8 +12,10 @@ type ResponsivePaperProps = {
 }
 
 /**
- * Scales the fixed-width (210mm) template previews down to fit the container
- * width, preserving the natural A4 layout while staying responsive on mobile.
+ * Renders a fixed-width A4 template preview and scales it to fit the pane.
+ * For a single-page resume it also fits to the available height so the whole
+ * page is visible at once (accurate A4 proportions, no over-long scroll).
+ * Multi-page resumes scale by width and stay scrollable for readability.
  */
 export function ResponsivePaper({ children, className = '' }: ResponsivePaperProps) {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -27,32 +31,44 @@ export function ResponsivePaper({ children, className = '' }: ResponsivePaperPro
     const update = () => {
       cancelAnimationFrame(raf)
       raf = requestAnimationFrame(() => {
-        const available = container.clientWidth
-        const scale = Math.min(1, available / A4_WIDTH)
-        setDims({ scale, height: content.offsetHeight * scale })
+        const availableW = container.clientWidth
+        const naturalH = content.offsetHeight
+        const top = container.getBoundingClientRect().top
+        const availableH = Math.max(200, window.innerHeight - top - VERTICAL_MARGIN)
+
+        const widthScale = Math.min(1, availableW / A4_WIDTH)
+        const singlePage = naturalH <= A4_HEIGHT + 4
+        const scale = Math.min(widthScale, singlePage ? availableH / naturalH : 1)
+
+        setDims({ scale, height: Math.round(naturalH * scale) })
       })
     }
 
     update()
-    if (typeof ResizeObserver === 'undefined') return
-    const ro = new ResizeObserver(update)
-    ro.observe(container)
-    ro.observe(content)
+    let ro: ResizeObserver | null = null
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(update)
+      ro.observe(container)
+      ro.observe(content)
+    }
+    window.addEventListener('resize', update)
     return () => {
       cancelAnimationFrame(raf)
-      ro.disconnect()
+      window.removeEventListener('resize', update)
+      ro?.disconnect()
     }
   }, [])
 
   return (
     <div ref={containerRef} className={`w-full overflow-hidden ${className}`}>
-      <div style={{ height: dims.height }} aria-hidden={dims.scale < 1 ? undefined : true}>
+      <div style={{ height: dims.height }}>
         <div
           ref={contentRef}
           style={{
             transform: `scale(${dims.scale})`,
             transformOrigin: 'top left',
             width: A4_WIDTH,
+            marginLeft: (A4_WIDTH * dims.scale - A4_WIDTH) / 2,
           }}
         >
           {children}

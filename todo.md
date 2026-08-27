@@ -1,4 +1,10 @@
-- [x] text area summary linenya harus dinamis menyesuaikan contentnya, jadi bisa memanjang kebawah kalo panjang contentnya
-- [x] tingkatkan lagi UI UX nya khususnya landing pagenya, bawa ke level maksimal ui uxnya yang bisa dicapai produk ini, maksimalkan penggunaan skill ui-ux-pro-max
-- [x] buat full animasi dengan motion
-- [x] hasil export belum sama persis dengan preview, buat sama persis dengan preview.
+- [x] Button clear di card Manage layoutnya kurang enak di bawah sendiri gitu. aku ingin penggunaan ruang di cardnya efektif gridnya tidak banyak space yang terpakai. ingat prinsip UInya clean, minimalist, simple, simetris.
+      → Tombol Clear sekarang masuk grid 2×2 yang simetris (Load sample / Export JSON / Import JSON / Clear) di `BackupControls`, dengan varian `dangerOutline` supaya tegas tapi rapi. Konfirmasi `window.confirm` ditambahkan sebelum clear (destructive action).
+- [x] Buat input yang lebih baik dalam bentuk select (misal Title/Profesi/Role, Language & Proficiency), jadi select. buat select tapi tetap bisa free text. coba research untuk define optionsnya.
+      → ComboBox free-text berbasis **downshift** (`useCombobox` — headless, offline, accessible: label terasosiasi + listbox keyboard nav). Options hasil riset di `src/data/options.ts`: 45 job titles umum, 36 bahasa, 9 level proficiency (Native→Beginner). Dipakai di Job title, Role, Language, Proficiency.
+- [x] Label input Title perlu diganti sama yang lebih relevan ga kaya profesi atau role gitu?
+      → "Title" diganti "Job title" (unit test & e2e ikut di-update).
+- [x] Paper size preview kayanya masih kepanjangan deh ... tolong maksimalkan kemampuan mu untuk buat hasil downloadnya sama persis dengan preview.
+      → Preview A4 akurat & pas satu layar: `ResponsivePaper` kini fit-to-height untuk resume 1 halaman (rasio terverifikasi 794×1123 = 1.4144 ≈ √2). Gap nama→Title di semua PDF dinaikkan (marginTop 6pt) dan dicerminkan 1:1 di preview (unit pt sama persis). Verifikasi end-to-end: hero 1.4144 / preview 1.4144 / MediaBox PDF 595.3×841.9pt (1.4143), 1 halaman. Sample di hero landing kini memakai komponen template asli `AtsCleanPreview` (bukan mini-resume hard-coded) jadi sample = preview = PDF.
+- [x] Analisa mendalam terkait UX saat ini ... gunakan skill ui-ux-pro-max.
+      → Audit berdasarkan checklist ui-ux-pro-max (form/feedback/destructive/spasi): grid simetris Manage card, konfirmasi destructive, dropdown combobox ber-shadow ringan dengan hover/focus states konsisten, empty-state "No suggestions", radius/border dikonsolidasi ke `rounded-sm` di seluruh builder cards, touch target toggle ≥20px + focus ring tersier. Lighthouse/a11y e2e tetap hijau (63 Playwright tests pass).

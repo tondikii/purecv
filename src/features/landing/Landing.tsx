@@ -5,7 +5,7 @@ import { ArrowRight, FileText, WifiOff } from 'lucide-react'
 
 import { demoResume } from '../../data/demoResume'
 import { ResponsivePaper } from '../../components/ui/responsive-paper'
-import { groupSkills } from '../../templates/types'
+import { AtsCleanPreview } from '../../templates/ats-clean/AtsCleanPreview'
 import { seoConfig } from '../../lib/seo'
 
 export function Landing() {
@@ -86,113 +86,9 @@ export function Landing() {
               className="rounded-sm border border-neutral-200 bg-white shadow-[0_16px_40px_-20px_rgba(0,0,0,0.15)] md:shadow-[0_20px_60px_-24px_rgba(0,0,0,0.15)]"
             >
               <ResponsivePaper className="p-1">
-                <div style={{ fontFamily: 'Inter, system-ui, sans-serif' }}>
-                  {/* A4 ratio: 794 × 1123px at 96dpi */}
-                  <div className="min-h-[1123px] p-[14mm] text-[10pt] leading-[1.5] text-neutral-900">
-                    <div className="border-b border-neutral-200 pb-[8px]">
-                      <div className="text-[22pt] font-bold">{demoResume.personalInfo.name}</div>
-                      <div className="text-[10pt] text-neutral-500">
-                        {demoResume.personalInfo.title}
-                      </div>
-                      <div className="mt-[4px] flex flex-wrap gap-x-[8px] text-[8pt] text-neutral-500">
-                        <span>{demoResume.personalInfo.email}</span>
-                        <span>{demoResume.personalInfo.phone}</span>
-                        <span>{demoResume.personalInfo.location}</span>
-                        <span>{demoResume.personalInfo.website}</span>
-                      </div>
-                    </div>
-
-                    {demoResume.summary && (
-                      <div className="mb-[10px] mt-[10px]">
-                        <div className="text-[10pt] font-bold uppercase tracking-[1px]">
-                          Summary
-                        </div>
-                        <p className="mt-[3px]">{demoResume.summary}</p>
-                      </div>
-                    )}
-
-                    <div className="mb-[10px]">
-                      <div className="text-[10pt] font-bold uppercase tracking-[1px]">
-                        Experience
-                      </div>
-                      {demoResume.experience.map((exp) => (
-                        <div key={exp.id} className="mb-[8px] mt-[4px]">
-                          <div className="text-[11pt] font-bold">
-                            {exp.role} — {exp.company}
-                          </div>
-                          <div className="text-[8pt] text-neutral-500">
-                            {exp.startDate} – {exp.endDate}
-                          </div>
-                          <ul className="ml-[10px] mt-[2px] list-disc text-[10pt]">
-                            {exp.bullets.map((b, i) => (
-                              <li key={i}>{b}</li>
-                            ))}
-                          </ul>
-                        </div>
-                      ))}
-                    </div>
-
-                    {demoResume.education.length > 0 && (
-                      <div className="mb-[10px]">
-                        <div className="text-[10pt] font-bold uppercase tracking-[1px]">
-                          Education
-                        </div>
-                        {demoResume.education.map((edu) => (
-                          <div key={edu.id} className="mt-[4px]">
-                            <div className="text-[11pt] font-bold">{edu.degree}</div>
-                            <div className="text-[8pt] text-neutral-500">
-                              {edu.institution} · {edu.startDate} – {edu.endDate}
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-
-                    {demoResume.skills.length > 0 && (
-                      <div className="mb-[10px]">
-                        <div className="text-[10pt] font-bold uppercase tracking-[1px]">Skills</div>
-                        {groupSkills(demoResume.skills).map((g) => (
-                          <p key={g.category} className="mt-[2px]">
-                            <span className="font-semibold">{g.category}:</span>{' '}
-                            {g.names.join(' · ')}
-                          </p>
-                        ))}
-                      </div>
-                    )}
-
-                    {demoResume.languages.length > 0 && (
-                      <div className="mb-[10px]">
-                        <div className="text-[10pt] font-bold uppercase tracking-[1px]">
-                          Languages
-                        </div>
-                        <p>
-                          {demoResume.languages
-                            .map((l) => `${l.name} (${l.proficiency})`)
-                            .join(' · ')}
-                        </p>
-                      </div>
-                    )}
-
-                    {demoResume.projects.length > 0 && (
-                      <div>
-                        <div className="text-[10pt] font-bold uppercase tracking-[1px]">
-                          Projects
-                        </div>
-                        {demoResume.projects.map((p) => (
-                          <div key={p.id} className="mt-[4px]">
-                            <div className="text-[11pt] font-bold">
-                              {p.name}{' '}
-                              <span className="text-[8pt] font-normal text-neutral-500">
-                                — {p.link}
-                              </span>
-                            </div>
-                            <p>{p.description}</p>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                </div>
+                {/* The real ATS Clean template at true A4 — identical to the builder preview and the exported PDF.
+                    nameAs="p" keeps the page to a single h1 for SEO/a11y. */}
+                <AtsCleanPreview data={demoResume} nameAs="p" />
               </ResponsivePaper>
             </motion.div>
             <div className="pointer-events-none absolute -inset-3 -z-10 rounded-sm border border-dashed border-neutral-200" />

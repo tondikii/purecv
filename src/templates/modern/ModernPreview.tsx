@@ -11,9 +11,9 @@ export function ModernPreview({ data }: TemplateProps) {
       <header className="bg-neutral-900 p-[20pt] pb-[16pt] pt-[24pt] text-white">
         <h1 className="text-[20pt] font-bold">{personalInfo.name || 'Your Name'}</h1>
         {personalInfo.title && (
-          <p className="mt-[2px] text-[9pt] text-gray-300">{personalInfo.title}</p>
+          <p className="mt-[6pt] text-[9pt] text-gray-300">{personalInfo.title}</p>
         )}
-        <div className="mt-[6px] flex flex-wrap gap-x-[8px] gap-y-[4px] text-[7pt] text-gray-400">
+        <div className="mt-[6pt] flex flex-wrap gap-x-[8pt] gap-y-[4pt] text-[7pt] text-gray-400">
           {personalInfo.email && <span>{personalInfo.email}</span>}
           {personalInfo.phone && <span>{personalInfo.phone}</span>}
           {personalInfo.location && <span>{personalInfo.location}</span>}

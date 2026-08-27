@@ -45,7 +45,7 @@ describe('PersonalInfoSection', () => {
   it('has accessible labels', () => {
     render(<PersonalInfoSection />)
     expect(screen.getByLabelText('Full name')).toBeInTheDocument()
-    expect(screen.getByLabelText('Title')).toBeInTheDocument()
+    expect(screen.getByLabelText('Job title')).toBeInTheDocument()
     expect(screen.getByLabelText('Email')).toBeInTheDocument()
   })
 })
