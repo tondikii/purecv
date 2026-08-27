@@ -16,9 +16,15 @@ type ResponsivePaperProps = {
 /**
  * Renders a fixed A4 template preview scaled to its container.
  *
- * - The scaled paper is a normal layout box (`width × height` = A4 × scale,
- *   centered with auto margins) so centering is robust and nothing can drift
- *   or be clipped asymmetrically.
+ * - The paper is laid out at its **natural 1× size** (794×1123px) and then
+ *   zoomed by the parent wrapper via CSS `zoom`. Unlike `transform:scale`,
+ *   `zoom` rasterizes the layer at 1× **layout** resolution, so every glyph,
+ *   line height and word-wrap is byte-identical to how the `@react-pdf` page
+ *   (same font, same width) wraps text. There is therefore no sub-pixel wrap
+ *   drift between the DOM preview and the exported PDF.
+ * - Centering is done with flex auto margins on a container pinned to the exact
+ *   scaled size (`A4 × scale`); flex centering never yields sub-pixel offsets,
+ *   so the paper can never drift left/right.
  * - Desktop: fills the available width first, then — for single-page resumes —
  *   shrinks just enough to show the whole page without vertical scrolling.
  * - Mobile: width-fit only, keeping the resume readable.
@@ -91,24 +97,8 @@ export function ResponsivePaper({ children, className = '' }: ResponsivePaperPro
     }
   }, [update])
 
-  /** Renders a fixed A4 template preview scaled to its container.
-   *
-   * - The paper is laid out at its **natural 1× size** (794×1123px) and then
-   *   zoomed by the parent wrapper via CSS `zoom`. Unlike `transform:scale`,
-   *   `zoom` rasterizes the layer at 1× **layout** resolution, so every glyph,
-   *   line height and word-wrap is byte-identical to how the `@react-pdf` page
-   *   (same font, same width) wraps text. There is therefore no sub-pixel wrap
-   *   drift between the DOM preview and the exported PDF.
-   * - Centering is done with flex auto margins on a container pinned to the exact
-   *   scaled size (`A4 × scale`); flex centering never yields sub-pixel offsets,
-   *   so the paper can never drift left/right.
-   * - Desktop: fills the available width first, then — for single-page resumes —
-   *   shrinks just enough to show the whole page without vertical scrolling.
-   * - Mobile: width-fit only, keeping the resume readable.
-   * - The ratio is always exactly A4; content is never cropped or stretched.
-   */
   return (
-    <div ref={containerRef} className={`w-full overflow-hidden ${className}`}>
+    <div ref={containerRef} className={`w-full overflow-visible ${className}`}>
       {/* Center the scaled sheet: flex auto-margins never drift (no subpixel x) */}
       <div
         style={{
