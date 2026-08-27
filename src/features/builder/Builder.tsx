@@ -54,7 +54,7 @@ function PreviewPane() {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: -8, scale: 0.98 }}
           transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-          className="mx-auto w-full max-w-[794px] rounded-xl border border-neutral-200 bg-white shadow-xl overflow-hidden"
+          className="mx-auto w-[794px] rounded-xl border border-neutral-200 bg-white shadow-xl overflow-hidden"
         >
           <ResponsivePaper className="shadow-md">
             {templateId === 'modern' ? (
