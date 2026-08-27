@@ -9,7 +9,7 @@ const styles = StyleSheet.create({
   page: {
     fontFamily: 'Inter',
     fontSize: 9,
-    lineHeight: 1.5,
+    lineHeight: '13.5pt',
     color: '#111827',
     backgroundColor: '#ffffff',
   },
@@ -23,11 +23,13 @@ const styles = StyleSheet.create({
   name: {
     fontSize: 20,
     fontWeight: 700,
+    lineHeight: '30pt',
   },
   title: {
     fontSize: 9,
     color: '#d1d5db',
     marginTop: 6,
+    lineHeight: '13.5pt',
   },
   contact: {
     flexDirection: 'row',
@@ -36,6 +38,7 @@ const styles = StyleSheet.create({
     marginTop: 6,
     fontSize: 7,
     color: '#9ca3af',
+    lineHeight: '10.5pt',
   },
   body: {
     flexDirection: 'row',
@@ -58,6 +61,7 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     letterSpacing: 1,
     marginBottom: 4,
+    lineHeight: '12pt',
   },
   entry: {
     marginBottom: 6,
@@ -65,15 +69,18 @@ const styles = StyleSheet.create({
   entryHeader: {
     fontSize: 9,
     fontWeight: 700,
+    lineHeight: '13.5pt',
   },
   date: {
     fontSize: 7,
     color: '#6b7280',
+    lineHeight: '10.5pt',
   },
   bullet: {
     fontSize: 8,
     marginLeft: 8,
     marginBottom: 1,
+    lineHeight: '12pt',
   },
   skillRow: {
     marginBottom: 4,
@@ -175,7 +182,9 @@ export function ModernPdf({ data }: TemplateProps) {
                       {p.name}
                       {p.link ? ` — ${p.link}` : ''}
                     </Text>
-                    {p.description ? <Text>{p.description}</Text> : null}
+                    {p.description ? (
+                      <Text style={{ fontSize: 8, lineHeight: '12pt' }}>{p.description}</Text>
+                    ) : null}
                   </View>
                 ))}
               </View>

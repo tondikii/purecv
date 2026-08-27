@@ -9,7 +9,7 @@ const styles = StyleSheet.create({
   page: {
     fontFamily: 'Inter',
     fontSize: 9,
-    lineHeight: 1.5,
+    lineHeight: '13.5pt',
     color: '#111827',
     padding: PDF_PAGE.padding,
     backgroundColor: '#ffffff',
@@ -23,11 +23,13 @@ const styles = StyleSheet.create({
   name: {
     fontSize: 18,
     fontWeight: 700,
+    lineHeight: '27pt',
   },
   title: {
     fontSize: 9,
     color: '#6b7280',
     marginTop: 6,
+    lineHeight: '13.5pt',
   },
   contact: {
     flexDirection: 'row',
@@ -36,6 +38,7 @@ const styles = StyleSheet.create({
     marginTop: 4,
     fontSize: 7,
     color: '#6b7280',
+    lineHeight: '10.5pt',
   },
   section: {
     marginBottom: 10,
@@ -46,6 +49,7 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     letterSpacing: 1,
     marginBottom: 4,
+    lineHeight: '12pt',
   },
   entry: {
     marginBottom: 6,
@@ -53,15 +57,26 @@ const styles = StyleSheet.create({
   entryHeader: {
     fontSize: 9,
     fontWeight: 700,
+    lineHeight: '13.5pt',
   },
   date: {
     fontSize: 7,
     color: '#6b7280',
+    lineHeight: '10.5pt',
   },
   bullet: {
     fontSize: 8,
     marginLeft: 8,
     marginBottom: 1,
+    lineHeight: '12pt',
+  },
+  skillLine: {
+    fontSize: 8,
+    lineHeight: '12pt',
+  },
+  description: {
+    fontSize: 8,
+    lineHeight: '12pt',
   },
   footer: {
     position: 'absolute',
@@ -137,7 +152,7 @@ export function AtsCleanPdf({ data }: TemplateProps) {
           <View style={styles.section} wrap={false}>
             <Text style={styles.sectionTitle}>Skills</Text>
             {groupSkills(skills).map((g) => (
-              <Text key={g.category} style={styles.bullet}>
+              <Text key={g.category} style={styles.skillLine}>
                 {g.category}: {g.names.join(' · ')}
               </Text>
             ))}
@@ -147,7 +162,7 @@ export function AtsCleanPdf({ data }: TemplateProps) {
         {languages.length > 0 ? (
           <View style={styles.section} wrap={false}>
             <Text style={styles.sectionTitle}>Languages</Text>
-            <Text>
+            <Text style={styles.description}>
               {languages
                 .map((l) => `${l.name}${l.proficiency ? ` (${l.proficiency})` : ''}`)
                 .join(' · ')}
@@ -164,7 +179,9 @@ export function AtsCleanPdf({ data }: TemplateProps) {
                   {proj.name}
                   {proj.link ? ` — ${proj.link}` : ''}
                 </Text>
-                {proj.description ? <Text>{proj.description}</Text> : null}
+                {proj.description ? (
+                  <Text style={styles.description}>{proj.description}</Text>
+                ) : null}
               </View>
             ))}
           </View>

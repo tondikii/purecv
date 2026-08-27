@@ -9,7 +9,7 @@ const styles = StyleSheet.create({
   page: {
     fontFamily: 'Inter',
     fontSize: 9,
-    lineHeight: 1.6,
+    lineHeight: '14.4pt',
     color: '#111827',
     padding: PDF_PAGE.padding,
     backgroundColor: '#ffffff',
@@ -21,6 +21,7 @@ const styles = StyleSheet.create({
     fontSize: 22,
     fontWeight: 700,
     letterSpacing: -0.5,
+    lineHeight: '35.2pt',
   },
   title: {
     fontSize: 8,
@@ -28,11 +29,13 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
     color: '#6b7280',
     marginTop: 6,
+    lineHeight: '12.8pt',
   },
   contact: {
     fontSize: 7,
     color: '#6b7280',
     marginTop: 4,
+    lineHeight: '11.2pt',
   },
   divider: {
     borderBottomWidth: 1,
@@ -51,6 +54,7 @@ const styles = StyleSheet.create({
     borderBottomColor: '#e5e7eb',
     paddingBottom: 2,
     marginBottom: 6,
+    lineHeight: '11.2pt',
   },
   entry: {
     marginBottom: 6,
@@ -62,19 +66,23 @@ const styles = StyleSheet.create({
   role: {
     fontSize: 9,
     fontWeight: 500,
+    lineHeight: '14.4pt',
   },
   date: {
     fontSize: 7,
     color: '#6b7280',
+    lineHeight: '11.2pt',
   },
   company: {
     fontSize: 7,
     color: '#4b5563',
+    lineHeight: '11.2pt',
   },
   bullet: {
     fontSize: 8,
     marginLeft: 8,
     marginBottom: 1,
+    lineHeight: '12.8pt',
   },
   footer: {
     position: 'absolute',
@@ -160,7 +168,7 @@ export function MinimalPdf({ data }: TemplateProps) {
         {languages.length > 0 ? (
           <View style={styles.section} wrap={false}>
             <Text style={styles.sectionTitle}>Languages</Text>
-            <Text>
+            <Text style={{ fontSize: 8, lineHeight: '12.8pt' }}>
               {languages
                 .map((l) => `${l.name}${l.proficiency ? ` — ${l.proficiency}` : ''}`)
                 .join('  ·  ')}
@@ -177,7 +185,9 @@ export function MinimalPdf({ data }: TemplateProps) {
                   {p.name}
                   {p.link ? ` · ${p.link}` : ''}
                 </Text>
-                {p.description ? <Text>{p.description}</Text> : null}
+                {p.description ? (
+                  <Text style={{ fontSize: 8, lineHeight: '12.8pt' }}>{p.description}</Text>
+                ) : null}
               </View>
             ))}
           </View>

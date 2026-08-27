@@ -6,14 +6,14 @@ export function ModernPreview({ data }: TemplateProps) {
   const { personalInfo, summary, experience, education, skills, languages, projects } = data
 
   return (
-    <div className="w-[210mm] min-h-[297mm] bg-white text-[9pt] leading-[1.5] text-gray-900">
+    <div className="w-[210mm] min-h-[297mm] bg-white text-[9pt] leading-[13.5pt] text-gray-900">
       {/* Header with accent — matches PDF header 20pt padding */}
       <header className="bg-neutral-900 p-[20pt] pb-[16pt] pt-[24pt] text-white">
-        <h1 className="text-[20pt] font-bold">{personalInfo.name || 'Your Name'}</h1>
+        <h1 className="text-[20pt] font-bold leading-[30pt]">{personalInfo.name || 'Your Name'}</h1>
         {personalInfo.title && (
           <p className="mt-[6pt] text-[9pt] text-gray-300">{personalInfo.title}</p>
         )}
-        <div className="mt-[6pt] flex flex-wrap gap-x-[8pt] gap-y-[4pt] text-[7pt] text-gray-400">
+        <div className="mt-[6pt] flex flex-wrap gap-x-[8pt] gap-y-[4pt] text-[7pt] leading-[10.5pt] text-gray-400">
           {personalInfo.email && <span>{personalInfo.email}</span>}
           {personalInfo.phone && <span>{personalInfo.phone}</span>}
           {personalInfo.location && <span>{personalInfo.location}</span>}
@@ -23,16 +23,20 @@ export function ModernPreview({ data }: TemplateProps) {
 
       <div className="flex">
         {/* Main column */}
-        <div className="flex-[1.7] p-[16pt]">
+        <div className="min-w-0 flex-[1.7] p-[16pt]">
           {summary && (
             <section className="mb-[10pt]">
-              <h2 className="mb-[4pt] text-[8pt] font-bold uppercase tracking-[1px]">Summary</h2>
+              <h2 className="mb-[4pt] text-[8pt] font-bold uppercase leading-[12pt] tracking-[1px]">
+                Summary
+              </h2>
               <p>{summary}</p>
             </section>
           )}
           {experience.length > 0 && (
             <section className="mb-[10pt]">
-              <h2 className="mb-[4pt] text-[8pt] font-bold uppercase tracking-[1px]">Experience</h2>
+              <h2 className="mb-[4pt] text-[8pt] font-bold uppercase leading-[12pt] tracking-[1px]">
+                Experience
+              </h2>
               {experience.map((exp) => (
                 <div key={exp.id} className="mb-[6pt] break-inside-avoid">
                   <h3 className="text-[9pt] font-bold">
@@ -44,7 +48,7 @@ export function ModernPreview({ data }: TemplateProps) {
                   <p className="text-[7pt] text-neutral-500">
                     {formatDateRange(exp.startDate, exp.endDate)}
                   </p>
-                  <ul className="ml-[8px] mt-[1px] list-disc space-y-[1px] text-[8pt]">
+                  <ul className="ml-[8pt] mt-[1pt] list-disc space-y-[1pt] text-[8pt] leading-[12pt]">
                     {exp.bullets.map((b, i) => (
                       <li key={i}>{b}</li>
                     ))}
@@ -55,7 +59,9 @@ export function ModernPreview({ data }: TemplateProps) {
           )}
           {education.length > 0 && (
             <section className="mb-[10pt]">
-              <h2 className="mb-[4pt] text-[8pt] font-bold uppercase tracking-[1px]">Education</h2>
+              <h2 className="mb-[4pt] text-[8pt] font-bold uppercase leading-[12pt] tracking-[1px]">
+                Education
+              </h2>
               {education.map((edu) => (
                 <div key={edu.id} className="mb-[6pt] break-inside-avoid">
                   <p className="text-[9pt] font-bold">
@@ -70,7 +76,9 @@ export function ModernPreview({ data }: TemplateProps) {
           )}
           {projects.length > 0 && (
             <section className="mb-[10pt]">
-              <h2 className="mb-[4pt] text-[8pt] font-bold uppercase tracking-[1px]">Projects</h2>
+              <h2 className="mb-[4pt] text-[8pt] font-bold uppercase leading-[12pt] tracking-[1px]">
+                Projects
+              </h2>
               {projects.map((p) => (
                 <div key={p.id} className="mb-[6pt] break-inside-avoid">
                   <p className="text-[9pt] font-bold">
@@ -85,10 +93,12 @@ export function ModernPreview({ data }: TemplateProps) {
         </div>
 
         {/* Sidebar accent for skills/languages — matches PDF sidebar */}
-        <div className="flex-[0.9] bg-neutral-50 p-[12pt]">
+        <div className="min-w-0 flex-[0.9] bg-neutral-50 p-[12pt]">
           {skills.length > 0 && (
             <section className="mb-[10pt]">
-              <h2 className="mb-[4pt] text-[8pt] font-bold uppercase tracking-[1px]">Skills</h2>
+              <h2 className="mb-[4pt] text-[8pt] font-bold uppercase leading-[12pt] tracking-[1px]">
+                Skills
+              </h2>
               <div className="space-y-[4pt]">
                 {groupSkills(skills).map((g) => (
                   <div key={g.category} className="mb-[6pt]">
@@ -97,7 +107,7 @@ export function ModernPreview({ data }: TemplateProps) {
                       .filter((s) => (s.category || 'General') === g.category)
                       .map((s) => (
                         <div key={s.id} className="mb-[4pt]">
-                          <div className="flex justify-between text-[7pt]">
+                          <div className="flex justify-between text-[7pt] leading-[10.5pt]">
                             <span>{s.name}</span>
                             <span className="text-neutral-500">{s.level}/5</span>
                           </div>
@@ -123,8 +133,10 @@ export function ModernPreview({ data }: TemplateProps) {
           )}
           {languages.length > 0 && (
             <section className="mb-[10pt]">
-              <h2 className="mb-[4pt] text-[8pt] font-bold uppercase tracking-[1px]">Languages</h2>
-              <ul className="space-y-[2px] text-[8pt]">
+              <h2 className="mb-[4pt] text-[8pt] font-bold uppercase leading-[12pt] tracking-[1px]">
+                Languages
+              </h2>
+              <ul className="space-y-[2pt] text-[8pt] leading-[12pt]">
                 {languages.map((l) => (
                   <li key={l.id}>
                     {l.name}{' '}

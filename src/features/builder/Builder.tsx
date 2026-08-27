@@ -137,18 +137,12 @@ export function Builder() {
               transition={{ delay: 0.05 }}
               className="rounded-sm border border-neutral-200 bg-white p-4"
             >
-              <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-neutral-900">
-                Manage
-              </h2>
               <div className="space-y-3">
                 <div className="w-full">
                   <ExportButton />
-                  <p className="mt-1.5 text-xs text-neutral-500">
-                    A4 PDF with embedded fonts — downloads straight to your device.
-                  </p>
                 </div>
                 <div className="border-t border-neutral-100 pt-3">
-                  <p className="mb-2 text-xs font-medium uppercase tracking-wide text-neutral-500">
+                  <p className="mb-2 text-xs font-medium tracking-wide text-neutral-500">
                     Backup &amp; data
                   </p>
                   <BackupControls />
@@ -161,7 +155,7 @@ export function Builder() {
               transition={{ delay: 0.08 }}
               className="rounded-sm border border-neutral-200 bg-white p-4"
             >
-              <h2 className="mb-3 text-sm font-semibold">Template</h2>
+              <h2 className="mb-3 text-sm font-semibold uppercase">Template</h2>
               <TemplatePicker />
             </motion.div>
             <PersonalInfoSection />

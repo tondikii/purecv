@@ -107,9 +107,6 @@ export function ComboBox({
             })}
         </ul>
       </div>
-      {value.trim() !== '' && filtered.length === 0 && (
-        <p className="text-xs text-neutral-400">No suggestions — keep typing to add your own.</p>
-      )}
       {error && (
         <p id={errorId} className="text-xs text-red-700" role="alert">
           {error}
