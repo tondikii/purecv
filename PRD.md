@@ -68,7 +68,7 @@ Ship a resume builder where a first-time visitor can go from a blank page to a d
 3. Fill in the resume form section by section, in a left-hand sidebar
 4. Watch a live preview render on the right (desktop) or in a separate tab (mobile)
 5. Pick one of 3 templates
-6. Click **"Export PDF"** → file downloads
+6. Click **"Download PDF"** → file downloads
 7. Come back later → all data is restored automatically, no login required
 
 ---
@@ -77,15 +77,15 @@ Ship a resume builder where a first-time visitor can go from a blank page to a d
 
 ### Must-have (MVP)
 
-| ID    | Feature            | Detail                                                                                                                                                                                                                           |
-| ----- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| FR-01 | Resume data form   | Sections: Personal Info (name, title, email, phone, location, website), Summary, Experience (multi-entry: role, company, dates, achievement bullets), Education, Skills (with proficiency level), Languages, Projects (optional) |
-| FR-02 | Autosave           | Every keystroke is persisted to IndexedDB; a refresh or closed tab does not lose data                                                                                                                                            |
-| FR-03 | Live preview       | Resume renders in real time, in the selected template, as the form is filled in                                                                                                                                                  |
-| FR-04 | 3 templates        | **ATS Clean** (single column, no graphics — built to pass parsers), **Modern** (accent color, skill bars), **Minimal** (clean typography, no color)                                                                              |
-| FR-05 | PDF export         | Single A4 page (or a clearly defined pagination rule for longer resumes), embedded fonts, one-click download                                                                                                                     |
-| FR-06 | Demo data          | One click loads a sample resume (Lina's) so the product can be evaluated instantly, with no data entry                                                                                                                           |
-| FR-07 | Import/Export JSON | Backup and restore all user data via a `.json` file                                                                                                                                                                              |
+| ID    | Feature            | Detail                                                                                                                                                                                                                |
+| ----- | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| FR-01 | Resume data form   | Sections: Personal Info (name, title, email, phone, location, website), Summary, Experience (multi-entry: role, company, dates, achievement bullets), Education, Skills (with proficiency level), Languages, Projects |
+| FR-02 | Autosave           | Every keystroke is persisted to IndexedDB; a refresh or closed tab does not lose data                                                                                                                                 |
+| FR-03 | Live preview       | Resume renders in real time, in the selected template, as the form is filled in                                                                                                                                       |
+| FR-04 | 3 templates        | **ATS Clean** (single column, no graphics — built to pass parsers), **Modern** (accent color, skill bars), **Minimal** (clean typography, no color)                                                                   |
+| FR-05 | PDF export         | Single A4 page (or a clearly defined pagination rule for longer resumes), embedded fonts, one-click download                                                                                                          |
+| FR-06 | Demo data          | One click loads a sample resume (Lina's) so the product can be evaluated instantly, with no data entry                                                                                                                |
+| FR-07 | Import/Export JSON | Backup and restore all user data via a `.json` file                                                                                                                                                                   |
 
 ### Should-have (if time allows)
 

@@ -13,7 +13,7 @@ export function SummarySection() {
         placeholder="A short intro that says who you are and what you've done — keep it to 2-3 lines."
         value={summary}
         onChange={(e) => setSummary(e.target.value)}
-        minRows={3}
+        minRows={2}
       />
     </Section>
   )

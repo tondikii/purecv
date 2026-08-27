@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react'
+import { Download } from 'lucide-react'
 
 import { Button } from '../../components/ui/button'
+import { toast } from '../../components/ui/toast'
 import { getPdfFilename } from '../../lib/pdf-shared'
 import { useResumeStore } from '../../stores/resumeStore'
 import { useUiStore } from '../../stores/uiStore'
@@ -47,7 +49,7 @@ export function ExportButton() {
       setTimeout(() => URL.revokeObjectURL(url), 1000)
     } catch (err) {
       console.error('PDF export failed', err)
-      alert('Export failed. Please try again.')
+      toast('error', 'Export failed. Please try again.')
     } finally {
       setIsGenerating(false)
     }
@@ -56,12 +58,14 @@ export function ExportButton() {
   return (
     <Button
       variant="primary"
+      size="lg"
       onClick={handleExport}
       disabled={!isReady || isGenerating}
-      aria-label="Export PDF"
+      aria-label="Download PDF"
       className="w-full"
     >
-      {isGenerating ? 'Generating…' : 'Export PDF'}
+      <Download className="mr-2 h-4.5 w-4.5" />
+      {isGenerating ? 'Generating…' : 'Download PDF'}
     </Button>
   )
 }

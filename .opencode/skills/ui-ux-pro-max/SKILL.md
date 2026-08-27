@@ -136,7 +136,7 @@ If not, use the Master rules exclusively.
 Now, generate the code...
 ```
 
-### Step 2c: Design Dials (optional)
+### Step 2c: Design Dials
 
 Three optional 1-10 sliders that tune `--design-system` output without changing your query. Add any combination of them to the same command:
 

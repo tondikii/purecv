@@ -81,7 +81,7 @@ Detailed specs for core components with states and variants.
 ### Anatomy
 
 ```
-Label (optional)
+Label
 ┌─────────────────────────────────────┐
 │ [icon] Placeholder/Value   [action] │
 └─────────────────────────────────────┘

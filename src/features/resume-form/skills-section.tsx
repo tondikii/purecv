@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
 import { Plus } from 'lucide-react'
 
 import { Button } from '../../components/ui/button'
@@ -40,10 +41,10 @@ function SkillGroup({ category, skills }: { category: string; skills: Skill[] })
   }
 
   return (
-    <div className="rounded-sm border border-neutral-200 p-3">
-      <div className="mb-2 flex items-center justify-between gap-2">
+    <div className="rounded-sm border border-neutral-200 p-2.5">
+      <div className="mb-1.5 flex items-center justify-between gap-2">
         <Input
-          label="Category (optional)"
+          label="Category"
           value={catDraft}
           onChange={(e) => setCatDraft(e.target.value)}
           onKeyDown={(e) => {
@@ -56,7 +57,7 @@ function SkillGroup({ category, skills }: { category: string; skills: Skill[] })
           placeholder="e.g. Frameworks"
           className="max-w-[220px]"
         />
-        <span className="mt-1 shrink-0 text-xs text-neutral-400">
+        <span className="mt-1 shrink-0 text-[11px] text-neutral-400">
           {skills.length} {skills.length === 1 ? 'skill' : 'skills'}
         </span>
       </div>
@@ -69,15 +70,15 @@ function SkillGroup({ category, skills }: { category: string; skills: Skill[] })
       />
 
       {showLevel && skills.length > 0 && (
-        <div className="mt-2 rounded-sm bg-neutral-50 p-2">
-          <p className="mb-1.5 text-xs font-medium text-neutral-500">
+        <div className="mt-2 rounded-sm bg-neutral-50 p-1.5">
+          <p className="mb-1 text-[11px] font-medium text-neutral-500">
             Levels (used by Modern template)
           </p>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-1.5">
             {skills.map((sk) => (
               <span
                 key={sk.id}
-                className="inline-flex items-center gap-1.5 rounded-sm border border-neutral-200 bg-white px-2 py-1 text-xs text-neutral-700"
+                className="inline-flex items-center gap-1 rounded-sm border border-neutral-200 bg-white px-1.5 py-0.5 text-xs text-neutral-700"
               >
                 {sk.name || '(untitled)'}
                 <select
@@ -116,20 +117,31 @@ export function SkillsSection() {
   return (
     <Section title="Skills">
       {groups.size === 0 && (
-        <p className="mb-3 text-sm text-neutral-500">Add skills by category.</p>
+        <p className="mb-2 text-xs text-neutral-500">Add skills by category.</p>
       )}
-      <div className="space-y-3">
-        {[...groups.entries()].map(([category, list]) => (
-          <SkillGroup key={list[0].id} category={category} skills={list} />
-        ))}
+      <div className="space-y-2">
+        <AnimatePresence initial={false}>
+          {[...groups.entries()].map(([category, list]) => (
+            <motion.div
+              key={list[0].id}
+              layout
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, height: 0, marginBottom: 0, overflow: 'hidden' }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <SkillGroup category={category} skills={list} />
+            </motion.div>
+          ))}
+        </AnimatePresence>
       </div>
       <Button
         onClick={() => {
           addSkill('', 'General')
         }}
-        className="mt-3"
+        className="mt-2"
       >
-        <Plus className="mr-1 h-4 w-4" />
+        <Plus className="mr-1 h-3.5 w-3.5" />
         Add category
       </Button>
     </Section>

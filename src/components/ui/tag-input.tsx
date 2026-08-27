@@ -39,15 +39,15 @@ export function TagInput({
   const removeTag = (name: string) => onChange(tags.filter((t) => t !== name))
 
   return (
-    <div className="flex flex-col gap-1.5">
+    <div className="flex flex-col gap-1">
       {label && (
-        <label htmlFor={inputId} className="text-sm font-medium text-neutral-900">
+        <label htmlFor={inputId} className="text-xs font-medium text-neutral-900">
           {label}
         </label>
       )}
       <div
         onClick={() => inputRef.current?.focus()}
-        className="flex cursor-text flex-wrap items-center gap-1.5 rounded-sm border border-neutral-300 bg-white px-2 py-1.5 transition-colors hover:border-neutral-400 focus-within:border-neutral-900 focus-within:ring-2 focus-within:ring-neutral-900 focus-within:ring-offset-1"
+        className="flex cursor-text flex-wrap items-center gap-1 rounded-sm border border-neutral-300 bg-white px-2 py-1 transition-colors hover:border-neutral-400 focus-within:border-neutral-900 focus-within:ring-2 focus-within:ring-neutral-900 focus-within:ring-offset-1"
       >
         <AnimatePresence>
           {tags.filter(Boolean).map((tag) => (
@@ -57,7 +57,7 @@ export function TagInput({
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9 }}
               transition={{ duration: 0.15 }}
-              className="inline-flex items-center gap-1 rounded-sm bg-neutral-900 px-2 py-0.5 text-xs font-medium text-white"
+              className="inline-flex items-center gap-1 rounded-sm bg-neutral-900 px-1.5 py-0.5 text-[11px] font-medium text-white"
             >
               {tag}
               <button
@@ -67,9 +67,9 @@ export function TagInput({
                   e.stopPropagation()
                   removeTag(tag)
                 }}
-                className="flex h-3.5 w-3.5 cursor-pointer items-center justify-center rounded-sm hover:bg-white/20 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white"
+                className="flex h-3 w-3 cursor-pointer items-center justify-center rounded-sm hover:bg-white/20 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white"
               >
-                <X className="h-2.5 w-2.5" />
+                <X className="h-2 w-2" />
               </button>
             </motion.span>
           ))}
@@ -89,7 +89,7 @@ export function TagInput({
           }}
           onBlur={commit}
           placeholder={tags.length === 0 ? placeholder : ''}
-          className="min-w-[140px] flex-1 border-none bg-transparent px-0.5 py-0.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none"
+          className="min-w-[140px] flex-1 border-none bg-transparent px-0.5 py-0.5 text-[13px] text-neutral-900 placeholder:text-neutral-400 focus:outline-none"
         />
       </div>
     </div>

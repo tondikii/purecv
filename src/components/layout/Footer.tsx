@@ -1,10 +1,22 @@
+import { motion } from 'motion/react'
+
 export function Footer() {
   return (
-    <footer className="border-t border-neutral-100 bg-white">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-6 py-6 text-xs text-neutral-400 md:flex-row">
-        <span>© {new Date().getFullYear()} PureCV — your data stays on your device.</span>
-        <span className="text-neutral-300">Free · Offline · No account</span>
+    <motion.footer
+      initial={{ opacity: 0, y: 12 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-40px' }}
+      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+      className="border-t border-neutral-200/80 bg-white"
+    >
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-8 text-xs text-neutral-400">
+        <span className="flex items-center gap-2">
+          <span className="flex h-6 w-6 items-center justify-center rounded-md bg-neutral-900 text-[10px] font-bold text-white">
+            PC
+          </span>
+          © {new Date().getFullYear()} PureCV
+        </span>
       </div>
-    </footer>
+    </motion.footer>
   )
 }

@@ -42,7 +42,7 @@ test.describe('offline', () => {
     )
 
     // Export button should still be visible and enabled (no network)
-    const exportBtn = page.getByRole('button', { name: 'Export PDF' })
+    const exportBtn = page.getByRole('button', { name: 'Download PDF' })
     await expect(exportBtn).toBeVisible()
     await expect(exportBtn).toBeEnabled()
 

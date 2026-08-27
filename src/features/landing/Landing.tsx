@@ -1,12 +1,97 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { motion } from 'motion/react'
-import { ArrowRight, FileText, WifiOff } from 'lucide-react'
+import { motion, useReducedMotion } from 'motion/react'
+import {
+  ArrowRight,
+  Download,
+  FileCheck2,
+  LayoutTemplate,
+  PenLine,
+  Save,
+  ShieldCheck,
+} from 'lucide-react'
+import type { ReactNode } from 'react'
 
 import { demoResume } from '../../data/demoResume'
 import { ResponsivePaper } from '../../components/ui/responsive-paper'
 import { AtsCleanPreview } from '../../templates/ats-clean/AtsCleanPreview'
 import { seoConfig } from '../../lib/seo'
+
+const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1]
+
+/** Scroll-reveal wrapper that respects prefers-reduced-motion. */
+function Reveal({
+  children,
+  delay = 0,
+  className = '',
+}: {
+  children: ReactNode
+  delay?: number
+  className?: string
+}) {
+  const reduce = useReducedMotion()
+  return (
+    <motion.div
+      initial={reduce ? { opacity: 0 } : { opacity: 0, y: 20 }}
+      whileInView={reduce ? { opacity: 1 } : { opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{ duration: 0.55, delay, ease: EASE }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  )
+}
+
+const STEPS = [
+  {
+    n: '01',
+    icon: PenLine,
+    title: 'Fill the form',
+    desc: 'Add experience, education, and skills.',
+  },
+  {
+    n: '02',
+    icon: LayoutTemplate,
+    title: 'Pick a template',
+    desc: 'ATS Clean, Minimal, or Modern.',
+  },
+  {
+    n: '03',
+    icon: Download,
+    title: 'Download PDF',
+    desc: 'A4, one click, ready to submit.',
+  },
+]
+
+const FEATURES = [
+  {
+    icon: FileCheck2,
+    title: 'ATS-ready',
+    desc: 'Single-column, no graphics. Parsers read it cleanly.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Private',
+    desc: 'Your resume lives in your browser. It never leaves.',
+  },
+  {
+    icon: Save,
+    title: 'Autosave',
+    desc: "Saves as you type — there's no save button to forget.",
+  },
+]
+
+const FAQ = [
+  {
+    q: 'Will my resume pass ATS?',
+    a: 'ATS Clean and Minimal are single-column with selectable text — no tables, no images. Parsers read them without tricks.',
+  },
+  {
+    q: 'Where is my data stored?',
+    a: "In your browser's IndexedDB. Clear your site data, or export a JSON backup.",
+  },
+]
 
 export function Landing() {
   useEffect(() => {
@@ -39,188 +124,214 @@ export function Landing() {
     if (canonical) canonical.href = seoConfig.canonical
   }, [])
 
+  const reduce = useReducedMotion()
+  const heroContainer = {
+    hidden: {},
+    show: { transition: { staggerChildren: reduce ? 0 : 0.08 } },
+  }
+  const heroItem = {
+    hidden: reduce ? { opacity: 0 } : { opacity: 0, y: 16 },
+    show: reduce ? { opacity: 1 } : { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
+  }
+
   return (
     <main className="bg-white">
-      {/* Hero — left-right on desktop, stacked on mobile */}
-      <section className="relative isolate flex min-h-0 items-center overflow-hidden bg-white px-6 py-12 md:min-h-[calc(100vh-3.5rem)] md:py-6">
-        <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(#e5e5e5_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_60%_45%_at_50%_0%,#000_70%,transparent_110%)]" />
+      {/* ============ HERO ============ */}
+      <section className="relative isolate overflow-hidden bg-white">
+        {/* ambient background: dot grid + soft radial glow */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(#e5e5e5_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,#000_60%,transparent_110%)]"
+        />
+        <motion.div
+          aria-hidden
+          className="pointer-events-none absolute -top-40 left-1/2 -z-10 h-[560px] w-[900px] -translate-x-1/2 rounded-full bg-neutral-100/70 blur-3xl"
+          animate={reduce ? undefined : { opacity: [0.55, 1, 0.55], scale: [1, 1.1, 1] }}
+          transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
+        />
 
-        <div className="mx-auto grid w-full max-w-6xl items-center gap-10 md:grid-cols-2">
-          {/* Left: texts */}
+        <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-6 py-16 md:grid-cols-2 md:py-20 lg:py-24">
+          {/* Left: copy */}
           <motion.div
-            initial={{ opacity: 0, x: -12 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            variants={heroContainer}
+            initial="hidden"
+            animate="show"
             className="text-center md:text-left"
           >
-            <p className="text-xs font-medium tracking-[0.14em] text-neutral-500">
-              Free · No account · Works offline
-            </p>
-            <h1 className="mt-3 text-4xl font-bold leading-[1.05] tracking-tight text-neutral-900 md:text-[42px]">
-              {seoConfig.title}
-            </h1>
-            <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-neutral-600 md:mx-0">
-              Build an ATS-ready resume. No sign-up, works offline.
-            </p>
-            <div className="mt-7">
+            <motion.p
+              variants={heroItem}
+              className="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs font-medium text-neutral-600 shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
+            >
+              No account needed
+            </motion.p>
+
+            <motion.h1
+              variants={heroItem}
+              className="mt-5 text-4xl font-bold leading-[1.1] tracking-tight text-neutral-900 md:text-[46px]"
+            >
+              <span className="block">{`${seoConfig.title.split(' — ')[0]} — `}</span>
+              <span className="block text-neutral-500">
+                {seoConfig.title.split(' — ')[1] ?? ''}
+              </span>
+            </motion.h1>
+
+            <motion.p
+              variants={heroItem}
+              className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-neutral-600 md:mx-0"
+            >
+              An ATS-ready resume, from blank page to PDF in minutes.
+            </motion.p>
+
+            <motion.div
+              variants={heroItem}
+              className="mt-8 flex flex-col items-center gap-3 sm:flex-row md:justify-start"
+            >
               <Link
                 to="/builder"
-                className="group inline-flex items-center gap-2 rounded-sm bg-neutral-900 px-7 py-3 text-sm font-medium text-white transition-colors hover:bg-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
+                className="group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-neutral-900 px-7 py-3.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(0,0,0,0.3),0_8px_20px_-8px_rgba(0,0,0,0.4)] transition-all duration-200 hover:bg-neutral-700 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 sm:w-auto"
               >
                 Start your resume — free
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                  aria-hidden
+                />
               </Link>
-            </div>
+              <Link
+                to="/builder"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-neutral-300 bg-white px-7 py-3.5 text-sm font-medium text-neutral-900 transition-all duration-200 hover:border-neutral-400 hover:bg-neutral-50 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 sm:w-auto"
+              >
+                Start from a sample
+              </Link>
+            </motion.div>
           </motion.div>
 
-          {/* Right: full sample resume — scales to fit mobile, static A4 on desktop */}
+          {/* Right: clean A4 sample preview — nothing overlapping it */}
           <motion.div
-            initial={{ opacity: 0, y: 16, scale: 0.98 }}
+            initial={{ opacity: 0, y: 24, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.8, delay: 0.12, ease: EASE }}
             className="relative mx-auto w-full max-w-[460px]"
           >
             <motion.div
-              animate={{ y: [0, -4, 0] }}
+              animate={reduce ? undefined : { y: [0, -6, 0] }}
               transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-              className="rounded-sm border border-neutral-200 bg-white shadow-[0_16px_40px_-20px_rgba(0,0,0,0.15)] md:shadow-[0_20px_60px_-24px_rgba(0,0,0,0.15)]"
             >
-              <ResponsivePaper className="p-1">
-                {/* The real ATS Clean template at true A4 — identical to the builder preview and the exported PDF.
-                    nameAs="p" keeps the page to a single h1 for SEO/a11y. */}
-                <AtsCleanPreview data={demoResume} nameAs="p" />
-              </ResponsivePaper>
+              <div className="overflow-hidden rounded-lg border border-neutral-200/90 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.05),0_24px_48px_-24px_rgba(0,0,0,0.18)]">
+                {/* the real ATS Clean template at true A4 — identical to the builder preview and PDF */}
+                <ResponsivePaper className="p-1">
+                  <AtsCleanPreview data={demoResume} nameAs="p" />
+                </ResponsivePaper>
+              </div>
             </motion.div>
-            <div className="pointer-events-none absolute -inset-3 -z-10 rounded-sm border border-dashed border-neutral-200" />
           </motion.div>
         </div>
       </section>
 
-      {/* How it works — symmetric 3 steps */}
-      <section className="mx-auto max-w-5xl px-6 py-12">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-xl font-bold tracking-tight text-neutral-900">How it works</h2>
-          <p className="mt-2 text-sm text-neutral-600">Three steps, under five minutes.</p>
-        </div>
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
-          {[
-            {
-              n: '01',
-              title: 'Fill the form',
-              desc: 'Add experience, education, and skills. Autosaves as you type.',
-            },
-            {
-              n: '02',
-              title: 'Pick a template',
-              desc: 'ATS Clean, Minimal, or Modern — switch instantly.',
-            },
-            { n: '03', title: 'Export PDF', desc: 'One click, A4, embedded fonts. No server.' },
-          ].map((s, i) => (
-            <motion.div
-              key={s.n}
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.4, delay: i * 0.06 }}
-              className="rounded-sm border border-neutral-200 bg-white p-6 text-center"
-            >
-              <div className="mx-auto flex h-7 w-7 items-center justify-center rounded-full bg-neutral-900 text-xs font-bold text-white">
-                {s.n}
-              </div>
-              <h3 className="mt-3 text-sm font-semibold text-neutral-900">{s.title}</h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-neutral-600">{s.desc}</p>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* Features — 2 pillars, no redundancy */}
-      <section className="mx-auto max-w-3xl px-6 pb-12">
-        <div className="grid gap-6 md:grid-cols-2">
-          {[
-            {
-              icon: FileText,
-              title: 'ATS-ready',
-              desc: 'Clean layouts parsers read without tricks. No tables, no graphics in the PDF.',
-            },
-            {
-              icon: WifiOff,
-              title: 'Works offline',
-              desc: 'After first visit, everything works with no internet. Your data never leaves the browser.',
-            },
-          ].map((f, i) => (
-            <motion.div
-              key={f.title}
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.06 }}
-              className="flex gap-3 rounded-sm border border-neutral-200 bg-white p-5"
-            >
-              <f.icon className="mt-0.5 h-4 w-4 shrink-0 text-neutral-900" />
-              <div>
-                <h2 className="text-sm font-semibold text-neutral-900">{f.title}</h2>
-                <p className="mt-1 text-xs leading-relaxed text-neutral-600">{f.desc}</p>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="mx-auto max-w-3xl px-6 pb-12">
-        <h2 className="text-center text-lg font-bold text-neutral-900">Questions, answered</h2>
-        <div className="mt-6 space-y-4">
-          {[
-            {
-              q: 'Is it really free and offline?',
-              a: 'Yes. One visit loads the app. After that, it works with no internet. No account, no paywall.',
-            },
-            {
-              q: 'Will my resume pass ATS?',
-              a: 'ATS Clean and Minimal are single-column, no graphics, with selectable text — built to parse cleanly.',
-            },
-            {
-              q: 'Where is my data stored?',
-              a: 'Only in your browser (IndexedDB). We never see it. Clear your site data or use Export/Import JSON to back up.',
-            },
-          ].map((f) => (
-            <motion.div
-              key={f.q}
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="rounded-sm border border-neutral-100 bg-neutral-50 p-4"
-            >
-              <h3 className="text-sm font-medium text-neutral-900">{f.q}</h3>
-              <p className="mt-1 text-xs leading-relaxed text-neutral-600">{f.a}</p>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* Bottom CTA */}
-      <motion.section
-        initial={{ opacity: 0, y: 12 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-        className="mx-auto max-w-3xl px-6 pb-16"
-      >
-        <div className="rounded-sm border border-neutral-900 bg-neutral-900 px-8 py-8 text-center text-white">
-          <h2 className="text-xl font-bold tracking-tight">Ready to build?</h2>
-          <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-neutral-300">
-            Free, offline, no account. Your next PDF is one click away.
+      {/* ============ HOW IT WORKS ============ */}
+      <section className="mx-auto max-w-5xl px-6 py-20 md:py-24">
+        <Reveal className="mx-auto max-w-2xl text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-400">
+            How it works
           </p>
-          <Link
-            to="/builder"
-            className="mt-5 inline-flex items-center gap-2 rounded-sm bg-white px-7 py-2.5 text-sm font-medium text-neutral-900 transition-colors hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900"
-          >
-            Start your resume — free
-            <ArrowRight className="h-4 w-4" />
-          </Link>
+          <h2 className="mt-3 text-3xl font-bold tracking-tight text-neutral-900 md:text-4xl">
+            Three steps
+          </h2>
+        </Reveal>
+
+        <div className="relative mt-12 grid gap-5 md:grid-cols-3">
+          {STEPS.map((s, i) => (
+            <Reveal key={s.n} delay={i * 0.08}>
+              <div className="group relative h-full rounded-xl border border-neutral-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-neutral-300 hover:shadow-[0_16px_32px_-20px_rgba(0,0,0,0.2)]">
+                <div className="flex items-center justify-between">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-neutral-900 text-white transition-all duration-300 group-hover:scale-110 group-hover:bg-neutral-700">
+                    <s.icon className="h-4.5 w-4.5" aria-hidden />
+                  </span>
+                  <span className="text-3xl font-bold tracking-tight text-neutral-100 transition-colors duration-300 group-hover:text-neutral-300">
+                    {s.n}
+                  </span>
+                </div>
+                <h3 className="mt-5 text-sm font-semibold text-neutral-900">{s.title}</h3>
+                <p className="mt-1.5 text-[13px] leading-relaxed text-neutral-600">{s.desc}</p>
+              </div>
+            </Reveal>
+          ))}
         </div>
-      </motion.section>
+      </section>
+
+      {/* ============ FEATURES ============ */}
+      <section className="border-y border-neutral-100 bg-neutral-50/60">
+        <div className="mx-auto max-w-5xl px-6 py-20 md:py-24">
+          <Reveal className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-400">
+              Why PureCV
+            </p>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-neutral-900 md:text-4xl">
+              Three things we don't compromise on
+            </h2>
+          </Reveal>
+
+          <div className="mt-12 grid gap-5 md:grid-cols-3">
+            {FEATURES.map((f, i) => (
+              <Reveal key={f.title} delay={i * 0.08}>
+                <div className="group h-full rounded-xl border border-neutral-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-neutral-300 hover:shadow-[0_16px_32px_-20px_rgba(0,0,0,0.2)]">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-neutral-200 bg-neutral-50 text-neutral-900 transition-all duration-300 group-hover:scale-110 group-hover:border-neutral-300">
+                    <f.icon className="h-4.5 w-4.5" aria-hidden />
+                  </span>
+                  <h3 className="mt-5 text-sm font-semibold text-neutral-900">{f.title}</h3>
+                  <p className="mt-1.5 text-[13px] leading-relaxed text-neutral-600">{f.desc}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============ FAQ ============ */}
+      <section className="mx-auto max-w-3xl px-6 py-20 md:py-24">
+        <Reveal className="text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-400">FAQ</p>
+          <h2 className="mt-3 text-3xl font-bold tracking-tight text-neutral-900 md:text-4xl">
+            Questions, answered
+          </h2>
+        </Reveal>
+        <div className="mt-10 space-y-3">
+          {FAQ.map((f, i) => (
+            <Reveal key={f.q} delay={i * 0.06}>
+              <div className="rounded-xl border border-neutral-200 bg-white p-5 transition-colors hover:border-neutral-300">
+                <h3 className="text-sm font-semibold text-neutral-900">{f.q}</h3>
+                <p className="mt-1.5 text-[13px] leading-relaxed text-neutral-600">{f.a}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* ============ BOTTOM CTA ============ */}
+      <section className="mx-auto max-w-5xl px-6 pb-24">
+        <Reveal>
+          <div className="relative overflow-hidden rounded-2xl bg-neutral-900 px-8 py-14 text-center text-white">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:22px_22px] opacity-[0.08]"
+            />
+            <div className="relative">
+              <h2 className="mx-auto mt-3 max-w-xl text-3xl font-bold tracking-tight md:text-4xl">
+                Ready to build?
+              </h2>
+              <Link
+                to="/builder"
+                className="group mt-8 inline-flex items-center gap-2 rounded-lg bg-white px-7 py-3.5 text-sm font-semibold text-neutral-900 transition-all duration-200 hover:bg-neutral-100 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900"
+              >
+                Start your resume — free
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                  aria-hidden
+                />
+              </Link>
+            </div>
+          </div>
+        </Reveal>
+      </section>
     </main>
   )
 }

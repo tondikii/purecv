@@ -3,7 +3,7 @@ import * as fs from 'fs'
 import * as path from 'path'
 
 test.describe('create-to-export', () => {
-  test('blank → fill → switch 3 templates → export PDF non-empty', async ({ page }) => {
+  test('blank → fill → switch 3 templates → Download PDF non-empty', async ({ page }) => {
     await page.goto('/builder')
     await expect(page.getByText('Personal Info')).toBeVisible()
 
@@ -43,10 +43,10 @@ test.describe('create-to-export', () => {
       )
     }
 
-    // Export PDF — wait for download
+    // Download PDF — wait for download
     const [download] = await Promise.all([
       page.waitForEvent('download'),
-      page.getByRole('button', { name: 'Export PDF' }).click(),
+      page.getByRole('button', { name: 'Download PDF' }).click(),
     ])
     expect(download.suggestedFilename()).toMatch(/PureCV.*\.pdf/)
     const dlPath = await download.path()
@@ -61,7 +61,7 @@ test.describe('create-to-export', () => {
     await expect(page.getByText('Alex Morgan').first()).toBeVisible()
     const [download] = await Promise.all([
       page.waitForEvent('download'),
-      page.getByRole('button', { name: 'Export PDF' }).click(),
+      page.getByRole('button', { name: 'Download PDF' }).click(),
     ])
     const p = await download.path()
     expect(fs.statSync(p!).size).toBeGreaterThan(1000)
@@ -92,9 +92,10 @@ test.describe('create-to-export', () => {
     const jsonText = fs.readFileSync(dlPath!, 'utf-8')
     expect(jsonText).toContain('JSON Test')
 
-    // Clear
-    page.on('dialog', (d) => d.accept())
-    await page.getByRole('button', { name: 'Clear' }).click()
+    // Clear (custom confirm dialog)
+    await page.getByRole('button', { name: 'Clear' }).first().click()
+    await expect(page.getByRole('alertdialog')).toBeVisible()
+    await page.getByRole('button', { name: 'Clear' }).last().click()
     await expect(page.getByLabel('Full name')).toHaveValue('')
 
     // Import

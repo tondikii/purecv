@@ -15,7 +15,7 @@ export function PersonalInfoSection() {
 
   return (
     <Section title="Personal Info">
-      <div className="grid gap-4">
+      <div className="grid gap-2.5">
         <Input
           label="Full name"
           placeholder="Alex Morgan"

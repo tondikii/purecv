@@ -6,7 +6,7 @@ import { ExportButton } from '../ExportButton'
 describe('ExportButton', () => {
   it('renders disabled initially then enabled', async () => {
     render(<ExportButton />)
-    const btn = screen.getByRole('button', { name: 'Export PDF' })
+    const btn = screen.getByRole('button', { name: 'Download PDF' })
     expect(btn).toBeInTheDocument()
     // initially disabled due to isReady timeout
     expect(btn).toBeDisabled()

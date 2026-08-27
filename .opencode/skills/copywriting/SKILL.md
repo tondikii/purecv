@@ -24,6 +24,26 @@ Use you'll, don't, it's, we've, you're when spoken English would. PureCV is a di
 
 PureCV's core claim is privacy (`PRD.md:114`). Copy must never overpromise or sound like marketing fluff that undermines trust. Prefer understatement. Let facts carry weight.
 
+### 6. Relevance over completeness
+
+Every string must be essential to the product promise: build an ATS-ready resume, offline, free, no account, data stays on the device. If a fact doesn't help someone decide to use PureCV, drop it. Never include copy just to "fill the page" or because a section "should" have text.
+
+### 7. Human, not AI
+
+Copy must sound like a person said it — never like a language model. Banned tells: "In today's fast-paced world", "Whether you're... or...", balanced corporate hedging ("not only... but also"), uniform sentence rhythm, over-use of em-dashes, adjective stacking ("powerful, seamless, cutting-edge"). Read it aloud. If you can't imagine a competent friend saying it at a café, rewrite it.
+
+### 8. Concise — no TMI
+
+Say the least that still lands the point. Cut adverbs, qualifiers, subordinate clauses that add no decision value. One strong sentence beats three weak ones. "Free forever" beats "priced at $0 for all users, now and in the future."
+
+### 9. No redundancy — within a view or across views
+
+Each claim appears **exactly once**, in its most impactful place. Before shipping, scan the whole page AND the whole product and delete restated claims. If the hero says "no account", the stats band, features, FAQ, and footer must not say it again. One strong statement beats four weak repetitions.
+
+### 10. Effective
+
+Every string pushes toward the single goal of the view it lives in. Ask: "does this help the reader take the next step?" If not, cut it or sharpen it.
+
 ## Voice
 
 - Direct, calm, matter-of-fact. Like a competent friend helping you format a resume at a café.
@@ -69,11 +89,14 @@ PureCV's core claim is privacy (`PRD.md:114`). Copy must never overpromise or so
 
 ## Checklist Before Committing Copy
 
-- [ ] Read it aloud. Does it sound like a human?
+- [ ] Read it aloud. Does it sound like a human — not like a language model?
 - [ ] Varied sentence lengths? No three same-length sentences in a row.
-- [ ] Zero banned clichés?
+- [ ] Zero banned clichés and zero AI-sounding tells (§7)?
 - [ ] Could this describe any other product? If yes, make it specific to PureCV.
 - [ ] Contractions used where natural?
+- [ ] Concise? Nothing left that's non-essential (no TMI, §6 §8)?
+- [ ] Every claim stated exactly once — no redundancy within this view or across views (§9)?
+- [ ] Does each string help the reader take the next step (§10)?
 - [ ] Landing copy includes target keywords naturally (don't stuff) — see `seo` skill.
 - [ ] Demo resume reads like a real person's achievements with numbers, not filler ("Experienced professional seeking...")?
 
@@ -82,6 +105,6 @@ PureCV's core claim is privacy (`PRD.md:114`). Copy must never overpromise or so
 - `src/features/landing/**` — hero, feature sections, FAQ, footer
 - `src/features/resume-form/**` — labels, placeholders, helper text, empty states
 - `src/features/builder/**` — preview tab labels, template names/descriptions
-- `src/features/export/**` — Export PDF, Import/Export JSON copy
+- `src/features/export/**` — Download PDF, Import/Export JSON copy
 - `src/data/demoResume.ts` — every bullet must pass this skill
 - `src/lib/seo.ts` — title and meta description are copy, not just tags

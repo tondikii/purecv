@@ -3,6 +3,8 @@ import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 
 import { Footer } from '../components/layout/Footer'
 import { Navbar } from '../components/layout/Navbar'
+import { Toaster } from '../components/ui/toast'
+import { ConfirmDialogHost } from '../components/ui/confirm-dialog'
 import { Landing } from '../features/landing/Landing'
 
 const Builder = lazy(() =>
@@ -31,6 +33,8 @@ function Shell() {
         </Routes>
       </div>
       {isLanding && <Footer />}
+      <Toaster />
+      <ConfirmDialogHost />
     </div>
   )
 }

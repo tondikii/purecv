@@ -1,5 +1,6 @@
 import { useId, useMemo } from 'react'
 import { useCombobox } from 'downshift'
+import { AnimatePresence, motion } from 'motion/react'
 import { Check, ChevronDown } from 'lucide-react'
 
 type ComboBoxProps = {
@@ -55,8 +56,8 @@ export function ComboBox({
   })
 
   return (
-    <div className="flex min-w-0 flex-col gap-1.5">
-      <label htmlFor={fieldId} className="text-sm font-medium text-neutral-900">
+    <div className="flex min-w-0 flex-col gap-1">
+      <label htmlFor={fieldId} className="text-xs font-medium text-neutral-900">
         {label}
       </label>
       <div className="relative">
@@ -69,46 +70,53 @@ export function ComboBox({
           id={fieldId}
           placeholder={placeholder}
           autoComplete="off"
-          className={`w-full rounded-sm border bg-white py-2 pl-3 pr-9 text-sm text-neutral-900 transition-colors placeholder:text-neutral-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-1 disabled:opacity-50 ${
+          className={`w-full rounded-sm border bg-white py-1.5 pl-2.5 pr-8 text-[13px] text-neutral-900 transition-colors placeholder:text-neutral-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-1 disabled:opacity-50 ${
             error ? 'border-red-500' : 'border-neutral-300 hover:border-neutral-400'
           }`}
         />
         <button
           type="button"
           aria-label={`Show ${label} options`}
-          className="absolute right-2 top-1/2 flex h-5 w-5 -translate-y-1/2 cursor-pointer items-center justify-center rounded-sm text-neutral-400 hover:text-neutral-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900"
+          className="absolute right-2 top-1/2 flex h-4 w-4 -translate-y-1/2 cursor-pointer items-center justify-center rounded-sm text-neutral-400 transition-transform hover:text-neutral-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900"
           {...getToggleButtonProps()}
         >
-          <ChevronDown className="h-4 w-4" />
+          <ChevronDown
+            className={`h-3.5 w-3.5 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
+          />
         </button>
-        <ul
-          className={`absolute left-0 right-0 top-full z-50 mt-1 max-h-64 overflow-auto rounded-sm border border-neutral-200 bg-white py-1 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.2)] ${
-            isOpen && filtered.length > 0 ? 'block' : 'hidden'
-          }`}
-          {...getMenuProps()}
-        >
-          {isOpen &&
-            filtered.map((opt, index) => {
-              const isSelected = opt === value
-              return (
-                <li
-                  key={opt}
-                  {...getItemProps({ item: opt, index })}
-                  className={`flex cursor-pointer items-center justify-between gap-2 px-3 py-2 text-sm transition-colors ${
-                    highlightedIndex === index
-                      ? 'bg-neutral-100 text-neutral-900'
-                      : 'text-neutral-700'
-                  }`}
-                >
-                  <span className="truncate">{opt}</span>
-                  {isSelected && <Check className="h-4 w-4 shrink-0 text-neutral-900" />}
-                </li>
-              )
-            })}
-        </ul>
+        <AnimatePresence>
+          {isOpen && filtered.length > 0 && (
+            <motion.ul
+              initial={{ opacity: 0, y: -4, scale: 0.99 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -4, scale: 0.99 }}
+              transition={{ duration: 0.15, ease: 'easeOut' }}
+              className="absolute left-0 right-0 top-full z-50 mt-1 max-h-64 overflow-auto rounded-sm border border-neutral-200 bg-white py-1 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.2)]"
+              {...getMenuProps()}
+            >
+              {filtered.map((opt, index) => {
+                const isSelected = opt === value
+                return (
+                  <li
+                    key={opt}
+                    {...getItemProps({ item: opt, index })}
+                    className={`flex cursor-pointer items-center justify-between gap-2 px-2.5 py-1.5 text-[13px] transition-colors ${
+                      highlightedIndex === index
+                        ? 'bg-neutral-100 text-neutral-900'
+                        : 'text-neutral-700'
+                    }`}
+                  >
+                    <span className="truncate">{opt}</span>
+                    {isSelected && <Check className="h-3.5 w-3.5 shrink-0 text-neutral-900" />}
+                  </li>
+                )
+              })}
+            </motion.ul>
+          )}
+        </AnimatePresence>
       </div>
       {error && (
-        <p id={errorId} className="text-xs text-red-700" role="alert">
+        <p id={errorId} className="text-[11px] text-red-700" role="alert">
           {error}
         </p>
       )}

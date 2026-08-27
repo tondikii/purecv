@@ -1,18 +1,20 @@
-import type { ButtonHTMLAttributes } from 'react'
+import type { ButtonHTMLAttributes, Ref } from 'react'
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: 'primary' | 'secondary' | 'ghost' | 'danger' | 'dangerOutline'
   size?: 'sm' | 'md' | 'lg'
+  ref?: Ref<HTMLButtonElement>
 }
 
 export function Button({
   variant = 'primary',
   size = 'md',
   className = '',
+  ref,
   ...props
 }: ButtonProps) {
   const base =
-    'inline-flex cursor-pointer select-none items-center justify-center rounded-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 active:translate-y-px disabled:opacity-50 disabled:pointer-events-none'
+    'inline-flex cursor-pointer select-none items-center justify-center rounded-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 active:scale-[0.97] active:translate-y-px disabled:opacity-50 disabled:pointer-events-none'
   const variants = {
     primary: 'bg-neutral-900 text-white hover:bg-neutral-700',
     secondary:
@@ -23,11 +25,15 @@ export function Button({
       'border border-red-200 bg-white text-red-700 hover:border-red-500 hover:bg-red-50',
   }
   const sizes = {
-    sm: 'px-3 py-1.5 text-sm',
-    md: 'px-4 py-2 text-sm',
-    lg: 'px-6 py-3 text-base',
+    sm: 'px-2.5 py-1 text-xs',
+    md: 'px-3 py-1.5 text-[13px]',
+    lg: 'px-5 py-2.5 text-sm',
   }
   return (
-    <button className={`${base} ${variants[variant]} ${sizes[size]} ${className}`} {...props} />
+    <button
+      ref={ref}
+      className={`${base} ${variants[variant]} ${sizes[size]} ${className}`}
+      {...props}
+    />
   )
 }

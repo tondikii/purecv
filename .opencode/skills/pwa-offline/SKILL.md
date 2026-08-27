@@ -32,7 +32,7 @@ form input, autosave, live preview, template switch, PDF export, JSON import/exp
 - [ ] Load once online, go offline, refresh → app shell loads, data restores from Dexie.
 - [ ] Offline: edit field → autosave → refresh → edit persists.
 - [ ] Offline: switch template → preview updates.
-- [ ] Offline: Export PDF → downloads without network.
+- [ ] Offline: Download PDF → downloads without network.
 - [ ] Offline: Import/Export JSON → works.
 - [ ] Network tab after initial load shows no requests during any of the above.
 - [ ] `manifest.webmanifest` reachable, icons return 200.
