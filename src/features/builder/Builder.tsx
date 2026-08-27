@@ -56,7 +56,7 @@ function PreviewPane() {
           transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
           className="mx-auto w-full max-w-[794px] rounded-xl border border-neutral-200 bg-white shadow-xl overflow-hidden"
         >
-          <ResponsivePaper>
+          <ResponsivePaper className="shadow-md">
             {templateId === 'modern' ? (
               <ModernPreview data={data} />
             ) : templateId === 'minimal' ? (

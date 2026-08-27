@@ -98,7 +98,7 @@ export function ResponsivePaper({ children, className = '' }: ResponsivePaperPro
   }, [update])
 
   return (
-    <div ref={containerRef} className={`w-full overflow-visible ${className}`}>
+    <div ref={containerRef} className={`w-full overflow-hidden ${className}`}>
       {/* Center the scaled sheet: flex auto-margins never drift (no subpixel x) */}
       <div
         style={{
