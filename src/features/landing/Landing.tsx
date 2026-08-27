@@ -78,7 +78,7 @@ export function Landing() {
             initial={{ opacity: 0, y: 16, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="relative mx-auto w-full max-w-[420px] md:mx-0 md:ml-auto"
+            className="relative mx-auto w-full max-w-[460px]"
           >
             <motion.div
               animate={{ y: [0, -4, 0] }}
