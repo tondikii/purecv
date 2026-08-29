@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest'
 
 import {
-  COMPANIES,
   DEGREES,
   INSTITUTIONS,
   JOB_TITLES,
@@ -16,7 +15,6 @@ const LISTS: Record<string, string[]> = {
   LANGUAGES,
   PROFICIENCY_LEVELS,
   LOCATIONS,
-  COMPANIES,
   DEGREES,
   INSTITUTIONS,
   SKILL_CATEGORIES,
@@ -43,10 +41,6 @@ describe('hard-coded master data option sets', () => {
     expect(LOCATIONS).toContain('Remote')
     expect(LOCATIONS).toContain('Toronto, Canada')
     expect(LOCATIONS).toContain('Jakarta, Indonesia')
-
-    expect(COMPANIES).toContain('Google')
-    expect(COMPANIES).toContain('Shopify')
-    expect(COMPANIES).toContain('Freelance')
 
     expect(DEGREES).toContain('BSc')
     expect(DEGREES).toContain('MBA')
