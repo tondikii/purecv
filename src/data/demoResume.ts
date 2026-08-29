@@ -59,6 +59,10 @@ export const demoResume: ResumeData = {
       institution: 'University of Toronto',
       startDate: '2015-09',
       endDate: '2019-05',
+      bullets: [
+        'Graduated with High Distinction — top 10% of the faculty.',
+        "Wrote and defended a thesis on brand voice in B2B email, later reused as the content team's style guide.",
+      ],
     },
     {
       id: 'edu-cert',
@@ -66,6 +70,9 @@ export const demoResume: ResumeData = {
       institution: 'George Brown College',
       startDate: '2020-09',
       endDate: '2021-04',
+      bullets: [
+        'Capstone project analyzed 2 years of a retail email list — surfaced the segment strategy that informed Northstar’s re-engagement sends.',
+      ],
     },
   ],
   skills: [

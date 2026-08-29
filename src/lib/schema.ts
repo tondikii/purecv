@@ -38,6 +38,8 @@ const educationEntrySchema = z.object({
   institution: z.string(),
   startDate: isoDateSchema,
   endDate: isoDateSchema,
+  // Backward-compatible: resumes saved before achievements existed in education have no `bullets`.
+  bullets: z.array(z.string()).default([]),
 })
 
 const skillEntrySchema = z.object({

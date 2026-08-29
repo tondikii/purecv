@@ -1,5 +1,11 @@
 @import 'tailwindcss';
 
+/* Extra-wide breakpoint so large monitors use the available width instead of a
+   centered, narrow content band. Enables `3xl:` variants >= 1920px. */
+@theme {
+  --breakpoint-3xl: 120rem;
+}
+
 /* Vendored fonts — no Google Fonts runtime request */
 @font-face {
   font-family: 'Inter';

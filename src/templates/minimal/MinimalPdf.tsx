@@ -149,6 +149,11 @@ export function MinimalPdf({ data }: TemplateProps) {
                     ? ` · ${formatDateRange(edu.startDate, edu.endDate)}`
                     : ''}
                 </Text>
+                {edu.bullets.map((b, i) => (
+                  <Text key={i} style={styles.bullet}>
+                    • {b}
+                  </Text>
+                ))}
               </View>
             ))}
           </View>

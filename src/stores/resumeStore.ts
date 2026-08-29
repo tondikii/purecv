@@ -24,6 +24,9 @@ type ResumeStore = {
   addEducation: () => void
   updateEducation: (id: string, patch: Partial<Omit<ResumeData['education'][number], 'id'>>) => void
   removeEducation: (id: string) => void
+  addEducationBullet: (eduId: string) => void
+  updateEducationBullet: (eduId: string, index: number, value: string) => void
+  removeEducationBullet: (eduId: string, index: number) => void
   addSkill: (name: string, category: string) => void
   updateSkill: (id: string, patch: Partial<Omit<ResumeData['skills'][number], 'id'>>) => void
   removeSkill: (id: string) => void
@@ -132,7 +135,7 @@ export const useResumeStore = create<ResumeStore>((set) => ({
         ...s.data,
         education: [
           ...s.data.education,
-          { id: nanoid(), degree: '', institution: '', startDate: '', endDate: '' },
+          { id: nanoid(), degree: '', institution: '', startDate: '', endDate: '', bullets: [''] },
         ],
         meta: { ...s.data.meta, updatedAt: new Date().toISOString() },
       },
@@ -150,6 +153,38 @@ export const useResumeStore = create<ResumeStore>((set) => ({
       data: {
         ...s.data,
         education: s.data.education.filter((e) => e.id !== id),
+        meta: { ...s.data.meta, updatedAt: new Date().toISOString() },
+      },
+    })),
+  addEducationBullet: (eduId) =>
+    set((s) => ({
+      data: {
+        ...s.data,
+        education: s.data.education.map((e) =>
+          e.id === eduId ? { ...e, bullets: [...e.bullets, ''] } : e,
+        ),
+        meta: { ...s.data.meta, updatedAt: new Date().toISOString() },
+      },
+    })),
+  updateEducationBullet: (eduId, index, value) =>
+    set((s) => ({
+      data: {
+        ...s.data,
+        education: s.data.education.map((e) =>
+          e.id === eduId
+            ? { ...e, bullets: e.bullets.map((b, i) => (i === index ? value : b)) }
+            : e,
+        ),
+        meta: { ...s.data.meta, updatedAt: new Date().toISOString() },
+      },
+    })),
+  removeEducationBullet: (eduId, index) =>
+    set((s) => ({
+      data: {
+        ...s.data,
+        education: s.data.education.map((e) =>
+          e.id === eduId ? { ...e, bullets: e.bullets.filter((_, i) => i !== index) } : e,
+        ),
         meta: { ...s.data.meta, updatedAt: new Date().toISOString() },
       },
     })),

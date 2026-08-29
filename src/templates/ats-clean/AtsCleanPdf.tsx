@@ -143,6 +143,11 @@ export function AtsCleanPdf({ data }: TemplateProps) {
                   {edu.institution ? ` — ${edu.institution}` : ''}
                 </Text>
                 <Text style={styles.date}>{formatDateRange(edu.startDate, edu.endDate)}</Text>
+                {edu.bullets.map((b, i) => (
+                  <Text key={i} style={styles.bullet}>
+                    • {b}
+                  </Text>
+                ))}
               </View>
             ))}
           </View>

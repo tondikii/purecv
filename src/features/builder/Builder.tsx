@@ -64,7 +64,7 @@ function PreviewPane() {
           transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
           className="mx-auto w-fit max-w-full rounded-xl border border-neutral-200 bg-white shadow-xl overflow-hidden"
         >
-          <ResponsivePaper className="shadow-md">
+          <ResponsivePaper className="shadow-md" fitHeight={false}>
             {templateId === 'modern' ? (
               <ModernPreview data={data} />
             ) : templateId === 'minimal' ? (
@@ -102,7 +102,7 @@ export function Builder() {
   }, [])
 
   return (
-    <main className="mx-auto max-w-[1600px]">
+    <main className="mx-auto max-w-[1920px]">
       {/* Mobile tabs */}
       <div
         role="tablist"
@@ -151,7 +151,7 @@ export function Builder() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.4 }}
-          className={`${previewTab === 'preview' ? 'hidden md:block' : 'block'} w-full border-r border-gray-200 bg-neutral-100/60 p-3 md:w-[440px] md:overflow-y-auto md:p-4`}
+          className={`${previewTab === 'preview' ? 'hidden md:block' : 'block'} w-full border-r border-gray-200 bg-neutral-100/60 p-3 md:w-[440px] md:overflow-y-auto md:p-4 xl:w-[500px] xl:p-5 3xl:w-[540px]`}
           style={{ minHeight: 'calc(100vh - 3rem)' }}
         >
           <div className="space-y-3">
@@ -196,7 +196,7 @@ export function Builder() {
 
         {/* Preview pane — sticky, always visible, paper scrolls inside */}
         <div
-          className={`${previewTab === 'form' ? 'hidden md:block' : 'block'} flex-1 bg-neutral-100/60 md:sticky md:top-14 md:h-[calc(100vh-3.5rem)] md:overflow-y-auto md:p-4`}
+          className={`${previewTab === 'form' ? 'hidden md:block' : 'block'} flex-1 bg-neutral-100/60 md:sticky md:top-14 md:h-[calc(100vh-3.5rem)] md:overflow-y-auto md:p-4 xl:p-6`}
         >
           <PreviewPane />
         </div>

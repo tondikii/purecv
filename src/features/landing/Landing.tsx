@@ -150,7 +150,7 @@ export function Landing() {
           transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
         />
 
-        <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-6 py-16 md:grid-cols-2 md:py-20 lg:py-24">
+        <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-6 py-16 md:grid-cols-2 md:py-20 lg:py-24 xl:max-w-7xl xl:gap-16 xl:py-28 2xl:max-w-[1480px] 3xl:max-w-[1600px]">
           {/* Left: copy */}
           <motion.div
             variants={heroContainer}
@@ -167,7 +167,7 @@ export function Landing() {
 
             <motion.h1
               variants={heroItem}
-              className="mt-5 text-4xl font-bold leading-[1.1] tracking-tight text-neutral-900 md:text-[46px]"
+              className="mt-5 text-4xl font-bold leading-[1.1] tracking-tight text-neutral-900 md:text-[46px] xl:text-[54px] 2xl:text-[58px]"
             >
               <span className="block">{`${seoConfig.title.split(' — ')[0]} — `}</span>
               <span className="block text-neutral-500">
@@ -177,7 +177,7 @@ export function Landing() {
 
             <motion.p
               variants={heroItem}
-              className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-neutral-600 md:mx-0"
+              className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-neutral-600 md:mx-0 xl:max-w-2xl xl:text-lg"
             >
               An ATS-ready resume, from blank page to PDF in minutes.
             </motion.p>
@@ -210,7 +210,7 @@ export function Landing() {
             initial={{ opacity: 0, y: 24, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.12, ease: EASE }}
-            className="relative mx-auto w-full max-w-[460px]"
+            className="relative mx-auto w-full max-w-[350px] md:max-w-[460px] xl:max-w-[540px] 2xl:max-w-[560px]"
           >
             <motion.div
               animate={reduce ? undefined : { y: [0, -6, 0] }}
@@ -218,7 +218,7 @@ export function Landing() {
             >
               <div className="overflow-hidden rounded-lg border border-neutral-200/90 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.05),0_24px_48px_-24px_rgba(0,0,0,0.18)]">
                 {/* the real ATS Clean template at true A4 — identical to the builder preview and PDF */}
-                <ResponsivePaper className="p-1">
+                <ResponsivePaper className="p-1" fitHeight={false}>
                   <AtsCleanPreview data={demoResume} nameAs="p" />
                 </ResponsivePaper>
               </div>
@@ -228,12 +228,12 @@ export function Landing() {
       </section>
 
       {/* ============ HOW IT WORKS ============ */}
-      <section className="mx-auto max-w-5xl px-6 py-20 md:py-24">
+      <section className="mx-auto max-w-5xl px-6 py-20 md:py-24 xl:max-w-6xl 3xl:max-w-[1280px]">
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-400">
             How it works
           </p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-neutral-900 md:text-4xl">
+          <h2 className="mt-3 text-3xl font-bold tracking-tight text-neutral-900 md:text-4xl xl:text-[40px]">
             Three steps
           </h2>
         </Reveal>
@@ -260,12 +260,12 @@ export function Landing() {
 
       {/* ============ FEATURES ============ */}
       <section className="border-y border-neutral-100 bg-neutral-50/60">
-        <div className="mx-auto max-w-5xl px-6 py-20 md:py-24">
+        <div className="mx-auto max-w-5xl px-6 py-20 md:py-24 xl:max-w-6xl 3xl:max-w-[1280px]">
           <Reveal className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-400">
               Why PureCV
             </p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-neutral-900 md:text-4xl">
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-neutral-900 md:text-4xl xl:text-[40px]">
               Three things we don't compromise on
             </h2>
           </Reveal>
@@ -287,10 +287,10 @@ export function Landing() {
       </section>
 
       {/* ============ FAQ ============ */}
-      <section className="mx-auto max-w-3xl px-6 py-20 md:py-24">
+      <section className="mx-auto max-w-3xl px-6 py-20 md:py-24 xl:max-w-4xl">
         <Reveal className="text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-400">FAQ</p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-neutral-900 md:text-4xl">
+          <h2 className="mt-3 text-3xl font-bold tracking-tight text-neutral-900 md:text-4xl xl:text-[40px]">
             Questions, answered
           </h2>
         </Reveal>
@@ -307,7 +307,7 @@ export function Landing() {
       </section>
 
       {/* ============ BOTTOM CTA ============ */}
-      <section className="mx-auto max-w-5xl px-6 pb-24">
+      <section className="mx-auto max-w-5xl px-6 pb-24 xl:max-w-6xl 3xl:max-w-[1280px]">
         <Reveal>
           <div className="relative overflow-hidden rounded-2xl bg-neutral-900 px-8 py-14 text-center text-white">
             <div
@@ -315,7 +315,7 @@ export function Landing() {
               className="pointer-events-none absolute inset-0 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:22px_22px] opacity-[0.08]"
             />
             <div className="relative">
-              <h2 className="mx-auto mt-3 max-w-xl text-3xl font-bold tracking-tight md:text-4xl">
+              <h2 className="mx-auto mt-3 max-w-xl text-3xl font-bold tracking-tight md:text-4xl xl:text-[40px]">
                 Ready to build?
               </h2>
               <Link

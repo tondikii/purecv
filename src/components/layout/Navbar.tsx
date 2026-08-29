@@ -23,7 +23,7 @@ export function Navbar() {
           : 'border-neutral-200/80'
       }`}
     >
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6 xl:max-w-7xl 2xl:max-w-[1480px]">
         <Link
           to="/"
           className="group flex items-center gap-2 font-bold tracking-tight text-neutral-900"

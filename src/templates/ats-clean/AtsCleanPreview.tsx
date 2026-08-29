@@ -80,6 +80,13 @@ export function AtsCleanPreview({ data, nameAs = 'h1' }: AtsCleanPreviewProps) {
               <p className="text-[7pt] text-gray-500">
                 {formatDateRange(edu.startDate, edu.endDate)}
               </p>
+              {edu.bullets.length > 0 && (
+                <ul className="ml-[8pt] mt-[1pt] list-disc space-y-[1pt] text-[8pt] leading-[12pt]">
+                  {edu.bullets.map((b, i) => (
+                    <li key={i}>{b}</li>
+                  ))}
+                </ul>
+              )}
             </div>
           ))}
         </section>

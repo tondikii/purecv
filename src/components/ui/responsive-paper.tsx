@@ -11,6 +11,14 @@ const DESKTOP_VERTICAL_MARGIN = 48
 type ResponsivePaperProps = {
   children: ReactNode
   className?: string
+  /**
+   * Whether to also shrink the page to fit the available viewport height on
+   * desktop (used by the builder's sticky preview pane to avoid scrolling the
+   * whole page). Decorative usages that must stay deterministic across browser
+   * zoom (e.g. the landing hero sample) should set this to false so the paper
+   * fills its column width alone and never jumps when viewport height changes.
+   */
+  fitHeight?: boolean
 }
 
 /**
@@ -30,7 +38,11 @@ type ResponsivePaperProps = {
  * - Mobile: width-fit only, keeping the resume readable.
  * - The ratio is always exactly A4; content is never cropped or stretched.
  */
-export function ResponsivePaper({ children, className = '' }: ResponsivePaperProps) {
+export function ResponsivePaper({
+  children,
+  className = '',
+  fitHeight = true,
+}: ResponsivePaperProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
   const [dims, setDims] = useState<{ scale: number; height: number } | null>(null)
@@ -51,7 +63,7 @@ export function ResponsivePaper({ children, className = '' }: ResponsivePaperPro
     const singlePage = naturalH <= A4_HEIGHT + 4
 
     let next = widthScale
-    if (singlePage && window.innerWidth >= DESKTOP_MIN_WIDTH) {
+    if (singlePage && fitHeight && window.innerWidth >= DESKTOP_MIN_WIDTH) {
       const top = container.getBoundingClientRect().top
       const availableH = window.innerHeight - top - DESKTOP_VERTICAL_MARGIN
       if (availableH > 200) {

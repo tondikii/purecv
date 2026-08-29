@@ -212,6 +212,7 @@ type ResumeData = {
     institution: string
     startDate: string
     endDate: string
+    bullets: string[]
   }>
   skills: Array<{ id: string; name: string; category: string; level: number }> // category e.g. "Frameworks"; level 1-5 shown only in Modern
   languages: Array<{ id: string; name: string; proficiency: string }>

@@ -29,6 +29,7 @@ const validFull = {
       institution: 'University of Toronto',
       startDate: '2017-09',
       endDate: '2021-05',
+      bullets: ["Dean's List, 2018", 'Graduated with honours'],
     },
   ],
   skills: [{ id: 'sk1', name: 'SEO', category: 'Marketing', level: 4 }],
@@ -53,6 +54,27 @@ describe('resumeDataSchema', () => {
   it('safeParse returns success for valid', () => {
     const result = safeParseResumeData(validFull)
     expect(result.success).toBe(true)
+  })
+
+  it('legacy education entries without bullets default to empty array', () => {
+    const legacy = {
+      ...validFull,
+      education: [
+        {
+          id: 'edu-old',
+          degree: 'B.A.',
+          institution: 'Old U',
+          startDate: '2017-09',
+          endDate: '2021-05',
+          // `bullets` intentionally missing — saved before education achievements existed
+        },
+      ],
+    }
+    const result = safeParseResumeData(legacy)
+    expect(result.success).toBe(true)
+    if (result.success) {
+      expect(result.data.education[0].bullets).toEqual([])
+    }
   })
 
   it('empty strings allowed for optional fields', () => {

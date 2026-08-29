@@ -84,22 +84,28 @@ export function ComboBox({
             className={`h-3.5 w-3.5 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
           />
         </button>
-        <AnimatePresence>
-          {isOpen && filtered.length > 0 && (
-            <motion.ul
-              initial={{ opacity: 0, y: -4, scale: 0.99 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -4, scale: 0.99 }}
-              transition={{ duration: 0.15, ease: 'easeOut' }}
-              className="absolute left-0 right-0 top-full z-50 mt-1 max-h-64 overflow-auto rounded-sm border border-neutral-200 bg-white py-1 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.2)]"
-              {...getMenuProps()}
-            >
-              {filtered.map((opt, index) => {
+        {/* getMenuProps must stay mounted even when closed so downshift can
+            associate the listbox with the input — this silences its
+            "forgot to call getMenuProps" warning. */}
+        <ul
+          {...getMenuProps({
+            className: `absolute left-0 right-0 top-full z-50 mt-1 max-h-64 overflow-auto rounded-sm border border-neutral-200 bg-white shadow-[0_8px_24px_-12px_rgba(0,0,0,0.2)] ${
+              isOpen && filtered.length > 0 ? 'py-1' : 'pointer-events-none'
+            }`,
+          })}
+        >
+          <AnimatePresence initial={false}>
+            {isOpen &&
+              filtered.map((opt, index) => {
                 const isSelected = opt === value
                 return (
-                  <li
+                  <motion.li
                     key={opt}
                     {...getItemProps({ item: opt, index })}
+                    initial={{ opacity: 0, y: -4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.15, ease: 'easeOut' }}
                     className={`flex cursor-pointer items-center justify-between gap-2 px-2.5 py-1.5 text-[13px] transition-colors ${
                       highlightedIndex === index
                         ? 'bg-neutral-100 text-neutral-900'
@@ -108,12 +114,11 @@ export function ComboBox({
                   >
                     <span className="truncate">{opt}</span>
                     {isSelected && <Check className="h-3.5 w-3.5 shrink-0 text-neutral-900" />}
-                  </li>
+                  </motion.li>
                 )
               })}
-            </motion.ul>
-          )}
-        </AnimatePresence>
+          </AnimatePresence>
+        </ul>
       </div>
       {error && (
         <p id={errorId} className="text-[11px] text-red-700" role="alert">

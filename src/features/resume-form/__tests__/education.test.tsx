@@ -33,4 +33,34 @@ describe('EducationSection', () => {
     await user.type(degree, 'BSc')
     expect(useResumeStore.getState().data.education[0].degree).toBe('BSc')
   })
+
+  it('adds, updates and removes achievements', async () => {
+    const user = userEvent.setup()
+    render(<EducationSection />)
+    await user.click(screen.getByRole('button', { name: 'Add education' }))
+    // adding an entry seeds one empty achievement bullet
+    const edu = useResumeStore.getState().data.education[0]
+    expect(edu.bullets).toEqual([''])
+    const firstBullet = screen.getByLabelText('Achievement 1')
+    await user.type(firstBullet, "Dean's List")
+    expect(useResumeStore.getState().data.education[0].bullets).toEqual(["Dean's List"])
+    // Enter adds a new bullet
+    await user.keyboard('{Enter}')
+    await user.type(screen.getByLabelText('Achievement 2'), 'Honours grad')
+    expect(useResumeStore.getState().data.education[0].bullets).toEqual([
+      "Dean's List",
+      'Honours grad',
+    ])
+    // remove the first achievement
+    await user.click(screen.getByRole('button', { name: 'Remove achievement 1' }))
+    expect(useResumeStore.getState().data.education[0].bullets).toEqual(['Honours grad'])
+  })
+
+  it('renders a custom (non-native) date picker', async () => {
+    useResumeStore.getState().addEducation()
+    render(<EducationSection />)
+    expect(document.querySelector('input[type="month"]')).toBeNull()
+    const triggers = screen.getAllByRole('button', { name: /Select date/i })
+    expect(triggers).toHaveLength(2)
+  })
 })

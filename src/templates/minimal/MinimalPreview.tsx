@@ -66,6 +66,13 @@ export function MinimalPreview({ data }: TemplateProps) {
                   ? `· ${formatDateRange(edu.startDate, edu.endDate)}`
                   : ''}
               </p>
+              {edu.bullets.length > 0 && (
+                <ul className="ml-[8pt] list-disc space-y-[1pt] text-[8pt] text-gray-700">
+                  {edu.bullets.map((b, i) => (
+                    <li key={i}>{b}</li>
+                  ))}
+                </ul>
+              )}
             </div>
           ))}
         </section>
