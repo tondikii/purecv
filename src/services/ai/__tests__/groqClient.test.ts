@@ -53,10 +53,33 @@ describe('groqClient', () => {
     expect(init.method).toBe('POST')
     expect(init.headers).toMatchObject({ Authorization: 'Bearer test-key' })
     const body = JSON.parse(init.body)
-    expect(body.model).toBe('llama-3.3-70b-versatile')
+    expect(body.model).toBe('openai/gpt-oss-120b')
     expect(body.messages[0].role).toBe('system')
     expect(body.messages[1].role).toBe('user')
     expect(body.messages[1].content).toContain('USER DATA (JSON)')
+  })
+
+  it('uses the VITE_GROQ_MODEL override when provided', async () => {
+    vi.stubEnv('VITE_GROQ_MODEL', 'openai/gpt-oss-20b')
+    const fetchMock = vi.fn().mockResolvedValue(mockResponse(groqPayload('Done')))
+    vi.stubGlobal('fetch', fetchMock)
+
+    await generateSummary({}, 'generate')
+
+    const [, init] = fetchMock.mock.calls[0]
+    expect(JSON.parse(init.body).model).toBe('openai/gpt-oss-20b')
+  })
+
+  it('surfaces a clear MODEL_NOT_FOUND error with the model name on a 404', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue(mockResponse({ error: { message: 'model not found' } }, 404)),
+    )
+    await expect(generateSummary({}, 'generate')).rejects.toMatchObject({
+      name: 'GroqError',
+      code: 'MODEL_NOT_FOUND',
+    })
+    await expect(generateSummary({}, 'generate')).rejects.toThrow(/openai\/gpt-oss-120b/)
   })
 
   it('parses achievement bullets from JSON mode output', async () => {

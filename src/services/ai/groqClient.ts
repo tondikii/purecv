@@ -5,18 +5,28 @@
  * Function / Cloudflare Worker) that holds the key server-side.
  *
  * TODO(security): implement server-side proxy and remove the browser key exposure.
+ *
+ * Model: defaults to `openai/gpt-oss-120b` (available on the free/developer plan).
+ * Override with VITE_GROQ_MODEL. Note `llama-3.3-70b-versatile` is Enterprise-only and
+ * returns 404 on a free key.
  */
 
 import type { AiResumeContext } from './buildResumeContext'
 
 const GROQ_ENDPOINT = 'https://api.groq.com/openai/v1/chat/completions'
-const GROQ_MODEL = 'llama-3.3-70b-versatile'
+const DEFAULT_GROQ_MODEL = 'openai/gpt-oss-120b'
 const RETRY_DELAY_MS = 1500
 
 export type AiMode = 'generate' | 'polish'
 
 export type GroqErrorCode =
-  'MISSING_API_KEY' | 'RATE_LIMIT' | 'UNAUTHORIZED' | 'NETWORK' | 'BAD_RESPONSE' | 'SERVER'
+  | 'MISSING_API_KEY'
+  | 'RATE_LIMIT'
+  | 'UNAUTHORIZED'
+  | 'NETWORK'
+  | 'BAD_RESPONSE'
+  | 'SERVER'
+  | 'MODEL_NOT_FOUND'
 
 export class GroqError extends Error {
   readonly code: GroqErrorCode
@@ -28,14 +38,20 @@ export class GroqError extends Error {
   }
 }
 
-const ERROR_MESSAGES: Record<GroqErrorCode, string> = {
+const ERROR_MESSAGES: Record<Exclude<GroqErrorCode, 'MODEL_NOT_FOUND'>, string> = {
   MISSING_API_KEY:
     "You haven't added a Groq API key yet. Put VITE_GROQ_API_KEY in a .env.local file and restart the dev server.",
   RATE_LIMIT: "Groq's free tier is busy right now — give it a moment and try again.",
   UNAUTHORIZED: "Your Groq API key wasn't accepted. Double-check VITE_GROQ_API_KEY in .env.local.",
   NETWORK: "Couldn't reach Groq. Check your internet connection and try again.",
   BAD_RESPONSE: "Groq's answer didn't come back in the expected format. Please try again.",
-  SERVER: 'Groq is having trouble right now. Please try again in a moment.',
+  SERVER:
+    'Groq returned an unexpected status. Check that the configured model is available on your plan (set VITE_GROQ_MODEL) and try again.',
+}
+
+function getModel(): string | undefined {
+  const model = import.meta.env.VITE_GROQ_MODEL as unknown
+  return typeof model === 'string' && model.trim() !== '' ? model.trim() : undefined
 }
 
 function getApiKey(): string | undefined {
@@ -64,7 +80,7 @@ async function callGroqRaw(messages: ChatMessage[], jsonMode: boolean): Promise<
   }
 
   const body = {
-    model: GROQ_MODEL,
+    model: getModel() ?? DEFAULT_GROQ_MODEL,
     messages,
     temperature: 0.7,
     max_tokens: 1500,
@@ -103,6 +119,16 @@ async function callGroqRaw(messages: ChatMessage[], jsonMode: boolean): Promise<
 
   if (response.status === 401 || response.status === 403) {
     throw new GroqError('UNAUTHORIZED', ERROR_MESSAGES.UNAUTHORIZED)
+  }
+
+  // 404 from Groq almost always means the model ID is invalid or not available
+  // on the API key's plan (e.g. llama-3.3-70b-versatile is Enterprise-only now).
+  if (response.status === 404) {
+    const model = getModel() ?? DEFAULT_GROQ_MODEL
+    throw new GroqError(
+      'MODEL_NOT_FOUND',
+      `Groq couldn't find the model "${model}". It may be deprecated or unavailable on your plan — set VITE_GROQ_MODEL in .env.local to an available model (e.g. openai/gpt-oss-120b) and restart the dev server.`,
+    )
   }
 
   if (!response.ok) {
