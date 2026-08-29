@@ -87,6 +87,24 @@
 
 ---
 
+## Phase 5 — AI Assist: Generate & Polish (Summary, Experience)
+
+> Iteration 1 of AI assist. **Privacy note (explicit exception to `AGENTS.md §0`):** the Groq call is the only code path that sends user data off-device, and it is **strictly user-triggered** — a Groq request appears in the Network tab only when the user clicks the AI button, never on autosave/preview/export, never in the background. This is acceptable for **local development only**; the lock before shipping is a backend proxy (Vercel Edge / Cloudflare Worker) that holds the key server-side. `groqClient.ts` must carry the SECURITY TODO comment; reviewers block deploy without it. Execute T-50 → T-55 before any T-S* stretch.
+
+- [x] **T-50 — AI context builder (`src/services/ai/buildResumeContext.ts`)** — Extract & summarize every **filled** field from `useResumeStore.getState().data`: skills (name + category), experience (role, company, dates, existing bullets per entry), education (degree, institution, dates, bullets), projects (name, link, description), languages (name, proficiency). **Skip empty/blank fields entirely** — never emit "N/A" or placeholder values. Return one structured context object (JSON-shaped, clearly labeled keys) shared by both `generateSummary()` and `generateAchievements()` so the "collect all relevant data" logic is not duplicated/inconsistent. Unit tests: empty resume → minimal context with no empty keys; partial resume → only filled sections present; full (demo) resume → every section populated; test asserts no `fetch` is called — _Depends: T-11, T-08_
+
+- [x] **T-51 — Groq client (`src/services/ai/groqClient.ts`) + env wiring** — Single service module wrapping all API calls; native `fetch` to `https://api.groq.com/openai/v1/chat/completions` (OpenAI-compatible, no SDK), model `llama-3.3-70b-versatile`, key from `import.meta.env.VITE_GROQ_API_KEY`. Exports `generateSummary(context, mode: 'generate' | 'polish'): Promise<string>` and `generateAchievements(context, mode): Promise<string[]>`; achievements use Groq JSON mode (`response_format: { type: 'json_object' }`) with explicit prompt instruction, parsed to `string[]` at the boundary. System prompt bans inventing facts (companies, numbers, dates, titles, skills not in user input) — task is to reformulate & connect existing data only. Handle free-tier 429 (simple retry or clear message) and invalid-key/network errors with actionable messages. Top-of-file comment: exact SECURITY TODO (browser-exposed `VITE_GROQ_API_KEY`, OK for local dev only, move behind backend proxy before production). No component imports Groq directly — everything goes through this module/hook. Add `.env.local.example` with placeholder `VITE_GROQ_API_KEY=your_key_here`; verify `.gitignore` covers `.env.local`. Tests with mocked `fetch`: summary success, achievements success (JSON array parse), malformed JSON, 429, 401 — _Depends: T-50_
+
+- [x] **T-52 — Reusable hook (`src/hooks/useAiAssist.ts`)** — Wraps loading/error/result state around `groqClient` so `summary-section` and `experience-section` share identical UX logic (e.g. `{ status: 'idle' | 'loading' | 'success' | 'error', result, error, run(mode), reset }`). Components never call `groqClient` directly. Tests: idle→loading→success lifecycle; error clears result — _Depends: T-51_
+
+- [x] **T-53 — Summary section AI UI (`summary-section.tsx`)** — Small AI action button near the summary textarea: **"✨ Generate with AI"** when field is empty, **"✨ Polish with AI"** when it has content; loading = disabled + spinner + "Generating…". Result appears in a small preview panel labelled **"AI suggestion"** with **Accept** (writes to the field) / **Discard** (leaves the field untouched) — never auto-overwrite. Show the one-time per-section microcopy (info icon/tooltip): "Let AI write your summary using the skills, experience, education, and projects you've already added — no need to start from a blank page." If all other data (skills/experience/etc.) is empty, still allow the click but show the hint "Fill in your experience or skills first for a more accurate summary". Clear, actionable error state (invalid key, network, 429) — no silent fail. Use `motion/react` transitions consistent with `Builder.tsx`; accessible (labels, focus, `aria-live` for errors). Component tests: label switches by empty/filled, loading state on pending, Accept writes to store, Discard does not, empty-data hint shows, error surfaces — _Depends: T-52, T-16_
+
+- [x] **T-54 — Experience entry AI UI (`experience-section.tsx`)** — Per-entry AI control near the achievements bullets, with per-entry state isolation (extract a colocated subcomponent). Button: **"✨ Generate with AI"** when the entry's bullets are empty, **"✨ Polish with AI"** otherwise. Output is a list of bullet strings in an "AI suggestion" preview with Accept (writes to that entry's `bullets`) / Discard. Same loading spinner, per-section first-time microcopy: "Let AI turn your notes into strong, achievement-focused bullet points, using your skills and projects for extra context recruiters look for." Hint when skills/projects are empty (button still works). Clear error handling as in T-53. Tests: generate flow only writes on Accept, Discard leaves bullets unchanged, two entries don't share AI state, error handling — _Depends: T-52, T-16_
+
+- [x] **T-55 — Env docs + privacy/network audit + green suite + copywriting pass** — `.env.local.example` committed; `.gitignore` confirmed to ignore `.env.local`; grep audit proves Groq `fetch` lives **only** in `groqClient.ts` and all components call only the service/hook; Network tab mental model: no background traffic, request only on explicit AI click. Copy reviewed against `copywriting` skill — no overclaiming ("guaranteed"/"perfect"), value phrased believably (saves time, professional framing built from the user's own data). `vitest run` + `eslint` green; tests from T-50→T-54 all pass — _Depends: T-53, T-54_
+
+---
+
 ## Stretch — Should-Haves (only after Checkpoint 2, cut before must-haves)
 
 - [ ] **T-S01 — Drag-and-drop section reordering (`SR-01`)** — Handle per section/entry; order updates `ResumeData` + persists; keyboard move up/down; Playwright drag test; no autosave break — _Depends: T-22_
@@ -108,6 +126,8 @@ T-08 → T-09 → T-10 → T-11 → T-13 → T-47
          └→ T-14 ─┘  └→ T-19→T-21
 T-23 → T-24→T-26 → T-27
 T-29 → T-30→T-32 → T-33
+T-50 → T-51 → T-52 → T-53 → T-55
+                 └→ T-54 ──┘
 ```
 
 ## Execution Rules
