@@ -1,11 +1,11 @@
-import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Plus } from 'lucide-react'
 
 import { Button } from '../../components/ui/button'
-import { Input } from '../../components/ui/input'
+import { ComboBox } from '../../components/ui/combobox'
 import { Section } from '../../components/ui/section'
 import { TagInput } from '../../components/ui/tag-input'
+import { SKILL_CATEGORIES } from '../../data/options'
 import { useResumeStore } from '../../stores/resumeStore'
 import { useUiStore } from '../../stores/uiStore'
 import type { ResumeData } from '../../types/resume'
@@ -13,22 +13,17 @@ import type { ResumeData } from '../../types/resume'
 type Skill = ResumeData['skills'][number]
 
 function SkillGroup({ category, skills }: { category: string; skills: Skill[] }) {
-  const [catDraft, setCatDraft] = useState(category)
   const addSkill = useResumeStore((s) => s.addSkill)
   const updateSkill = useResumeStore((s) => s.updateSkill)
   const removeSkill = useResumeStore((s) => s.removeSkill)
-  const renameCategory = useResumeStore((s) => s.renameSkillCategory)
   const templateId = useUiStore((s) => s.templateId)
   const showLevel = templateId === 'modern'
 
-  useEffect(() => {
-    setCatDraft(category)
-  }, [category])
-
-  const commitCategory = () => {
-    const next = catDraft.trim()
-    if (next !== category) renameCategory(category, next)
-    setCatDraft(next)
+  const setCategory = (next: string) => {
+    // Apply to every skill anchored in this group. This is more robust than
+    // renaming by the (possibly 'General') group key, because a group with an
+    // explicitly cleared category stores '' while still displaying 'General'.
+    skills.forEach((sk) => updateSkill(sk.id, { category: next }))
   }
 
   const applyNames = (names: string[]) => {
@@ -43,19 +38,12 @@ function SkillGroup({ category, skills }: { category: string; skills: Skill[] })
   return (
     <div className="rounded-sm border border-neutral-200 p-2.5">
       <div className="mb-1.5 flex items-center justify-between gap-2">
-        <Input
+        <ComboBox
           label="Category"
-          value={catDraft}
-          onChange={(e) => setCatDraft(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') {
-              e.preventDefault()
-              ;(e.target as HTMLInputElement).blur()
-            }
-          }}
-          onBlur={commitCategory}
+          options={SKILL_CATEGORIES}
+          value={category}
+          onChange={setCategory}
           placeholder="e.g. Frameworks"
-          className="max-w-[220px]"
         />
         <span className="mt-1 shrink-0 text-[11px] text-neutral-400">
           {skills.length} {skills.length === 1 ? 'skill' : 'skills'}

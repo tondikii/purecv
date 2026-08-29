@@ -3,9 +3,10 @@ import { Plus, Trash2 } from 'lucide-react'
 
 import { AutoGrowTextarea } from '../../components/ui/auto-grow-textarea'
 import { Button } from '../../components/ui/button'
+import { ComboBox } from '../../components/ui/combobox'
 import { DateField } from '../../components/ui/date-field'
-import { Input } from '../../components/ui/input'
 import { Section } from '../../components/ui/section'
+import { DEGREES, INSTITUTIONS } from '../../data/options'
 import { useResumeStore } from '../../stores/resumeStore'
 
 export function EducationSection() {
@@ -50,16 +51,18 @@ export function EducationSection() {
               </div>
               <div className="grid gap-2">
                 <div className="grid gap-2 sm:grid-cols-2">
-                  <Input
+                  <ComboBox
                     label="Degree"
+                    options={DEGREES}
                     value={edu.degree}
-                    onChange={(e) => updateEducation(edu.id, { degree: e.target.value })}
+                    onChange={(v) => updateEducation(edu.id, { degree: v })}
                     placeholder="B.A. Communications"
                   />
-                  <Input
+                  <ComboBox
                     label="Institution"
+                    options={INSTITUTIONS}
                     value={edu.institution}
-                    onChange={(e) => updateEducation(edu.id, { institution: e.target.value })}
+                    onChange={(v) => updateEducation(edu.id, { institution: v })}
                     placeholder="University of Toronto"
                   />
                 </div>

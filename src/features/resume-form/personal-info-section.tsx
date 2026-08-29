@@ -2,7 +2,7 @@ import { useResumeStore } from '../../stores/resumeStore'
 import { ComboBox } from '../../components/ui/combobox'
 import { Input } from '../../components/ui/input'
 import { Section } from '../../components/ui/section'
-import { JOB_TITLES } from '../../data/options'
+import { JOB_TITLES, LOCATIONS } from '../../data/options'
 
 export function PersonalInfoSection() {
   const personalInfo = useResumeStore((s) => s.data.personalInfo)
@@ -44,11 +44,12 @@ export function PersonalInfoSection() {
           onChange={(e) => setPersonalInfo({ phone: e.target.value })}
           type="tel"
         />
-        <Input
+        <ComboBox
           label="Location"
+          options={LOCATIONS}
           placeholder="Toronto, Canada"
           value={personalInfo.location}
-          onChange={(e) => setPersonalInfo({ location: e.target.value })}
+          onChange={(v) => setPersonalInfo({ location: v })}
         />
         <Input
           label="Website"

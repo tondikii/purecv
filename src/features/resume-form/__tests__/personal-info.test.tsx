@@ -42,6 +42,13 @@ describe('PersonalInfoSection', () => {
     expect(emailInput).toHaveAttribute('aria-invalid', 'true')
   })
 
+  it('Location combobox suggests curated master data', async () => {
+    const user = userEvent.setup()
+    render(<PersonalInfoSection />)
+    await user.type(screen.getByLabelText('Location'), 'Toro')
+    expect(await screen.findByText('Toronto, Canada')).toBeInTheDocument()
+  })
+
   it('has accessible labels', () => {
     render(<PersonalInfoSection />)
     expect(screen.getByLabelText('Full name')).toBeInTheDocument()

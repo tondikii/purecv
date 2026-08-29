@@ -49,6 +49,17 @@ describe('Skills/Languages/Projects', () => {
     expect(screen.getByText('React')).toBeInTheDocument()
   })
 
+  it('skills: category combobox suggests curated options', async () => {
+    const user = userEvent.setup()
+    render(<SkillsSection />)
+    await user.click(screen.getByRole('button', { name: 'Add category' }))
+    const categoryInput = screen.getByLabelText('Category')
+    await user.click(categoryInput)
+    await user.keyboard('{Control>}a{/Control}')
+    await user.keyboard('Frame')
+    expect(await screen.findByText('Frameworks')).toBeInTheDocument()
+  })
+
   it('skills: rename category commits on Enter', async () => {
     const user = userEvent.setup()
     render(<SkillsSection />)

@@ -34,6 +34,17 @@ describe('EducationSection', () => {
     expect(useResumeStore.getState().data.education[0].degree).toBe('BSc')
   })
 
+  it('Degree and Institution comboboxes suggest curated master data', async () => {
+    const user = userEvent.setup()
+    render(<EducationSection />)
+    await user.click(screen.getByRole('button', { name: 'Add education' }))
+    // typing into the combobox opens a dropdown with matching options
+    await user.type(screen.getByLabelText('Degree'), 'BSc')
+    expect((await screen.findAllByText('BSc')).length).toBeGreaterThan(0)
+    await user.type(screen.getByLabelText('Institution'), 'Toronto')
+    expect(await screen.findByText('University of Toronto')).toBeInTheDocument()
+  })
+
   it('adds, updates and removes achievements', async () => {
     const user = userEvent.setup()
     render(<EducationSection />)
