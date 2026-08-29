@@ -6,9 +6,12 @@ import {
   Download,
   FileCheck2,
   LayoutTemplate,
+  ListChecks,
   PenLine,
   Save,
   ShieldCheck,
+  Sparkles,
+  UserRoundCheck,
 } from 'lucide-react'
 import type { ReactNode } from 'react'
 
@@ -82,10 +85,32 @@ const FEATURES = [
   },
 ]
 
+const AI_FEATURES = [
+  {
+    icon: PenLine,
+    title: 'AI summary',
+    desc: 'Turn your experience into a polished, ATS-friendly summary — written from what you have already filled in.',
+  },
+  {
+    icon: ListChecks,
+    title: 'AI achievement bullets',
+    desc: 'Transform rough notes into achievement-focused bullet points for your roles and education.',
+  },
+  {
+    icon: UserRoundCheck,
+    title: 'Context-aware, not generic',
+    desc: 'AI uses your skills, experience, and projects together, so every suggestion actually fits your background — not generic filler text.',
+  },
+]
+
 const FAQ = [
   {
     q: 'Will my resume pass ATS?',
     a: 'ATS Clean and Minimal are single-column with selectable text — no tables, no images. Parsers read them without tricks.',
+  },
+  {
+    q: 'How does the AI writing work?',
+    a: "The AI writes only from what you've added — your skills, experience, education, and projects. It shows a suggestion first; you review it, then accept or discard it. Nothing touches your resume until you say so.",
   },
   {
     q: 'Where is my data stored?',
@@ -158,12 +183,18 @@ export function Landing() {
             animate="show"
             className="text-center md:text-left"
           >
-            <motion.p
+            <motion.div
               variants={heroItem}
-              className="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs font-medium text-neutral-600 shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
+              className="flex flex-wrap items-center justify-center gap-2 md:justify-start"
             >
-              No account needed
-            </motion.p>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-neutral-900 bg-neutral-900 px-3 py-1 text-xs font-medium text-white shadow-[0_1px_2px_rgba(0,0,0,0.15)]">
+                <Sparkles className="h-3 w-3" aria-hidden />
+                AI-powered
+              </span>
+              <span className="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs font-medium text-neutral-600 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+                No account needed
+              </span>
+            </motion.div>
 
             <motion.h1
               variants={heroItem}
@@ -179,7 +210,8 @@ export function Landing() {
               variants={heroItem}
               className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-neutral-600 md:mx-0 xl:max-w-2xl xl:text-lg"
             >
-              An ATS-ready resume, from blank page to PDF in minutes.
+              AI polishes your summary, achievements, and project descriptions from your own notes —
+              blank page to ATS-ready PDF, on your device.
             </motion.p>
 
             <motion.div
@@ -284,6 +316,40 @@ export function Landing() {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* ============ AI WRITING ============ */}
+      <section className="mx-auto max-w-5xl px-6 py-20 md:py-24 xl:max-w-6xl 3xl:max-w-[1280px]">
+        <Reveal className="mx-auto max-w-2xl text-center">
+          <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-neutral-400">
+            <Sparkles className="h-3.5 w-3.5" aria-hidden />
+            AI-powered writing
+          </p>
+          <h2 className="mt-3 text-3xl font-bold tracking-tight text-neutral-900 md:text-4xl xl:text-[40px]">
+            What AI writes for you
+          </h2>
+        </Reveal>
+
+        <div className="mt-12 grid gap-5 md:grid-cols-3">
+          {AI_FEATURES.map((f, i) => (
+            <Reveal key={f.title} delay={i * 0.08}>
+              <div className="group h-full rounded-xl border border-neutral-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-neutral-300 hover:shadow-[0_16px_32px_-20px_rgba(0,0,0,0.2)]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-neutral-900 text-white transition-all duration-300 group-hover:scale-110 group-hover:bg-neutral-700">
+                  <f.icon className="h-4.5 w-4.5" aria-hidden />
+                </span>
+                <h3 className="mt-5 text-sm font-semibold text-neutral-900">{f.title}</h3>
+                <p className="mt-1.5 text-[13px] leading-relaxed text-neutral-600">{f.desc}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+
+        <Reveal delay={0.1}>
+          <p className="mx-auto mt-8 max-w-xl text-center text-[13px] leading-relaxed text-neutral-500">
+            Every suggestion comes with Accept and Discard — you review the AI's writing before it
+            goes anywhere near your resume.
+          </p>
+        </Reveal>
       </section>
 
       {/* ============ FAQ ============ */}

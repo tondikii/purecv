@@ -1,7 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { AiResumeContext } from '../buildResumeContext'
-import { generateAchievements, generateSummary, GroqError } from '../groqClient'
+import {
+  generateAchievements,
+  generateEducationAchievements,
+  generateProjectDescription,
+  generateSummary,
+  GroqError,
+} from '../groqClient'
 
 function mockResponse(body: unknown, status = 200): Response {
   return {
@@ -168,5 +174,51 @@ describe('groqClient', () => {
     )
     const error = await generateSummary({}, 'generate').catch((e: unknown) => e)
     expect(error).toBeInstanceOf(GroqError)
+  })
+
+  it('parses education achievements from JSON mode output', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValue(
+        mockResponse(groqPayload('{"bullets":[" Dean\'s List ", "Thesis on ML"]}')),
+      )
+    vi.stubGlobal('fetch', fetchMock)
+
+    const result = await generateEducationAchievements(context, 'generate')
+
+    expect(result).toEqual(["Dean's List", 'Thesis on ML'])
+    const [, init] = fetchMock.mock.calls[0]
+    expect(JSON.parse(init.body).response_format).toEqual({ type: 'json_object' })
+    expect(JSON.parse(init.body).messages[1].content).toContain('education entry')
+  })
+
+  it('returns a plain paragraph for project descriptions (no JSON mode)', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValue(mockResponse(groqPayload('  Built an internal dashboard with React.  ')))
+    vi.stubGlobal('fetch', fetchMock)
+
+    const result = await generateProjectDescription(context, 'generate')
+
+    expect(result).toBe('Built an internal dashboard with React.')
+    const [, init] = fetchMock.mock.calls[0]
+    const body = JSON.parse(init.body)
+    expect(body.response_format).toBeUndefined() // plain text, not JSON mode
+    expect(body.messages[1].content).toContain('2-3 sentences')
+  })
+
+  it('includes the existing project draft in polish mode', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(mockResponse(groqPayload('Polished')))
+    vi.stubGlobal('fetch', fetchMock)
+
+    await generateProjectDescription(
+      { projects: [{ name: 'Dashboard', description: 'My rough description' }] },
+      'polish',
+    )
+
+    const [, init] = fetchMock.mock.calls[0]
+    const content = JSON.parse(init.body).messages[1].content
+    expect(content).toContain('My rough description')
+    expect(content).toContain('EXISTING DESCRIPTION')
   })
 })

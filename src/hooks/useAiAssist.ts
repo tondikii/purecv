@@ -2,13 +2,20 @@ import { useCallback, useRef, useState } from 'react'
 
 import type { AiResumeContext } from '../services/ai/buildResumeContext'
 import type { AiMode } from '../services/ai/groqClient'
-import { generateAchievements, generateSummary, GroqError } from '../services/ai/groqClient'
+import {
+  generateAchievements,
+  generateEducationAchievements,
+  generateProjectDescription,
+  generateSummary,
+  GroqError,
+} from '../services/ai/groqClient'
 
-export type AiAssistKind = 'summary' | 'achievements'
+export type AiAssistKind =
+  'summary' | 'achievements' | 'education-achievements' | 'project-description'
 
 export type AiAssistState = {
   status: 'idle' | 'loading' | 'success' | 'error'
-  /** string for summary, string[] for achievements — narrowed by `kind` in the caller. */
+  /** string for summary/project description, string[] for achievements — narrowed by `kind` in the caller. */
   result: string | string[] | null
   error: string | null
   run: (mode: AiMode) => Promise<void>
@@ -50,6 +57,12 @@ export function useAiAssist(
         if (kind === 'summary') {
           const summary = await generateSummary(context, mode, getDraftRef.current?.())
           setResult(summary)
+        } else if (kind === 'education-achievements') {
+          const bullets = await generateEducationAchievements(context, mode)
+          setResult(bullets)
+        } else if (kind === 'project-description') {
+          const description = await generateProjectDescription(context, mode)
+          setResult(description)
         } else {
           const bullets = await generateAchievements(context, mode)
           setResult(bullets)

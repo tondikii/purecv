@@ -5,8 +5,9 @@ import { Plus, Trash2 } from 'lucide-react'
 import { Button } from '../../components/ui/button'
 import { ComboBox } from '../../components/ui/combobox'
 import { DateField } from '../../components/ui/date-field'
+import { Input } from '../../components/ui/input'
 import { Section } from '../../components/ui/section'
-import { COMPANIES, JOB_TITLES } from '../../data/options'
+import { JOB_TITLES } from '../../data/options'
 import { useResumeStore } from '../../stores/resumeStore'
 import { ExperienceEntryAi } from './experience-entry-ai'
 
@@ -69,11 +70,10 @@ export function ExperienceSection() {
                     onChange={(v) => updateExperience(exp.id, { role: v })}
                     placeholder="Product Marketing Manager"
                   />
-                  <ComboBox
+                  <Input
                     label="Company"
-                    options={COMPANIES}
                     value={exp.company}
-                    onChange={(v) => updateExperience(exp.id, { company: v })}
+                    onChange={(e) => updateExperience(exp.id, { company: e.target.value })}
                     placeholder="Northstar Labs"
                   />
                 </div>

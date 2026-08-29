@@ -37,14 +37,6 @@ describe('ExperienceSection', () => {
     expect(useResumeStore.getState().data.experience[0].role).toBe('Engineer')
   })
 
-  it('Company combobox suggests curated master data', async () => {
-    const user = userEvent.setup()
-    render(<ExperienceSection />)
-    await user.click(screen.getByRole('button', { name: 'Add experience' }))
-    await user.type(screen.getByLabelText('Company'), 'Goog')
-    expect(await screen.findByText('Google')).toBeInTheDocument()
-  })
-
   it('adds 3, removes middle, asserts order', async () => {
     const user = userEvent.setup()
     render(<ExperienceSection />)

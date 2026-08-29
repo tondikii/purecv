@@ -52,6 +52,10 @@ export type AiResumeContext = {
 export type BuildResumeContextOptions = {
   /** When set, the context only carries this one experience entry (plus skills & projects). */
   forExperienceId?: string
+  /** When set, the context only carries this one education entry (plus skills & projects). */
+  forEducationId?: string
+  /** When set, the context only carries this one project entry (plus skills & experience). */
+  forProjectId?: string
 }
 
 function isBlank(value: string | undefined | null): boolean {
@@ -131,16 +135,19 @@ function buildEducation(data: ResumeData): EducationContext[] | undefined {
   return education.length > 0 ? education : undefined
 }
 
+function buildProjectEntry(entry: ResumeData['projects'][number]): ProjectContext | undefined {
+  if (isBlank(entry.name) && isBlank(entry.description)) return undefined
+  const built: ProjectContext = {}
+  if (!isBlank(entry.name)) built.name = entry.name.trim()
+  if (!isBlank(entry.link)) built.link = entry.link.trim()
+  if (!isBlank(entry.description)) built.description = entry.description.trim()
+  return built
+}
+
 function buildProjects(data: ResumeData): ProjectContext[] | undefined {
   const projects = data.projects
-    .filter((p) => !isBlank(p.name) || !isBlank(p.description))
-    .map((p) => {
-      const built: ProjectContext = {}
-      if (!isBlank(p.name)) built.name = p.name.trim()
-      if (!isBlank(p.link)) built.link = p.link.trim()
-      if (!isBlank(p.description)) built.description = p.description.trim()
-      return built
-    })
+    .map((p) => buildProjectEntry(p))
+    .filter((p): p is ProjectContext => p !== undefined)
   return projects.length > 0 ? projects : undefined
 }
 
@@ -159,8 +166,8 @@ export function buildResumeContext(
   data: ResumeData,
   options?: BuildResumeContextOptions,
 ): AiResumeContext {
-  // Focused context for a single experience entry (used by generateAchievements):
-  // the entry itself + skills + projects as supporting reference.
+  // Focused context for a single entry (used by the per-entry AI generators):
+  // the entry itself + the supporting reference sections for that generator.
   if (options?.forExperienceId) {
     const context: AiResumeContext = {}
     const entry = data.experience.find((e) => e.id === options.forExperienceId)
@@ -172,6 +179,34 @@ export function buildResumeContext(
     const projects = buildProjects(data)
     if (skills) context.skills = skills
     if (projects) context.projects = projects
+    return context
+  }
+
+  if (options?.forEducationId) {
+    const context: AiResumeContext = {}
+    const entry = data.education.find((e) => e.id === options.forEducationId)
+    if (entry) {
+      const built = buildEducationEntry(entry)
+      if (built) context.education = [built]
+    }
+    const skills = buildSkills(data)
+    const projects = buildProjects(data)
+    if (skills) context.skills = skills
+    if (projects) context.projects = projects
+    return context
+  }
+
+  if (options?.forProjectId) {
+    const context: AiResumeContext = {}
+    const entry = data.projects.find((p) => p.id === options.forProjectId)
+    if (entry) {
+      const built = buildProjectEntry(entry)
+      if (built) context.projects = [built]
+    }
+    const skills = buildSkills(data)
+    const experience = buildExperience(data)
+    if (skills) context.skills = skills
+    if (experience) context.experience = experience
     return context
   }
 
@@ -222,5 +257,18 @@ export function hasSkillsOrProjects(data: ResumeData): boolean {
   return (
     data.skills.some((sk) => !isBlank(sk.name)) ||
     data.projects.some((p) => !isBlank(p.name) || !isBlank(p.description))
+  )
+}
+
+/**
+ * True when the user has skills or experience — the supporting context for
+ * project descriptions (skills ≈ tech stack, experience ≈ role framing).
+ */
+export function hasSkillsOrExperience(data: ResumeData): boolean {
+  return (
+    data.skills.some((sk) => !isBlank(sk.name)) ||
+    data.experience.some(
+      (e) => !isBlank(e.role) || !isBlank(e.company) || e.bullets.some((b) => !isBlank(b)),
+    )
   )
 }

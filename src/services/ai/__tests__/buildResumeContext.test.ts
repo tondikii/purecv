@@ -6,6 +6,7 @@ import { demoResume } from '../../../data/demoResume'
 import {
   buildResumeContext,
   buildResumeContextFromStore,
+  hasSkillsOrExperience,
   hasSkillsOrProjects,
   hasSupportingResumeData,
 } from '../buildResumeContext'
@@ -124,6 +125,71 @@ describe('buildResumeContext', () => {
     expect(context.projects).toEqual([{ name: 'Dashboard', description: 'Internal analytics' }])
     expect('education' in context).toBe(false)
     expect('languages' in context).toBe(false)
+  })
+
+  it('builds a focused context for a single education entry', () => {
+    const data = emptyData()
+    data.skills = [{ id: 's1', name: 'SQL', category: 'Tools', level: 3 }]
+    data.projects = [{ id: 'p1', name: 'Capstone', link: '', description: 'ML model' }]
+    data.education = [
+      {
+        id: 'ed1',
+        degree: 'BSc CS',
+        institution: 'Uni',
+        startDate: '2015-09',
+        endDate: '',
+        bullets: [''],
+      },
+      { id: 'ed2', degree: 'MA', institution: 'Other', startDate: '', endDate: '', bullets: [''] },
+    ]
+
+    const context = buildResumeContext(data, { forEducationId: 'ed1' })
+
+    expect(context.education).toEqual([
+      { degree: 'BSc CS', institution: 'Uni', period: 'Sep 2015' },
+    ])
+    expect(context.skills).toEqual([{ name: 'SQL', category: 'Tools' }])
+    expect(context.projects).toEqual([{ name: 'Capstone', description: 'ML model' }])
+    expect('experience' in context).toBe(false)
+    expect('languages' in context).toBe(false)
+  })
+
+  it('builds a focused context for a single project entry', () => {
+    const data = emptyData()
+    data.skills = [{ id: 's1', name: 'React', category: 'Frameworks', level: 4 }]
+    data.experience = [
+      {
+        id: 'e1',
+        role: 'Frontend Engineer',
+        company: 'Acme',
+        startDate: '',
+        endDate: '',
+        bullets: [''],
+      },
+    ]
+    data.projects = [
+      { id: 'p1', name: 'Dashboard', link: 'x.com', description: 'Internal analytics' },
+      { id: 'p2', name: 'Other', link: '', description: 'Not this one' },
+    ]
+
+    const context = buildResumeContext(data, { forProjectId: 'p1' })
+
+    expect(context.projects).toEqual([
+      { name: 'Dashboard', link: 'x.com', description: 'Internal analytics' },
+    ])
+    expect(context.skills).toEqual([{ name: 'React', category: 'Frameworks' }])
+    expect(context.experience).toEqual([{ role: 'Frontend Engineer', company: 'Acme' }])
+    expect('education' in context).toBe(false)
+    expect('languages' in context).toBe(false)
+  })
+
+  it('hasSkillsOrExperience reflects skills/experience presence', () => {
+    expect(hasSkillsOrExperience(emptyData())).toBe(false)
+    const data = emptyData()
+    data.experience = [
+      { id: 'e1', role: 'Dev', company: 'Co', startDate: '', endDate: '', bullets: [''] },
+    ]
+    expect(hasSkillsOrExperience(data)).toBe(true)
   })
 
   it('hasSkillsOrProjects reflects skills/projects presence', () => {

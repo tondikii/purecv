@@ -1,16 +1,14 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { Plus } from 'lucide-react'
 
-import { AutoGrowTextarea } from '../../components/ui/auto-grow-textarea'
 import { Button } from '../../components/ui/button'
-import { Input } from '../../components/ui/input'
 import { Section } from '../../components/ui/section'
 import { useResumeStore } from '../../stores/resumeStore'
+import { ProjectEntryAi } from './project-entry-ai'
 
 export function ProjectsSection() {
   const projects = useResumeStore((s) => s.data.projects)
   const addProject = useResumeStore((s) => s.addProject)
-  const updateProject = useResumeStore((s) => s.updateProject)
   const removeProject = useResumeStore((s) => s.removeProject)
 
   return (
@@ -28,33 +26,12 @@ export function ProjectsSection() {
               className="rounded border border-gray-200 p-3"
             >
               <div className="mb-2 flex justify-between">
-                <h3 className="text-[13px] font-semibold">Project</h3>
+                <h3 className="text-[13px] font-semibold">{proj.name || 'Project'}</h3>
                 <Button variant="ghost" size="sm" onClick={() => removeProject(proj.id)}>
                   Remove
                 </Button>
               </div>
-              <div className="grid gap-2">
-                <Input
-                  label="Name"
-                  value={proj.name}
-                  onChange={(e) => updateProject(proj.id, { name: e.target.value })}
-                  placeholder="Analytics 2.0 Launch Hub"
-                />
-                <Input
-                  label="Link"
-                  value={proj.link}
-                  onChange={(e) => updateProject(proj.id, { link: e.target.value })}
-                  placeholder="https://example.com"
-                  type="url"
-                />
-                <AutoGrowTextarea
-                  label="Description"
-                  value={proj.description}
-                  onChange={(e) => updateProject(proj.id, { description: e.target.value })}
-                  placeholder="Single page that kept sales, support and product on same story."
-                  minRows={2}
-                />
-              </div>
+              <ProjectEntryAi projectId={proj.id} />
             </motion.div>
           ))}
         </AnimatePresence>

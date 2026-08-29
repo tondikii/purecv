@@ -197,6 +197,99 @@ function draftBullets(context: AiResumeContext): string {
   return bullets.map((b) => `- ${b}`).join('\n')
 }
 
+function educationLine(context: AiResumeContext): string {
+  const entry = context.education?.[0]
+  if (!entry) return 'Education: (the user has not entered a degree yet)'
+  const parts: string[] = []
+  if (entry.degree) parts.push(entry.degree)
+  if (entry.institution) parts.push(entry.institution)
+  if (entry.period) parts.push(`(${entry.period})`)
+  return parts.length > 0 ? `Education: ${parts.join(', ')}` : 'Education: (no degree yet)'
+}
+
+function educationDraftBullets(context: AiResumeContext): string {
+  const bullets = context.education?.[0]?.bullets
+  if (!bullets || bullets.length === 0) return '(no draft)'
+  return bullets.map((b) => `- ${b}`).join('\n')
+}
+
+function educationAchievementsPrompt(mode: AiMode, context: AiResumeContext): string {
+  const base = `Write 3-5 achievement-oriented bullet points for this education entry.
+Rules:
+- Focus on what is relevant to a job application: relevant coursework, academic achievements the user's data already mentions (honors, GPA, awards — NEVER invent numbers or grades), organizational activity, and thesis/capstone projects.
+- Reference the user's skills and projects only when they genuinely connect to this education entry (e.g. a thesis or capstone that overlaps with the user's target field) — never present them as part of the education if they are not.
+- Use strong, specific, ATS-friendly phrasing.
+- Show results ONLY when the user's own draft or data supports it — never invent metrics, numbers, percentages, or dates.
+- Reply with JSON only, exactly this shape:
+{"bullets": ["bullet one", "bullet two", "bullet three"]}`
+
+  if (mode === 'generate') {
+    return `${base}
+
+${educationLine(context)}
+
+DRAFT NOTES (optional source material — do not add facts beyond these):
+${educationDraftBullets(context)}
+
+USER DATA (JSON):
+${jsonContext(context)}`
+  }
+
+  return `${base}
+Rewrite the existing bullet points below: sharpen phrasing, keep every original fact, and surface the user's relevant skills/projects where they fit.
+
+${educationLine(context)}
+
+EXISTING BULLETS:
+${educationDraftBullets(context)}
+
+USER DATA (JSON):
+${jsonContext(context)}`
+}
+
+function projectLine(context: AiResumeContext): string {
+  const entry = context.projects?.[0]
+  if (!entry) return 'Project: (the user has not entered a project name yet)'
+  const parts: string[] = []
+  if (entry.name) parts.push(entry.name)
+  if (entry.link) parts.push(`(${entry.link})`)
+  return parts.length > 0 ? `Project: ${parts.join(' ')}` : 'Project: (no name yet)'
+}
+
+function projectDraftDescription(context: AiResumeContext): string {
+  const description = context.projects?.[0]?.description
+  return description && description.trim().length > 0 ? description.trim() : '(no draft)'
+}
+
+function projectDescriptionPrompt(mode: AiMode, context: AiResumeContext): string {
+  const base = `Write a short project description of 2-3 sentences, ATS-friendly, with no empty buzzwords.
+Rules:
+- Cover what the project is, the tools/technologies used (drawn from the user's own skills — mention only skills that genuinely fit), and the problem it solved.
+- Show impact or results ONLY when the user's own draft or data mentions them — never invent metrics, numbers, users, or outcomes.
+- Use ONLY facts present in the user data below.
+- Output plain text only — no JSON, no markdown, no bullet points.`
+
+  if (mode === 'generate') {
+    return `${base}
+
+${projectLine(context)}
+
+USER DATA (JSON):
+${jsonContext(context)}`
+  }
+
+  return `${base}
+Rewrite the user's existing project description below: keep every fact, sharpen clarity and flow, and surface the user's relevant skills/technologies where they fit.
+
+${projectLine(context)}
+
+EXISTING DESCRIPTION:
+${projectDraftDescription(context)}
+
+USER DATA (JSON):
+${jsonContext(context)}`
+}
+
 function achievementsPrompt(mode: AiMode, context: AiResumeContext): string {
   const base = `Write 3-5 achievement-oriented bullet points for this role.
 Rules:
@@ -289,4 +382,36 @@ export async function generateAchievements(
     true,
   )
   return parseBullets(content)
+}
+
+/** Generates or polishes academic highlight bullets for the single education entry in `context`. */
+export async function generateEducationAchievements(
+  context: AiResumeContext,
+  mode: AiMode,
+): Promise<string[]> {
+  const content = await callGroqRaw(
+    [
+      { role: 'system', content: SYSTEM_PROMPT },
+      { role: 'user', content: educationAchievementsPrompt(mode, context) },
+    ],
+    true,
+  )
+  return parseBullets(content)
+}
+
+/** Generates or polishes the project description for the single project entry in `context`. */
+export async function generateProjectDescription(
+  context: AiResumeContext,
+  mode: AiMode,
+): Promise<string> {
+  const content = await callGroqRaw(
+    [
+      { role: 'system', content: SYSTEM_PROMPT },
+      { role: 'user', content: projectDescriptionPrompt(mode, context) },
+    ],
+    false,
+  )
+  const trimmed = content.trim()
+  if (!trimmed) throw new GroqError('BAD_RESPONSE', ERROR_MESSAGES.BAD_RESPONSE)
+  return trimmed
 }
