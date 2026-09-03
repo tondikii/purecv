@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { pdf } from '@react-pdf/renderer'
+import { pdf, type DocumentProps } from '@react-pdf/renderer'
 import type { ResumeData } from '../../types/resume'
 
 import '../../lib/pdf'
@@ -36,7 +36,7 @@ export function PdfPreview({ data, onPageCountChange }: PdfPreviewProps) {
       try {
         const Comp = await getComponent(data.meta.templateId)
         const el = React.createElement(Comp as React.ComponentType<{ data: ResumeData }>, { data })
-        const blob = await pdf(el as React.ReactElement).toBlob()
+        const blob = await pdf(el as React.ReactElement<DocumentProps>).toBlob()
         if (cancelled) return
         // Count pages by parsing PDF buffer for /Type /Page
         try {
