@@ -36,7 +36,7 @@ export function PdfPreview({ data, onPageCountChange }: PdfPreviewProps) {
       try {
         const Comp = await getComponent(data.meta.templateId)
         const el = React.createElement(Comp as React.ComponentType<{ data: ResumeData }>, { data })
-        const blob = await pdf(el).toBlob()
+        const blob = await pdf(el as React.ReactElement).toBlob()
         if (cancelled) return
         // Count pages by parsing PDF buffer for /Type /Page
         try {
