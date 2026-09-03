@@ -37,13 +37,13 @@ describe('PreviewPane orchestrator', () => {
   it('renders preview and updates as form is typed', async () => {
     const user = userEvent.setup()
     render(<Builder />)
-    // preview should show name
-    expect(await screen.findByText('Alex')).toBeInTheDocument()
+    // preview should show name (rendered in the measure pass + the page frame)
+    expect(await screen.findAllByText('Alex')).not.toHaveLength(0)
     const nameInput = screen.getByLabelText('Full name')
     await user.clear(nameInput)
     await user.type(nameInput, 'Jordan')
-    // preview should update — should find Jordan quickly (<100ms perceived, but test allows 500ms)
-    expect(await screen.findByText('Jordan')).toBeInTheDocument()
+    // preview should update — should find Jordan quickly
+    expect(await screen.findAllByText('Jordan')).not.toHaveLength(0)
   })
 
   it('shows empty state when no content', async () => {

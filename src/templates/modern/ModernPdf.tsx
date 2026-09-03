@@ -9,7 +9,7 @@ const styles = StyleSheet.create({
   page: {
     fontFamily: 'Inter',
     fontSize: 9,
-    lineHeight: '13.5pt',
+    lineHeight: '12.8pt',
     color: '#111827',
     backgroundColor: '#ffffff',
   },
@@ -44,16 +44,20 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
   },
   main: {
-    flex: 1.7,
+    flexGrow: 1.7,
+    flexShrink: 0,
+    flexBasis: 0,
     padding: 16,
   },
   sidebar: {
-    flex: 0.9,
+    flexGrow: 0.9,
+    flexShrink: 0,
+    flexBasis: 0,
     backgroundColor: '#f9fafb',
     padding: 12,
   },
   section: {
-    marginBottom: 10,
+    marginBottom: 7,
   },
   sectionTitle: {
     fontSize: 8,
@@ -61,15 +65,15 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     letterSpacing: 1,
     marginBottom: 4,
-    lineHeight: '12pt',
+    lineHeight: '11.6pt',
   },
   entry: {
-    marginBottom: 6,
+    marginBottom: 4,
   },
   entryHeader: {
     fontSize: 9,
     fontWeight: 700,
-    lineHeight: '13.5pt',
+    lineHeight: '12.8pt',
   },
   date: {
     fontSize: 7,
@@ -79,14 +83,15 @@ const styles = StyleSheet.create({
   bullet: {
     fontSize: 8,
     marginLeft: 8,
-    marginBottom: 1,
-    lineHeight: '12pt',
+    marginBottom: 0.8,
+    lineHeight: '11.6pt',
   },
   skillRow: {
     marginBottom: 4,
   },
   skillName: {
     fontSize: 7,
+    lineHeight: '10.5pt',
     flexDirection: 'row',
     justifyContent: 'space-between',
   },
@@ -188,7 +193,7 @@ export function ModernPdf({ data }: TemplateProps) {
                       {p.link ? ` — ${p.link}` : ''}
                     </Text>
                     {p.description ? (
-                      <Text style={{ fontSize: 8, lineHeight: '12pt' }}>{p.description}</Text>
+                      <Text style={{ fontSize: 8, lineHeight: '11.6pt' }}>{p.description}</Text>
                     ) : null}
                   </View>
                 ))}
@@ -227,7 +232,7 @@ export function ModernPdf({ data }: TemplateProps) {
               <View style={styles.section}>
                 <Text style={styles.sectionTitle}>Languages</Text>
                 {languages.map((l) => (
-                  <Text key={l.id} style={{ fontSize: 8, marginBottom: 2 }}>
+                  <Text key={l.id} style={{ fontSize: 8, lineHeight: '11.6pt', marginBottom: 2 }}>
                     {l.name}
                     {l.proficiency ? ` — ${l.proficiency}` : ''}
                   </Text>

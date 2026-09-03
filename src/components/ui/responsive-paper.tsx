@@ -2,8 +2,10 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 
 // True A4 portrait at 96dpi: 210mm ≈ 794px, 297mm ≈ 1123px (ratio √2).
+// Use precise 1122.52 for page-break parity, but clamp display to rounded 1123 for layout stability.
 const A4_WIDTH = 794
 const A4_HEIGHT = 1123
+export const A4_PAGE_H = 1122.52
 // Screen real-estate reserved above/below the paper on desktop.
 const DESKTOP_MIN_WIDTH = 768
 const DESKTOP_VERTICAL_MARGIN = 48
@@ -47,6 +49,11 @@ export function ResponsivePaper({
   const stageRef = useRef<HTMLDivElement>(null)
   const [dims, setDims] = useState<{ scale: number; height: number } | null>(null)
 
+  const supportsZoom =
+    typeof CSS !== 'undefined' && typeof CSS.supports === 'function'
+      ? CSS.supports('zoom', '1')
+      : true
+
   const update = useCallback(() => {
     const container = containerRef.current
     const stage = stageRef.current
@@ -54,8 +61,11 @@ export function ResponsivePaper({
 
     // Respect any horizontal padding/margin passed via className (e.g. "p-1")
     const cs = window.getComputedStyle(container)
-    const availableW =
+    const rawW =
       container.clientWidth - parseFloat(cs.paddingLeft || '0') - parseFloat(cs.paddingRight || '0')
+    // Guard against w-fit parents where clientWidth is temporarily 0 or tiny
+    // before pagination has measured — fall back to bounding width if available.
+    const availableW = rawW > 10 ? rawW : container.getBoundingClientRect().width
     if (availableW <= 0) return
 
     const widthScale = Math.min(1, availableW / A4_WIDTH)
@@ -109,7 +119,7 @@ export function ResponsivePaper({
   }, [update])
 
   return (
-    <div ref={containerRef} className={`w-full overflow-hidden ${className}`}>
+    <div ref={containerRef} className={`w-full ${className}`}>
       {/* Center the scaled sheet: flex auto-margins never drift (no subpixel x) */}
       <div
         style={{
@@ -120,15 +130,25 @@ export function ResponsivePaper({
           marginInline: 'auto',
         }}
       >
-        {/* `zoom` keeps 1× text layout (identical glyph wrap to the PDF page) */}
+        {/* `zoom` keeps 1× text layout (identical glyph wrap to the PDF page). Fallback to transform for Firefox <126. */}
         <div
           ref={stageRef}
-          style={{
-            zoom: dims ? dims.scale : undefined,
-            width: A4_WIDTH,
-            minHeight: A4_HEIGHT,
-            ...(dims ? {} : { visibility: 'hidden' as const }),
-          }}
+          style={
+            supportsZoom
+              ? {
+                  zoom: dims ? dims.scale : undefined,
+                  width: A4_WIDTH,
+                  minHeight: A4_HEIGHT,
+                  ...(dims ? {} : { visibility: 'hidden' as const }),
+                }
+              : {
+                  transform: dims ? `scale(${dims.scale})` : undefined,
+                  transformOrigin: 'top center',
+                  width: A4_WIDTH,
+                  minHeight: A4_HEIGHT,
+                  ...(dims ? {} : { visibility: 'hidden' as const }),
+                }
+          }
         >
           {children}
         </div>

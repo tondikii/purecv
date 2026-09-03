@@ -1,7 +1,8 @@
 import { Link, useLocation } from 'react-router-dom'
 import { motion, useReducedMotion, useScroll, useMotionValueEvent } from 'motion/react'
 import { useState } from 'react'
-import { ArrowLeft } from 'lucide-react'
+
+import { BuilderToolbar } from '../../features/builder/builder-toolbar'
 
 export function Navbar() {
   const { pathname } = useLocation()
@@ -34,22 +35,7 @@ export function Navbar() {
           PureCV
         </Link>
 
-        {isBuilder ? (
-          <Link
-            to="/"
-            className="inline-flex items-center gap-1.5 text-sm text-neutral-600 transition-colors hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Back
-          </Link>
-        ) : (
-          <Link
-            to="/builder"
-            className="rounded-lg bg-neutral-900 px-4 py-2 text-sm font-medium text-white transition-all duration-200 hover:bg-neutral-700 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
-          >
-            Open builder
-          </Link>
-        )}
+        {isBuilder && <BuilderToolbar />}
       </div>
     </motion.header>
   )

@@ -31,14 +31,14 @@ test('preview paper is mobile responsive with no horizontal overflow', async ({ 
   // fill a name so the paper renders
   await page.getByLabel('Full name').fill('Mobile Test')
   await page.getByRole('tab', { name: 'Preview' }).click()
-  await expect(page.getByText('A4 preview · updates as you type')).toBeVisible()
+  await expect(page.getByText(/A4 preview/)).toBeVisible()
   await page.waitForTimeout(300)
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth > window.innerWidth,
   )
   expect(overflow).toBe(false)
   // paper is visible within the viewport
-  const paper = page.locator('.shadow-md')
+  const paper = page.locator('[data-page]').first()
   await expect(paper).toBeVisible()
   const box = await paper.boundingBox()
   expect(box!.width).toBeLessThanOrEqual(375)

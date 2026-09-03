@@ -34,7 +34,7 @@ export function AtsCleanPreview({ data, nameAs = 'h1' }: AtsCleanPreviewProps) {
           <h2 className="mb-[4pt] text-[8pt] font-bold uppercase leading-[12pt] tracking-[1px]">
             Summary
           </h2>
-          <p>{summary}</p>
+          <p style={{ letterSpacing: '-0.12px' }}>{summary}</p>
         </section>
       )}
 
@@ -131,7 +131,7 @@ export function AtsCleanPreview({ data, nameAs = 'h1' }: AtsCleanPreviewProps) {
               <h3 className="text-[9pt] font-bold">
                 {proj.name}{' '}
                 {proj.link ? (
-                  <span className="text-[7pt] font-normal text-gray-500">— {proj.link}</span>
+                  <span className="font-normal text-gray-500">— {proj.link}</span>
                 ) : null}
               </h3>
               {proj.description && <p className="text-[8pt] leading-[12pt]">{proj.description}</p>}

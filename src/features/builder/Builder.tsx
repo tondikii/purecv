@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { FileText, PenLine } from 'lucide-react'
 
@@ -11,20 +11,18 @@ import { SkillsSection } from '../resume-form/skills-section'
 import { SummarySection } from '../resume-form/summary-section'
 import { hydrateResumeStore, useResumeStore } from '../../stores/resumeStore'
 import { useUiStore } from '../../stores/uiStore'
+import { PaginatedPreview } from '../../components/ui/paginated-preview'
 import { ResponsivePaper } from '../../components/ui/responsive-paper'
 import { AtsCleanPreview } from '../../templates/ats-clean/AtsCleanPreview'
 import { MinimalPreview } from '../../templates/minimal/MinimalPreview'
 import { ModernPreview } from '../../templates/modern/ModernPreview'
 import { hasContent } from '../../templates/types'
 
-import { BackupControls } from '../export/BackupControls'
-import { ExportButton } from '../export/ExportButton'
-import { TemplatePicker } from './TemplatePicker'
-
 function PreviewPane() {
   const data = useResumeStore((s) => s.data)
   const templateId = useUiStore((s) => s.templateId)
   const reduce = useReducedMotion()
+  const [pageCount, setPageCount] = useState(1)
 
   const hasAny = hasContent(data)
   if (!hasAny) {
@@ -62,21 +60,24 @@ function PreviewPane() {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: -8, scale: 0.98 }}
           transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-          className="mx-auto w-fit max-w-full rounded-xl border border-neutral-200 bg-white shadow-xl overflow-hidden"
+          className="mx-auto w-full max-w-full"
         >
-          <ResponsivePaper className="shadow-md" fitHeight={false}>
-            {templateId === 'modern' ? (
-              <ModernPreview data={data} />
-            ) : templateId === 'minimal' ? (
-              <MinimalPreview data={data} />
-            ) : (
-              <AtsCleanPreview data={data} />
-            )}
+          <ResponsivePaper fitHeight={false} className="w-full">
+            <PaginatedPreview onPageCountChange={setPageCount} templateId={templateId}>
+              {templateId === 'modern' ? (
+                <ModernPreview data={data} />
+              ) : templateId === 'minimal' ? (
+                <MinimalPreview data={data} />
+              ) : (
+                <AtsCleanPreview data={data} />
+              )}
+            </PaginatedPreview>
           </ResponsivePaper>
         </motion.div>
       </AnimatePresence>
-      <p className="text-center text-xs text-neutral-400">
-        A4 preview · updates as you type — no save button needed
+      <p className="text-center text-xs text-neutral-400" aria-live="polite">
+        A4 preview · {pageCount} {pageCount === 1 ? 'page' : 'pages'} · updates as you type — no
+        save button needed
       </p>
     </div>
   )
@@ -152,38 +153,9 @@ export function Builder() {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.4 }}
           className={`${previewTab === 'preview' ? 'hidden md:block' : 'block'} w-full border-r border-gray-200 bg-neutral-100/60 p-3 md:w-[440px] md:overflow-y-auto md:p-4 xl:w-[500px] xl:p-5 3xl:w-[540px]`}
-          style={{ minHeight: 'calc(100vh - 3rem)' }}
+          style={{ minHeight: 'calc(100vh - 3.5rem)' }}
         >
           <div className="space-y-3">
-            <motion.div
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.05 }}
-              className="rounded-sm border border-neutral-200 bg-white p-3"
-            >
-              <div className="space-y-2.5">
-                <div className="w-full">
-                  <ExportButton />
-                </div>
-                <div className="border-t border-neutral-100 pt-2">
-                  <p className="mb-1.5 text-[11px] font-medium tracking-wide text-neutral-500">
-                    Backup &amp; data
-                  </p>
-                  <BackupControls />
-                </div>
-                {/* Made with PureCV footer watermark — temporarily disabled.
-                    Re-enable when the opt-in footer credit ships. */}
-              </div>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.08 }}
-              className="rounded-sm border border-neutral-200 bg-white p-3"
-            >
-              <h2 className="mb-2 text-xs font-semibold uppercase">Template</h2>
-              <TemplatePicker />
-            </motion.div>
             <PersonalInfoSection />
             <SummarySection />
             <ExperienceSection />

@@ -16,7 +16,7 @@ export function Section({ title, defaultOpen = true, children }: SectionProps) {
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
-      className="overflow-hidden rounded-sm border border-neutral-200 bg-white"
+      className="rounded-sm border border-neutral-200 bg-white"
     >
       <button
         type="button"
@@ -41,9 +41,9 @@ export function Section({ title, defaultOpen = true, children }: SectionProps) {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="overflow-hidden"
+            className=""
           >
-            <div className="border-t border-neutral-100 p-3">{children}</div>
+            <div className="p-3">{children}</div>
           </motion.div>
         )}
       </AnimatePresence>

@@ -9,19 +9,19 @@ const styles = StyleSheet.create({
   page: {
     fontFamily: 'Inter',
     fontSize: 9,
-    lineHeight: '14.4pt',
+    lineHeight: '13.6pt',
     color: '#111827',
     padding: PDF_PAGE.padding,
     backgroundColor: '#ffffff',
   },
   header: {
-    marginBottom: 16,
+    marginBottom: 9,
   },
   name: {
     fontSize: 22,
     fontWeight: 700,
     letterSpacing: -0.5,
-    lineHeight: '35.2pt',
+    lineHeight: '28pt',
   },
   title: {
     fontSize: 8,
@@ -29,7 +29,7 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
     color: '#6b7280',
     marginTop: 6,
-    lineHeight: '12.8pt',
+    lineHeight: '12.4pt',
   },
   contact: {
     fontSize: 7,
@@ -43,7 +43,7 @@ const styles = StyleSheet.create({
     marginVertical: 8,
   },
   section: {
-    marginBottom: 12,
+    marginBottom: 9,
   },
   sectionTitle: {
     fontSize: 7,
@@ -53,11 +53,11 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: '#e5e7eb',
     paddingBottom: 2,
-    marginBottom: 6,
+    marginBottom: 5,
     lineHeight: '11.2pt',
   },
   entry: {
-    marginBottom: 6,
+    marginBottom: 5,
   },
   roleRow: {
     flexDirection: 'row',
@@ -66,7 +66,7 @@ const styles = StyleSheet.create({
   role: {
     fontSize: 9,
     fontWeight: 500,
-    lineHeight: '14.4pt',
+    lineHeight: '13.6pt',
   },
   date: {
     fontSize: 7,
@@ -82,7 +82,7 @@ const styles = StyleSheet.create({
     fontSize: 8,
     marginLeft: 8,
     marginBottom: 1,
-    lineHeight: '12.8pt',
+    lineHeight: '12.4pt',
   },
   footer: {
     position: 'absolute',
@@ -173,7 +173,7 @@ export function MinimalPdf({ data }: TemplateProps) {
         {languages.length > 0 ? (
           <View style={styles.section} wrap={false}>
             <Text style={styles.sectionTitle}>Languages</Text>
-            <Text style={{ fontSize: 8, lineHeight: '12.8pt' }}>
+            <Text style={{ fontSize: 8, lineHeight: '12.4pt' }}>
               {languages
                 .map((l) => `${l.name}${l.proficiency ? ` — ${l.proficiency}` : ''}`)
                 .join('  ·  ')}
@@ -191,7 +191,7 @@ export function MinimalPdf({ data }: TemplateProps) {
                   {p.link ? ` · ${p.link}` : ''}
                 </Text>
                 {p.description ? (
-                  <Text style={{ fontSize: 8, lineHeight: '12.8pt' }}>{p.description}</Text>
+                  <Text style={{ fontSize: 8, lineHeight: '12.4pt' }}>{p.description}</Text>
                 ) : null}
               </View>
             ))}

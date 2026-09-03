@@ -114,7 +114,7 @@ export function DateField({ label, value, onChange, id, allowMonthOnly = true }:
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
             role="dialog"
             aria-label={`Pick ${label.toLowerCase()}`}
-            className="absolute left-0 right-0 top-full z-20 mt-1 origin-top rounded-sm border border-neutral-200 bg-white p-3 shadow-lg"
+            className="absolute left-0 top-full z-50 mt-1 origin-top w-auto max-w-[calc(100vw-1rem)] rounded-sm border border-neutral-200 bg-white p-3 shadow-xl"
           >
             <div className="mb-2 flex items-center justify-between">
               {allowMonthOnly ? (
@@ -213,7 +213,7 @@ export function DateField({ label, value, onChange, id, allowMonthOnly = true }:
             )}
 
             {value && (
-              <div className="mt-2 border-t border-neutral-100 pt-2 text-right">
+              <div className="mt-2 pt-2 text-right">
                 <button
                   type="button"
                   onClick={() => {

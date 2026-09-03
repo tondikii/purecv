@@ -38,7 +38,7 @@ export function SummarySection() {
     <Section title="Summary">
       <AutoGrowTextarea
         aria-label="Professional summary"
-        placeholder="A short intro that says who you are and what you've done — keep it to 2-3 lines."
+        placeholder="Intro that says who you are and what you've done"
         value={summary}
         onChange={(e) => setSummary(e.target.value)}
         minRows={2}

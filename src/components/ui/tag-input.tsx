@@ -22,8 +22,8 @@ export function TagInput({
   const [draft, setDraft] = useState('')
   const inputRef = useRef<HTMLInputElement>(null)
 
-  const commit = () => {
-    const parts = draft
+  const commit = (raw = draft) => {
+    const parts = raw
       .split(/[,;\n]+/)
       .map((p) => p.trim())
       .filter(Boolean)
@@ -79,6 +79,13 @@ export function TagInput({
           id={inputId}
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
+          onPaste={(e) => {
+            const text = e.clipboardData.getData('text')
+            if (text && /[,;\n]/.test(text)) {
+              e.preventDefault()
+              commit(text)
+            }
+          }}
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ',') {
               e.preventDefault()
@@ -87,7 +94,7 @@ export function TagInput({
               onChange(tags.slice(0, -1))
             }
           }}
-          onBlur={commit}
+          onBlur={() => commit()}
           placeholder={tags.length === 0 ? placeholder : ''}
           className="min-w-[140px] flex-1 border-none bg-transparent px-0.5 py-0.5 text-[13px] text-neutral-900 placeholder:text-neutral-400 focus:outline-none"
         />

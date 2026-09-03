@@ -27,7 +27,7 @@ test.describe('create-to-export', () => {
 
     // Education
     await page.getByRole('button', { name: 'Add education' }).click()
-    await page.getByLabel('Degree').fill('BSc CS')
+    await page.getByRole('combobox', { name: 'Degree' }).fill('BSc CS')
 
     // Skills via TagInput
     await page.getByRole('button', { name: 'Add category' }).click()
@@ -57,7 +57,11 @@ test.describe('create-to-export', () => {
 
   test('load sample → preview → export', async ({ page }) => {
     await page.goto('/builder')
-    await page.getByRole('button', { name: 'Load sample' }).click()
+    await page
+      .getByRole('button', { name: /Tools|Menu/ })
+      .first()
+      .click()
+    await page.getByRole('menuitem', { name: 'Load sample' }).click()
     await expect(page.getByText('Alex Morgan').first()).toBeVisible()
     const [download] = await Promise.all([
       page.waitForEvent('download'),
@@ -82,18 +86,26 @@ test.describe('create-to-export', () => {
     await page.getByLabel('Full name').fill('JSON Test')
     await page.waitForTimeout(1500)
 
-    // Export JSON
+    // Export JSON — via Tools menu
+    await page
+      .getByRole('button', { name: /Tools|Menu/ })
+      .first()
+      .click()
     const [download] = await Promise.all([
       page.waitForEvent('download'),
-      page.getByRole('button', { name: 'Export JSON' }).click(),
+      page.getByRole('menuitem', { name: 'Export JSON' }).click(),
     ])
     const dlPath = await download.path()
     expect(dlPath).toBeTruthy()
     const jsonText = fs.readFileSync(dlPath!, 'utf-8')
     expect(jsonText).toContain('JSON Test')
 
-    // Clear (custom confirm dialog)
-    await page.getByRole('button', { name: 'Clear' }).first().click()
+    // Clear (custom confirm dialog) — via Tools menu
+    await page
+      .getByRole('button', { name: /Tools|Menu/ })
+      .first()
+      .click()
+    await page.getByRole('menuitem', { name: 'Clear resume' }).click()
     await expect(page.getByRole('alertdialog')).toBeVisible()
     await page.getByRole('button', { name: 'Clear' }).last().click()
     await expect(page.getByLabel('Full name')).toHaveValue('')

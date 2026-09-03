@@ -6,9 +6,9 @@ export function ModernPreview({ data }: TemplateProps) {
   const { personalInfo, summary, experience, education, skills, languages, projects } = data
 
   return (
-    <div className="w-[210mm] min-h-[297mm] bg-white text-[9pt] leading-[13.5pt] text-gray-900">
-      {/* Header with accent — matches PDF header 20pt padding */}
-      <header className="bg-neutral-900 p-[20pt] pb-[16pt] pt-[24pt] text-white">
+    <div className="w-[210mm] min-h-[297mm] bg-white text-[9pt] leading-[12.8pt] text-gray-900">
+      {/* Header with accent — matches PDF header #111827 */}
+      <header className="bg-[#111827] p-[20pt] pb-[16pt] pt-[24pt] text-white">
         <h1 className="text-[20pt] font-bold leading-[30pt]">{personalInfo.name || 'Your Name'}</h1>
         {personalInfo.title && (
           <p className="mt-[6pt] text-[9pt] text-gray-300">{personalInfo.title}</p>
@@ -25,30 +25,30 @@ export function ModernPreview({ data }: TemplateProps) {
         {/* Main column: 1.7fr = exact PDF track ratio */}
         <div className="min-w-0 p-[16pt]">
           {summary && (
-            <section className="mb-[10pt]">
-              <h2 className="mb-[4pt] text-[8pt] font-bold uppercase leading-[12pt] tracking-[1px]">
+            <section className="mb-[7pt]">
+              <h2 className="mb-[4pt] text-[8pt] font-bold uppercase leading-[11.6pt] tracking-[1px]">
                 Summary
               </h2>
-              <p>{summary}</p>
+              <p style={{ letterSpacing: '-0.12px' }}>{summary}</p>
             </section>
           )}
           {experience.length > 0 && (
-            <section className="mb-[10pt]">
-              <h2 className="mb-[4pt] text-[8pt] font-bold uppercase leading-[12pt] tracking-[1px]">
+            <section className="mb-[7pt]">
+              <h2 className="mb-[4pt] text-[8pt] font-bold uppercase leading-[11.6pt] tracking-[1px]">
                 Experience
               </h2>
               {experience.map((exp) => (
-                <div key={exp.id} className="mb-[6pt] break-inside-avoid">
+                <div key={exp.id} className="mb-[4pt] break-inside-avoid">
                   <h3 className="text-[9pt] font-bold">
                     {exp.role}{' '}
-                    <span className="font-normal text-neutral-500">
+                    <span className="font-normal text-gray-500">
                       {exp.company ? `· ${exp.company}` : ''}
                     </span>
                   </h3>
-                  <p className="text-[7pt] text-neutral-500">
+                  <p className="text-[7pt] text-gray-500">
                     {formatDateRange(exp.startDate, exp.endDate)}
                   </p>
-                  <ul className="ml-[8pt] mt-[1pt] list-disc space-y-[1pt] text-[8pt] leading-[12pt]">
+                  <ul className="ml-[8pt] mt-[1pt] list-disc space-y-[1pt] text-[8pt] leading-[11.6pt]">
                     {exp.bullets.map((b, i) => (
                       <li key={i}>{b}</li>
                     ))}
@@ -58,20 +58,20 @@ export function ModernPreview({ data }: TemplateProps) {
             </section>
           )}
           {education.length > 0 && (
-            <section className="mb-[10pt]">
-              <h2 className="mb-[4pt] text-[8pt] font-bold uppercase leading-[12pt] tracking-[1px]">
+            <section className="mb-[7pt]">
+              <h2 className="mb-[4pt] text-[8pt] font-bold uppercase leading-[11.6pt] tracking-[1px]">
                 Education
               </h2>
               {education.map((edu) => (
-                <div key={edu.id} className="mb-[6pt] break-inside-avoid">
+                <div key={edu.id} className="mb-[4pt] break-inside-avoid">
                   <p className="text-[9pt] font-bold">
                     {edu.degree} <span className="font-normal">{edu.institution}</span>
                   </p>
-                  <p className="text-[7pt] text-neutral-500">
+                  <p className="text-[7pt] text-gray-500">
                     {formatDateRange(edu.startDate, edu.endDate)}
                   </p>
                   {edu.bullets.length > 0 && (
-                    <ul className="ml-[8pt] mt-[1pt] list-disc space-y-[1pt] text-[8pt] leading-[12pt]">
+                    <ul className="ml-[8pt] mt-[1pt] list-disc space-y-[1pt] text-[8pt] leading-[11.6pt]">
                       {edu.bullets.map((b, i) => (
                         <li key={i}>{b}</li>
                       ))}
@@ -82,15 +82,14 @@ export function ModernPreview({ data }: TemplateProps) {
             </section>
           )}
           {projects.length > 0 && (
-            <section className="mb-[10pt]">
-              <h2 className="mb-[4pt] text-[8pt] font-bold uppercase leading-[12pt] tracking-[1px]">
+            <section className="mb-[7pt]">
+              <h2 className="mb-[4pt] text-[8pt] font-bold uppercase leading-[11.6pt] tracking-[1px]">
                 Projects
               </h2>
               {projects.map((p) => (
-                <div key={p.id} className="mb-[6pt] break-inside-avoid">
+                <div key={p.id} className="mb-[4pt] break-inside-avoid">
                   <p className="text-[9pt] font-bold">
-                    {p.name}{' '}
-                    <span className="text-[7pt] font-normal text-neutral-500">{p.link}</span>
+                    {p.name} <span className="font-normal text-gray-500">{p.link}</span>
                   </p>
                   <p className="text-[8pt]">{p.description}</p>
                 </div>
@@ -99,27 +98,27 @@ export function ModernPreview({ data }: TemplateProps) {
           )}
         </div>
 
-        {/* Sidebar accent for skills/languages — matches PDF sidebar */}
-        <div className="basis-0 flex-[0.9_1_0px] bg-neutral-50 p-[12pt]">
+        {/* Sidebar accent for skills/languages — matches PDF sidebar #f9fafb */}
+        <div className="basis-0 flex-[0.9_1_0px] bg-[#f9fafb] p-[12pt]">
           {skills.length > 0 && (
-            <section className="mb-[10pt]">
-              <h2 className="mb-[4pt] text-[8pt] font-bold uppercase leading-[12pt] tracking-[1px]">
+            <section className="mb-[7pt]">
+              <h2 className="mb-[4pt] text-[8pt] font-bold uppercase leading-[11.6pt] tracking-[1px]">
                 Skills
               </h2>
               <div className="space-y-[4pt]">
                 {groupSkills(skills).map((g) => (
-                  <div key={g.category} className="mb-[6pt]">
+                  <div key={g.category} className="mb-[4pt] break-inside-avoid">
                     <p className="mb-[2pt] text-[8pt] font-bold">{g.category}</p>
                     {skills
                       .filter((s) => (s.category || 'General') === g.category)
                       .map((s) => (
-                        <div key={s.id} className="mb-[4pt]">
+                        <div key={s.id} className="mb-[4pt] break-inside-avoid">
                           <div className="flex justify-between text-[7pt] leading-[10.5pt]">
                             <span>{s.name}</span>
-                            <span className="text-neutral-500">{s.level}/5</span>
+                            <span className="text-gray-500">{s.level}/5</span>
                           </div>
                           <div
-                            className="mt-[2pt] h-[4px] rounded bg-neutral-200"
+                            className="mt-[2pt] h-[4px] rounded bg-gray-200"
                             role="progressbar"
                             aria-valuenow={s.level}
                             aria-valuemin={1}
@@ -127,7 +126,7 @@ export function ModernPreview({ data }: TemplateProps) {
                             aria-label={`Skill level for ${s.name}`}
                           >
                             <div
-                              className="h-[4px] rounded bg-neutral-900"
+                              className="h-[4px] rounded bg-gray-900"
                               style={{ width: `${(s.level / 5) * 100}%` }}
                             />
                           </div>
@@ -139,16 +138,16 @@ export function ModernPreview({ data }: TemplateProps) {
             </section>
           )}
           {languages.length > 0 && (
-            <section className="mb-[10pt]">
-              <h2 className="mb-[4pt] text-[8pt] font-bold uppercase leading-[12pt] tracking-[1px]">
+            <section className="mb-[7pt]">
+              <h2 className="mb-[4pt] text-[8pt] font-bold uppercase leading-[11.6pt] tracking-[1px]">
                 Languages
               </h2>
-              <ul className="space-y-[2pt] text-[8pt] leading-[12pt]">
+              <ul className="space-y-[2pt] text-[8pt] leading-[11.6pt]">
                 {languages.map((l) => (
                   <li key={l.id}>
                     {l.name}{' '}
                     {l.proficiency && (
-                      <span className="text-[7pt] text-neutral-500">— {l.proficiency}</span>
+                      <span className="text-[7pt] text-gray-500">— {l.proficiency}</span>
                     )}
                   </li>
                 ))}

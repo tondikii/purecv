@@ -7,7 +7,7 @@ import { getPdfFilename } from '../../lib/pdf-shared'
 import { useResumeStore } from '../../stores/resumeStore'
 import { useUiStore } from '../../stores/uiStore'
 
-export function ExportButton() {
+export function ExportButton({ compact = false }: { compact?: boolean }) {
   const [isGenerating, setIsGenerating] = useState(false)
   const [isReady, setIsReady] = useState(false)
 
@@ -58,14 +58,15 @@ export function ExportButton() {
   return (
     <Button
       variant="primary"
-      size="lg"
+      size={compact ? 'md' : 'lg'}
       onClick={handleExport}
       disabled={!isReady || isGenerating}
       aria-label="Download PDF"
-      className="w-full"
+      className={compact ? '!px-2.5' : 'w-full'}
+      title="Download PDF"
     >
       <Download className="mr-2 h-4.5 w-4.5" />
-      {isGenerating ? 'Generating…' : 'Download PDF'}
+      {compact ? (isGenerating ? '…' : 'PDF') : isGenerating ? 'Generating…' : 'Download PDF'}
     </Button>
   )
 }

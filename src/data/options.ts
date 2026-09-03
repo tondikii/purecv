@@ -432,7 +432,6 @@ export const PROFICIENCY_LEVELS: string[] = [
   'Intermediate',
   'Conversational',
   'Basic',
-  'Beginner',
 ]
 export const LOCATIONS: string[] = [
   'Remote',
