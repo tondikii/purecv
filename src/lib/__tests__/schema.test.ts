@@ -40,7 +40,7 @@ const validFull = {
   meta: {
     templateId: 'ats-clean' as const,
     updatedAt: new Date().toISOString(),
-    showMadeWithPureCV: false,
+    showMadeWithProsume: false,
   },
 }
 

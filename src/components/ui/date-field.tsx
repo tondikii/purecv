@@ -206,8 +206,8 @@ export function DateField({ label, value, onChange, id, allowMonthOnly = true }:
                 endMonth={new Date(new Date().getFullYear() + 5, 11, 31)}
                 disabled={{ before: new Date(1900, 0, 1) }}
                 modifiersClassNames={{
-                  selected: 'rdp-selected-purecv',
-                  today: 'rdp-today-purecv',
+                  selected: 'rdp-selected-prosume',
+                  today: 'rdp-today-prosume',
                 }}
               />
             )}

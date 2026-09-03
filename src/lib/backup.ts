@@ -8,7 +8,7 @@ export function createBackupBlob(data: ResumeData): Blob {
 
 export function getBackupFilename(date = new Date()): string {
   const iso = date.toISOString().slice(0, 10)
-  return `purecv-backup-${iso}.json`
+  return `prosume-backup-${iso}.json`
 }
 
 export function triggerBackupDownload(data: ResumeData): void {
@@ -26,7 +26,7 @@ export async function importBackupFromText(text: string): Promise<ResumeData> {
   try {
     parsed = JSON.parse(text)
   } catch {
-    throw new Error("That file doesn't look like a PureCV backup — invalid JSON.")
+    throw new Error("That file doesn't look like a Prosume backup — invalid JSON.")
   }
   try {
     const validated = parseResumeData(parsed)
@@ -34,7 +34,7 @@ export async function importBackupFromText(text: string): Promise<ResumeData> {
     return validated
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e)
-    throw new Error(`That file doesn't look like a PureCV backup — ${msg}`, { cause: e })
+    throw new Error(`That file doesn't look like a Prosume backup — ${msg}`, { cause: e })
   }
 }
 

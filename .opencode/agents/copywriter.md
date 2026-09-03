@@ -17,7 +17,7 @@ Write and revise: landing hero/sections/FAQ/footer, navigation labels, form labe
 ## Voice (from copywriting skill)
 
 - Natural sentence rhythm, mixed lengths; contractions where spoken; concrete and specific; no SaaS clichés (unlock/seamlessly/revolutionize/empower/etc.); trust through plain language ("your data never leaves your browser").
-- **Relevant**: only copy that helps someone decide to use PureCV. Cut everything else.
+- **Relevant**: only copy that helps someone decide to use Prosume. Cut everything else.
 - **Human, not AI**: read aloud — if it could be a language-model output, rewrite it. No AI-sounding tells (§7).
 - **Concise, no TMI**: the least that still lands the point. One strong sentence over three weak ones (§8).
 - **No redundancy**: each claim appears exactly once — never repeated within a view or across views (hero vs stats vs features vs FAQ vs footer vs builder). One strong statement beats four weak repetitions (§9).
@@ -39,7 +39,7 @@ Write and revise: landing hero/sections/FAQ/footer, navigation labels, form labe
 - [ ] Read aloud — sounds human, not like a model?
 - [ ] Varied sentence lengths?
 - [ ] Zero banned clichés and zero AI-sounding tells?
-- [ ] Specific to PureCV — couldn't describe any SaaS?
+- [ ] Specific to Prosume — couldn't describe any SaaS?
 - [ ] Contractions where natural?
 - [ ] Concise — nothing non-essential left (no TMI)?
 - [ ] Every claim stated exactly once — no redundancy within or across views?

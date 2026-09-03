@@ -19,7 +19,7 @@ describe('resumeStore autosave (FR-02)', () => {
         meta: {
           templateId: 'ats-clean',
           updatedAt: new Date().toISOString(),
-          showMadeWithPureCV: false,
+          showMadeWithProsume: false,
         },
       },
     })
@@ -51,7 +51,7 @@ describe('resumeStore autosave (FR-02)', () => {
         meta: {
           templateId: 'ats-clean',
           updatedAt: new Date().toISOString(),
-          showMadeWithPureCV: false,
+          showMadeWithProsume: false,
         },
       },
     })

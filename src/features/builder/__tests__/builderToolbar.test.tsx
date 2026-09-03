@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, it, expect, beforeEach } from 'vitest'
 
-import { TemplatePickerSegmented } from '../template-picker-segmented'
+import { TemplatePicker } from '../TemplatePicker'
 import { BuilderToolbar } from '../builder-toolbar'
 import { useResumeStore } from '../../../stores/resumeStore'
 import { useUiStore } from '../../../stores/uiStore'
@@ -22,18 +22,18 @@ function seed() {
       meta: {
         templateId: 'ats-clean',
         updatedAt: new Date().toISOString(),
-        showMadeWithPureCV: false,
+        showMadeWithProsume: false,
       },
     },
   })
 }
 
-describe('TemplatePickerSegmented', () => {
+describe('TemplatePicker', () => {
   beforeEach(seed)
 
   it('switches template and persists to resume meta', async () => {
     const user = userEvent.setup()
-    render(<TemplatePickerSegmented />)
+    render(<TemplatePicker />)
 
     const modern = screen.getByRole('radio', { name: /Modern/ })
     expect(modern).toHaveAttribute('aria-checked', 'false')

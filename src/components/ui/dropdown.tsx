@@ -68,7 +68,7 @@ export function Dropdown({
             onClick={(e) => {
               const target = e.target as HTMLElement
               // Close after selecting a menuitem — but keep open for embedded
-              // controls like the mobile TemplatePickerSegmented (role=radio).
+              // controls like the mobile TemplatePicker (role=radio).
               if (target.closest('[role="menuitem"]')) setOpen(false)
             }}
             className={`absolute top-full z-50 mt-2 origin-top rounded-xl border border-neutral-200 bg-white p-1.5 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.35),0_2px_8px_rgba(0,0,0,0.08)] ${

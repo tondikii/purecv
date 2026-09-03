@@ -48,7 +48,7 @@ test.describe('create-to-export', () => {
       page.waitForEvent('download'),
       page.getByRole('button', { name: 'Download PDF' }).click(),
     ])
-    expect(download.suggestedFilename()).toMatch(/PureCV.*\.pdf/)
+    expect(download.suggestedFilename()).toMatch(/Prosume.*\.pdf/)
     const dlPath = await download.path()
     expect(dlPath).toBeTruthy()
     const stat = fs.statSync(dlPath!)
@@ -111,7 +111,7 @@ test.describe('create-to-export', () => {
     await expect(page.getByLabel('Full name')).toHaveValue('')
 
     // Import
-    const tmpPath = path.join('/tmp', `purecv-import-${Date.now()}.json`)
+    const tmpPath = path.join('/tmp', `prosume-import-${Date.now()}.json`)
     fs.writeFileSync(tmpPath, jsonText)
     const fileInput = page.locator('input[aria-label="Import JSON file"]')
     await fileInput.setInputFiles(tmpPath)

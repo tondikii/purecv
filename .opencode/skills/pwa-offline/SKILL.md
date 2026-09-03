@@ -1,4 +1,4 @@
-# PWA / Offline Skill — PureCV
+# PWA / Offline Skill — Prosume
 
 Load this skill for any task touching `vite.config.ts` (PWA), `public/manifest*`, service worker, offline support, or installability (`PRD.md:113`, `PRD.md:115`).
 
@@ -8,8 +8,8 @@ Load this skill for any task touching `vite.config.ts` (PWA), `public/manifest*`
   ```ts
   VitePWA({
     registerType: 'autoUpdate',
-    includeAssets: ['favicon.svg', 'fonts/*', 'og-image.png'],
-    manifest: { name: 'PureCV', short_name: 'PureCV', display: 'standalone', theme_color: '#111827', background_color: '#ffffff', icons: [...] },
+    includeAssets: ['favicon.ico', 'fonts/*', 'og-image.png'],
+    manifest: { name: 'Prosume', short_name: 'Prosume', display: 'standalone', theme_color: '#111827', background_color: '#ffffff', icons: [...] },
     workbox: { globPatterns: ['**/*.{js,css,html,woff2,svg,png}'] }
   })
   ```
@@ -23,7 +23,7 @@ form input, autosave, live preview, template switch, PDF export, JSON import/exp
 
 ## Installability
 
-- Manifest `name: "PureCV"`, `short_name: "PureCV"`, `display: "standalone"`, 192x192 + 512x512 icons, `theme_color`/`background_color` matching Tailwind config.
+- Manifest `name: "Prosume"`, `short_name: "Prosume"`, `display: "standalone"`, 192x192 + 512x512 icons, `theme_color`/`background_color` matching Tailwind config.
 - Test install on Android (Chrome) and iOS (Safari Add to Home Screen). Icons must be maskable-aware where possible.
 
 ## Testing Checklist (run before marking PWA done)

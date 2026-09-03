@@ -32,6 +32,6 @@ export type ResumeData = {
   meta: {
     templateId: TemplateId
     updatedAt: string
-    showMadeWithPureCV: boolean
+    showMadeWithProsume: boolean
   }
 }

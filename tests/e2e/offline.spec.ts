@@ -52,11 +52,11 @@ test.describe('offline', () => {
 
   test('landing loads offline after first visit', async ({ page, context }) => {
     await page.goto('/')
-    await expect(page.getByRole('heading', { name: /PureCV/ })).toBeVisible()
+    await expect(page.getByRole('heading', { name: /Prosume/ })).toBeVisible()
     await page.waitForTimeout(1000)
     await context.setOffline(true)
     await page.reload()
-    await expect(page.getByRole('heading', { name: /PureCV/ })).toBeVisible()
+    await expect(page.getByRole('heading', { name: /Prosume/ })).toBeVisible()
     await context.setOffline(false)
   })
 })

@@ -19,7 +19,11 @@ const sample: ResumeData = {
   skills: [],
   languages: [],
   projects: [],
-  meta: { templateId: 'ats-clean', updatedAt: new Date().toISOString(), showMadeWithPureCV: false },
+  meta: {
+    templateId: 'ats-clean',
+    updatedAt: new Date().toISOString(),
+    showMadeWithProsume: false,
+  },
 }
 
 describe('backup', () => {
@@ -37,7 +41,7 @@ describe('backup', () => {
 
   it('getBackupFilename is YYYY-MM-DD', () => {
     const name = getBackupFilename(new Date('2024-02-15T12:00:00Z'))
-    expect(name).toBe('purecv-backup-2024-02-15.json')
+    expect(name).toBe('prosume-backup-2024-02-15.json')
   })
 
   it('import valid json saves and returns', async () => {
@@ -60,7 +64,7 @@ describe('backup', () => {
       meta: {
         templateId: 'modern',
         updatedAt: new Date().toISOString(),
-        showMadeWithPureCV: false,
+        showMadeWithProsume: false,
       },
     }
     const result = await importBackupFromText(JSON.stringify(minimal))
@@ -76,7 +80,7 @@ describe('backup', () => {
       experience: [{ role: 'No id', company: 'X', startDate: '', endDate: '', bullets: [] }],
     })
     await expect(importBackupFromText(bad)).rejects.toThrow(
-      /That file doesn't look like a PureCV backup/,
+      /That file doesn't look like a Prosume backup/,
     )
     // existing valid still there
     const loaded = await db.resumes.get('current')
@@ -93,7 +97,7 @@ describe('backup', () => {
       skills: [{ id: 's1', name: 'SEO', category: '', level: 6 }],
     })
     await expect(importBackupFromText(bad)).rejects.toThrow(
-      /That file doesn't look like a PureCV backup/,
+      /That file doesn't look like a Prosume backup/,
     )
   })
 })

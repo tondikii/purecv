@@ -11,7 +11,11 @@ const empty: ResumeData = {
   skills: [],
   languages: [],
   projects: [],
-  meta: { templateId: 'ats-clean', updatedAt: new Date().toISOString(), showMadeWithPureCV: false },
+  meta: {
+    templateId: 'ats-clean',
+    updatedAt: new Date().toISOString(),
+    showMadeWithProsume: false,
+  },
 }
 
 describe('templates/types', () => {

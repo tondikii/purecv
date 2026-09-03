@@ -8,8 +8,8 @@ describe('pdf helpers', () => {
     expect(PDF_PAGE.padding).toBeGreaterThan(30)
   })
   it('getPdfFilename sanitizes', () => {
-    expect(getPdfFilename('Alex Morgan')).toBe('PureCV-Alex-Morgan.pdf')
-    expect(getPdfFilename('')).toBe('PureCV-Resume.pdf')
-    expect(getPdfFilename('  ')).toBe('PureCV-Resume.pdf')
+    expect(getPdfFilename('Alex Morgan')).toBe('Prosume-Alex-Morgan.pdf')
+    expect(getPdfFilename('')).toBe('Prosume-Resume.pdf')
+    expect(getPdfFilename('  ')).toBe('Prosume-Resume.pdf')
   })
 })

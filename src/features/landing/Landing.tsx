@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { motion, useReducedMotion } from 'motion/react'
 import {
   ArrowRight,
@@ -15,7 +15,7 @@ import {
 } from 'lucide-react'
 import type { ReactNode } from 'react'
 
-import { demoResume } from '../../data/demoResume'
+import { demoResume, loadDemoResume } from '../../data/demoResume'
 import { ResponsivePaper } from '../../components/ui/responsive-paper'
 import { AtsCleanPreview } from '../../templates/ats-clean/AtsCleanPreview'
 import { seoConfig } from '../../lib/seo'
@@ -50,71 +50,71 @@ const STEPS = [
   {
     n: '01',
     icon: PenLine,
-    title: 'Fill the form',
-    desc: 'Add experience, education, and skills.',
+    title: 'Tell it about your work',
+    desc: 'Roles, school, skills — in your own words.',
   },
   {
     n: '02',
     icon: LayoutTemplate,
-    title: 'Pick a template',
-    desc: 'ATS Clean, Minimal, or Modern.',
+    title: 'Pick a look',
+    desc: 'ATS Clean, Minimal, or Modern. The preview updates as you edit.',
   },
   {
     n: '03',
     icon: Download,
-    title: 'Download PDF',
-    desc: 'A4, one click, ready to submit.',
+    title: 'Grab the PDF',
+    desc: 'One click, a clean A4 page, ready to send.',
   },
 ]
 
 const FEATURES = [
   {
     icon: FileCheck2,
-    title: 'ATS-ready',
-    desc: 'Single-column, no graphics. Parsers read it cleanly.',
+    title: 'ATS-friendly',
+    desc: 'Scanners read it cleanly — one column, real selectable text, no clutter.',
   },
   {
     icon: ShieldCheck,
-    title: 'Private',
-    desc: 'Your resume lives in your browser. It never leaves.',
+    title: 'Private by default',
+    desc: "No account to make, nothing tracked or sold. It's just your resume.",
   },
   {
     icon: Save,
-    title: 'Autosave',
-    desc: "Saves as you type — there's no save button to forget.",
+    title: 'Autosaves as you type',
+    desc: "There's no save button to forget. Close the tab and it's still there.",
   },
 ]
 
 const AI_FEATURES = [
   {
     icon: PenLine,
-    title: 'AI summary',
-    desc: 'Turn your experience into a polished, ATS-friendly summary — written from what you have already filled in.',
+    title: 'A summary in your voice',
+    desc: 'It reads your jobs and skills, then drafts an opener that sounds like you.',
   },
   {
     icon: ListChecks,
-    title: 'AI achievement bullets',
-    desc: 'Transform rough notes into achievement-focused bullet points for your roles and education.',
+    title: 'Bullets that hit harder',
+    desc: 'Rough notes become clean, results-first lines for each role.',
   },
   {
     icon: UserRoundCheck,
-    title: 'Context-aware, not generic',
-    desc: 'AI uses your skills, experience, and projects together, so every suggestion actually fits your background — not generic filler text.',
+    title: 'From your real background',
+    desc: 'Suggestions draw on your skills and roles together — not recycled filler.',
   },
 ]
 
 const FAQ = [
   {
-    q: 'Will my resume pass ATS?',
-    a: 'ATS Clean and Minimal are single-column with selectable text — no tables, no images. Parsers read them without tricks.',
+    q: 'Will my resume get through ATS?',
+    a: "One column of real, selectable text. No tables, no images, no text-as-picture — that's exactly what scanners expect.",
   },
   {
     q: 'How does the AI writing work?',
-    a: "The AI writes only from what you've added — your skills, experience, education, and projects. It shows a suggestion first; you review it, then accept or discard it. Nothing touches your resume until you say so.",
+    a: 'A suggestion shows up in the form and you decide — keep it or discard it. Nothing changes until you accept.',
   },
   {
     q: 'Where is my data stored?',
-    a: "In your browser's IndexedDB. Clear your site data, or export a JSON backup.",
+    a: "In your browser's IndexedDB, same as your other site data. Nothing syncs to a server, and you can export a JSON backup any time.",
   },
 ]
 
@@ -150,6 +150,13 @@ export function Landing() {
   }, [])
 
   const reduce = useReducedMotion()
+  const navigate = useNavigate()
+
+  const handleStartFromSample = async () => {
+    await loadDemoResume()
+    navigate('/builder')
+  }
+
   const heroContainer = {
     hidden: {},
     show: { transition: { staggerChildren: reduce ? 0 : 0.08 } },
@@ -192,7 +199,7 @@ export function Landing() {
                 AI-powered
               </span>
               <span className="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs font-medium text-neutral-600 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
-                No account needed
+                Works offline
               </span>
             </motion.div>
 
@@ -210,8 +217,7 @@ export function Landing() {
               variants={heroItem}
               className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-neutral-600 md:mx-0 xl:max-w-2xl xl:text-lg"
             >
-              AI polishes your summary, achievements, and project descriptions from your own notes —
-              blank page to ATS-ready PDF, on your device.
+              Type it the way you remember it. Prosume does the tidying and the layout.
             </motion.p>
 
             <motion.div
@@ -228,12 +234,13 @@ export function Landing() {
                   aria-hidden
                 />
               </Link>
-              <Link
-                to="/builder"
+              <button
+                type="button"
+                onClick={handleStartFromSample}
                 className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-neutral-300 bg-white px-7 py-3.5 text-sm font-medium text-neutral-900 transition-all duration-200 hover:border-neutral-400 hover:bg-neutral-50 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 sm:w-auto"
               >
                 Start from a sample
-              </Link>
+              </button>
             </motion.div>
           </motion.div>
 
@@ -295,10 +302,10 @@ export function Landing() {
         <div className="mx-auto max-w-5xl px-6 py-20 md:py-24 xl:max-w-6xl 3xl:max-w-[1280px]">
           <Reveal className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-400">
-              Why PureCV
+              Why Prosume
             </p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-neutral-900 md:text-4xl xl:text-[40px]">
-              Three things we don't compromise on
+              The essentials
             </h2>
           </Reveal>
 
@@ -323,10 +330,10 @@ export function Landing() {
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-neutral-400">
             <Sparkles className="h-3.5 w-3.5" aria-hidden />
-            AI-powered writing
+            AI writing
           </p>
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-neutral-900 md:text-4xl xl:text-[40px]">
-            What AI writes for you
+            What it writes
           </h2>
         </Reveal>
 
@@ -343,13 +350,6 @@ export function Landing() {
             </Reveal>
           ))}
         </div>
-
-        <Reveal delay={0.1}>
-          <p className="mx-auto mt-8 max-w-xl text-center text-[13px] leading-relaxed text-neutral-500">
-            Every suggestion comes with Accept and Discard — you review the AI's writing before it
-            goes anywhere near your resume.
-          </p>
-        </Reveal>
       </section>
 
       {/* ============ FAQ ============ */}
@@ -382,13 +382,13 @@ export function Landing() {
             />
             <div className="relative">
               <h2 className="mx-auto mt-3 max-w-xl text-3xl font-bold tracking-tight md:text-4xl xl:text-[40px]">
-                Ready to build?
+                Start with your most recent role.
               </h2>
               <Link
                 to="/builder"
                 className="group mt-8 inline-flex items-center gap-2 rounded-lg bg-white px-7 py-3.5 text-sm font-semibold text-neutral-900 transition-all duration-200 hover:bg-neutral-100 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900"
               >
-                Start your resume — free
+                Open the builder
                 <ArrowRight
                   className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
                   aria-hidden

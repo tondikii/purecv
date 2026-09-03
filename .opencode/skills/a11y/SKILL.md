@@ -1,4 +1,4 @@
-# Accessibility Skill — PureCV
+# Accessibility Skill — Prosume
 
 Load this skill for any task touching UI components, form sections, templates' `*Preview.tsx`, or design tokens. Requirements from `PRD.md:116`.
 

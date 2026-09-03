@@ -29,7 +29,7 @@ const minimal: ResumeData = {
   skills: [],
   languages: [],
   projects: [],
-  meta: { templateId: 'minimal', updatedAt: new Date().toISOString(), showMadeWithPureCV: false },
+  meta: { templateId: 'minimal', updatedAt: new Date().toISOString(), showMadeWithProsume: false },
 }
 
 describe('MinimalPdf', () => {

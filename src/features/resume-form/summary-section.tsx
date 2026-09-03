@@ -46,10 +46,15 @@ export function SummarySection() {
       />
 
       <div className="mt-2 flex items-start justify-between gap-2">
-        <p className="flex items-start gap-1.5 text-[11px] leading-snug text-neutral-500">
+        <p
+          className={`flex items-start gap-1.5 text-[11px] leading-snug ${
+            hasSupporting ? 'text-neutral-500' : 'text-amber-700'
+          }`}
+        >
           <Info className="mt-0.5 h-3 w-3 shrink-0" aria-hidden />
-          Let AI write your summary using the skills, experience, education, and projects you've
-          already added — no need to start from a blank page.
+          {hasSupporting
+            ? "Let AI write your summary using the skills, experience, and projects you've added."
+            : "Fill in your experience or skills first — that's what it writes from."}
         </p>
         <Button
           variant="secondary"
@@ -69,13 +74,6 @@ export function SummarySection() {
           )}
         </Button>
       </div>
-
-      {!hasSupporting && (
-        <p className="mt-1 flex items-start gap-1.5 text-[11px] leading-snug text-amber-700">
-          <Info className="mt-0.5 h-3 w-3 shrink-0" aria-hidden />
-          Fill in your experience or skills first for a more accurate summary.
-        </p>
-      )}
 
       <AnimatePresence initial={false}>
         {suggestion && (

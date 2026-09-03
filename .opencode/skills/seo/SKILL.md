@@ -1,4 +1,4 @@
-# SEO Skill — PureCV
+# SEO Skill — Prosume
 
 Load this skill for any task touching `src/lib/seo.ts`, `src/features/landing/**`, `public/robots.txt`, `public/sitemap.xml`, `index.html` head, or landing copy. Landing (`/`) is the **only** indexable surface — builder (`/builder`) must not be indexed (`AGENTS.md:9`).
 
@@ -12,8 +12,8 @@ Load this skill for any task touching `src/lib/seo.ts`, `src/features/landing/**
 
 Primary: "free resume builder", "offline resume builder", "ATS resume builder", "resume builder no account", "privacy resume builder"
 
-- `<title>` 50–60 chars, primary keyword near front: e.g., `"PureCV — Free, Offline Resume Builder That Stays on Your Device"` (~60 chars)
-- `<meta name="description">` 140–160 chars, includes 1–2 secondary keywords + benefit: e.g., `"Build an ATS-ready resume in minutes. PureCV runs entirely in your browser — no account, no uploads, works offline. Free forever."`
+- `<title>` 50–60 chars, primary keyword near front: e.g., `"Prosume — Free, Offline Resume Builder That Stays on Your Device"` (~60 chars)
+- `<meta name="description">` 140–160 chars, includes 1–2 secondary keywords + benefit: e.g., `"Build an ATS-ready resume in minutes. Prosume runs entirely in your browser — no account, no uploads, works offline. Free forever."`
 - One `<h1>` per landing, matching title intent. H2s cover search intent in human language: "ATS-ready templates", "Works offline, no account needed", "Your data never leaves your device".
 
 ### 3. Head & Technical
@@ -31,7 +31,7 @@ Primary: "free resume builder", "offline resume builder", "ATS resume builder", 
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "PureCV",
+  "name": "Prosume",
   "applicationCategory": "BusinessApplication",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "featureList": ["offline resume builder", "ATS-ready templates", "no account", "privacy-first"],
@@ -51,4 +51,4 @@ Use the `copywriting` skill for all hero/section copy. Keep landing JS lean — 
 - [ ] `noindex` on `/builder` verified (view-source + `curl`)
 - [ ] Social preview renders correctly (opengraph.xyz, Twitter Card Validator, Slack unfurl)
 - [ ] Single H1, logical H2/H3 hierarchy, all images have `alt`, all links have descriptive text
-- [ ] Unit test: `seo.ts` exports contain expected keywords and absolute URLs; Playwright: `expect(page.locator('head title')).toContainText('PureCV')` and meta tag assertions on `/`
+- [ ] Unit test: `seo.ts` exports contain expected keywords and absolute URLs; Playwright: `expect(page.locator('head title')).toContainText('Prosume')` and meta tag assertions on `/`

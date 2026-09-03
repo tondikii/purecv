@@ -65,7 +65,7 @@ const projectEntrySchema = z.object({
 const metaSchema = z.object({
   templateId: templateIdSchema,
   updatedAt: z.string(),
-  showMadeWithPureCV: z.boolean(),
+  showMadeWithProsume: z.boolean(),
 })
 
 export const resumeDataSchema = z.object({

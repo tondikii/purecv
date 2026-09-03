@@ -6,12 +6,12 @@ test('robots.txt and sitemap.xml return 200 with correct content', async ({ requ
   const robotsText = await robots.text()
   expect(robotsText).toContain('Allow: /')
   expect(robotsText).toContain('Disallow: /builder')
-  expect(robotsText).toContain('Sitemap: https://purecv.app/sitemap.xml')
+  expect(robotsText).toContain('Sitemap: https://prosume.app/sitemap.xml')
 
   const sitemap = await request.get('/sitemap.xml')
   expect(sitemap.status()).toBe(200)
   const sitemapText = await sitemap.text()
-  expect(sitemapText).toContain('<loc>https://purecv.app/</loc>')
+  expect(sitemapText).toContain('<loc>https://prosume.app/</loc>')
   // only one url for SPA
   const locMatches = sitemapText.match(/<loc>/g) || []
   expect(locMatches.length).toBe(1)

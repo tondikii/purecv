@@ -242,7 +242,7 @@ export function ModernPdf({ data }: TemplateProps) {
           </View>
         </View>
 
-        {meta.showMadeWithPureCV ? <Text style={styles.footer}>Made with PureCV</Text> : null}
+        {meta.showMadeWithProsume ? <Text style={styles.footer}>Made with Prosume</Text> : null}
       </Page>
     </Document>
   )

@@ -1,22 +1,22 @@
 export const seoConfig = {
-  title: 'PureCV — AI Resume Builder That Stays on Your Device',
+  title: 'Prosume — Free AI Resume Builder That Works Offline',
   description:
-    'Polished, ATS-ready resume in minutes with PureCV — AI writer that stays offline on your device. No account, no uploads, privacy-first. Free forever.',
-  canonical: 'https://purecv.app/',
+    'Write a clean, ATS-friendly resume in minutes with Prosume. It works offline, keeps your resume on your device, and needs no account. Free, with no sign-up.',
+  canonical: 'https://prosume.app/',
   og: {
-    title: 'PureCV — AI Resume Builder That Stays on Your Device',
+    title: 'Prosume — Free AI Resume Builder That Works Offline',
     description:
-      'Polished, ATS-ready resume in minutes with PureCV — AI writer that stays offline on your device. No account, no uploads, privacy-first. Free forever.',
-    image: 'https://purecv.app/og-image.png',
-    url: 'https://purecv.app/',
+      'Write a clean, ATS-friendly resume in minutes with Prosume. It works offline, keeps your resume on your device, and needs no account. Free, with no sign-up.',
+    image: 'https://prosume.app/og-image.png',
+    url: 'https://prosume.app/',
     type: 'website' as const,
   },
   twitter: {
     card: 'summary_large_image' as const,
-    title: 'PureCV — AI Resume Builder That Stays on Your Device',
+    title: 'Prosume — Free AI Resume Builder That Works Offline',
     description:
-      'Write a polished, ATS-ready resume in minutes with PureCV — an AI resume builder that stays offline on your device.',
-    image: 'https://purecv.app/og-image.png',
+      'Write a clean, ATS-friendly resume in minutes with Prosume. It works offline, keeps your resume on your device, and needs no account. Free, with no sign-up.',
+    image: 'https://prosume.app/og-image.png',
   },
   robots: {
     landing: 'index, follow',
@@ -25,7 +25,7 @@ export const seoConfig = {
   jsonLd: {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
-    name: 'PureCV',
+    name: 'Prosume',
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'Web',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },

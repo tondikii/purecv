@@ -1,4 +1,4 @@
-# AGENTS.md — PureCV
+# AGENTS.md — Prosume
 
 > **Scope:** This file is the operating contract for every agent (human or AI) working in this repository. Read it before any task. `TASKS.md` is the execution source of truth for the build phase — this file defines _how_ to execute.
 
@@ -6,7 +6,7 @@
 
 ## 0. Non-Negotiable Privacy Constraint
 
-> **PureCV makes zero network requests beyond loading static assets.**
+> **Prosume makes zero network requests beyond loading static assets.**
 
 User resume data (name, work history, entire resume) **never leaves the device**. It lives exclusively in browser storage (IndexedDB via Dexie.js). No fetch/XHR/WebSocket to any API, no analytics beacon, no LLM call, no telemetry, no CDN-hosted font/runtime that phones home at runtime, no error-reporting service that ships payload content.
 
@@ -24,13 +24,13 @@ This constraint is the product's core trust claim (`PRD.md:114`). Do not quietly
 
 ## 1. Project Overview
 
-**PureCV** — privacy-first, offline-first resume builder. Client-side React PWA, no backend, no account. A first-time visitor goes from blank page to downloaded ATS-safe PDF in under five minutes, entirely offline after first load (`PRD.md:7`, `PRD.md:51-53`).
+**Prosume** — privacy-first, offline-first resume builder. Client-side React PWA, no backend, no account. A first-time visitor goes from blank page to downloaded ATS-safe PDF in under five minutes, entirely offline after first load (`PRD.md:7`, `PRD.md:51-53`).
 
 **Personas:** Lina (recent grad, high-volume ATS applications), Duta (dev, multiple tailored resume variants), Sarah (freelancer, mobile quick-CV) — `PRD.md:29-33`.
 
 **Demo data geography (locked):** Neutral-global profile (not Indonesia-specific). English UI is default; Indonesian toggle is should-have `SR-03`, not MVP. Keep sample resume globally relatable.
 
-**Footer credit (locked):** "Made with PureCV" in exported PDF footer is **opt-in, off by default**. Controlled by an explicit user toggle; never enabled silently. Aligns with privacy/trust positioning.
+**Footer credit (locked):** "Made with Prosume" in exported PDF footer is **opt-in, off by default**. Controlled by an explicit user toggle; never enabled silently. Aligns with privacy/trust positioning.
 
 ---
 
@@ -43,7 +43,7 @@ Resolved from `PRD.md:11` and `PRD.md:14` open questions. Every subsequent task 
 | **Framework**        | React + TypeScript + Vite (SPA)                                       | Strict TS, SPA mode, no SSR. Leverages React/RN experience per PRD.                                                                                                                                                                                                                                                                                                                        |
 | **State management** | Zustand                                                               | Lightweight, minimal boilerplate, drives autosave-on-change. One store per domain slice (`resume`, `ui`).                                                                                                                                                                                                                                                                                  |
 | **Styling**          | Tailwind CSS                                                          | Utility-first. No CSS-in-JS runtime that affects print fidelity.                                                                                                                                                                                                                                                                                                                           |
-| **Persistence**      | IndexedDB via Dexie.js                                                | Cleaner API than raw IndexedDB. Single DB `purecv`, versioned with explicit migrations. Autosave on every keystroke (`FR-02`).                                                                                                                                                                                                                                                             |
+| **Persistence**      | IndexedDB via Dexie.js                                                | Cleaner API than raw IndexedDB. Single DB `prosume`, versioned with explicit migrations. Autosave on every keystroke (`FR-02`).                                                                                                                                                                                                                                                            |
 | **PDF export**       | `@react-pdf/renderer`                                                 | **Locked decision for `FR-05`.** Purpose-built PDF render tree with embedded fonts and deterministic A4 pagination. Screen preview and PDF use **two render trees** (DOM preview vs `@react-pdf` tree) — this is deliberate. Do not use `html2canvas`/`jsPDF` raster path or `react-to-print` as the primary export. `window.print` (`SR-04`) may be added later as a secondary path only. |
 | **PWA / Offline**    | `vite-plugin-pwa` (Workbox)                                           | Service worker precaches shell + assets; app fully functional offline after first load (`PRD.md:113`).                                                                                                                                                                                                                                                                                     |
 | **Testing**          | Vitest + Testing Library (unit/component) + Playwright (E2E)          | Unit: data validation/serialization, template rendering. E2E: full create-to-export flow (`PRD.md:117`).                                                                                                                                                                                                                                                                                   |
@@ -65,7 +65,7 @@ Resolved from `PRD.md:11` and `PRD.md:14` open questions. Every subsequent task 
 ├── TASKS.md                 # execution source of truth (Step 5)
 ├── index.html
 ├── public/
-│   ├── favicon.svg
+│   ├── favicon.ico
 │   ├── og-image.png
 │   ├── robots.txt           # SEO: crawlable static, disallow /builder if needed
 │   ├── sitemap.xml          # SEO: single URL (/) for SPA static host
@@ -220,7 +220,7 @@ type ResumeData = {
   meta: {
     templateId: 'ats-clean' | 'minimal' | 'modern' // picker order: ATS Clean, Minimal, Modern
     updatedAt: string
-    showMadeWithPureCV: boolean
+    showMadeWithProsume: boolean
   }
 }
 ```
@@ -257,7 +257,7 @@ Do not let preview and PDF drift in content coverage or typography — every fie
 - Fonts embedded via `@react-pdf/renderer` `Font.register` from locally vendored files. No remote font fetch at PDF generation time.
 - Pagination: if resume exceeds one A4 page, paginate with sensible breaks (avoid splitting an experience entry across pages if possible; never orphan a section heading at page bottom). Single-page resumes must not show a blank second page.
 - One-click download: button triggers `pdf(<Document />).toBlob()` → `URL.createObjectURL` → anchor download. No server round-trip.
-- The `showMadeWithPureCV` flag (opt-in, default false) controls a small footer credit. When enabled, render discreetly at page bottom; when disabled, render nothing.
+- The `showMadeWithProsume` flag (opt-in, default false) controls a small footer credit. When enabled, render discreetly at page bottom; when disabled, render nothing.
 - Test with empty, minimal, and maximal `ResumeData` (10+ experience entries) — `PRD.md:111`.
 
 ---
@@ -266,7 +266,7 @@ Do not let preview and PDF drift in content coverage or typography — every fie
 
 - `vite-plugin-pwa` with `registerType: 'autoUpdate'`, precache of shell, fonts, icons, and built JS/CSS.
 - After first load, the app must function fully offline: form, autosave, preview, template switch, PDF export, JSON import/export. Verify by loading once, then going offline in DevTools and exercising every flow.
-- Manifest: `name: "PureCV"`, `display: "standalone"`, theme/background colors matching Tailwind config, icons for Android/iOS installability (`PRD.md:115`).
+- Manifest: `name: "Prosume"`, `display: "standalone"`, theme/background colors matching Tailwind config, icons for Android/iOS installability (`PRD.md:115`).
 - Do not cache user data in the service worker — only static assets. User data stays in IndexedDB.
 
 ---
@@ -275,10 +275,10 @@ Do not let preview and PDF drift in content coverage or typography — every fie
 
 - **A11y (`PRD.md:116`):** 4.5:1 contrast minimum, full keyboard navigation, labeled form fields, focus visible, semantic headings. Test with keyboard-only pass and axe (or equivalent) in CI.
 - **Perf (`PRD.md:111`):** First load <2s on static host; form input with 10+ experience entries has no perceptible lag. Avoid large synchronous work on keystroke; autosave is async and debounced at the persistence layer only.
-- **SEO — landing is the _only_ indexable surface (`PRD.md:110-118`):** PureCV must be findable by keyword search ("free resume builder", "ATS resume builder", "offline resume builder", "resume builder no account", "privacy resume builder"). This is an MVP requirement, not polish. Rules:
+- **SEO — landing is the _only_ indexable surface (`PRD.md:110-118`):** Prosume must be findable by keyword search ("free resume builder", "ATS resume builder", "offline resume builder", "resume builder no account", "privacy resume builder"). This is an MVP requirement, not polish. Rules:
   - **Single source of truth:** `src/lib/seo.ts` owns `<title>`, `<meta name="description">`, `<link rel="canonical">`, OG (`og:title`, `og:description`, `og:image`, `og:url`, `og:type`), Twitter card (`twitter:card`, `twitter:title`, etc.), and JSON-LD (`SoftwareApplication` / `WebApplication` with `offers: free`, `featureList: offline/privacy/no-account`). Every route that renders `<head>` reads from this file — no scattered strings.
   - **Landing (`/`) indexed; builder (`/builder`) not indexed:** `<meta name="robots" content="index, follow">` on `/`, `<meta name="robots" content="noindex, nofollow">` on `/builder`. `public/robots.txt` allows `/`, disallows `/builder` if host respects it. `public/sitemap.xml` lists exactly one URL — the canonical landing URL — so crawlers don't waste budget on SPA fragments.
-  - **Keyword-targeted copy (use the copywriting skill):** `<title>` 50–60 chars, includes primary keyword near front (e.g. "PureCV — Free, Offline Resume Builder That Stays on Your Device"). `<meta description>` 140–160 chars, includes 1–2 secondary keywords naturally, benefit-led, no cliché. One `<h1>` per landing, matching title intent. H2s use human phrasing that also covers search intent ("ATS-ready templates", "Works offline, no account needed").
+  - **Keyword-targeted copy (use the copywriting skill):** `<title>` 50–60 chars, includes primary keyword near front (e.g. "Prosume — Free, Offline Resume Builder That Stays on Your Device"). `<meta description>` 140–160 chars, includes 1–2 secondary keywords naturally, benefit-led, no cliché. One `<h1>` per landing, matching title intent. H2s use human phrasing that also covers search intent ("ATS-ready templates", "Works offline, no account needed").
   - **OG/Twitter + assets:** `public/og-image.png` is 1200×630, precached by service worker but also available as static URL for scrapers. Alt text on every image. Favicon/manifest icons don't block rendering.
   - **Semantic & technical:** Proper heading hierarchy (`h1`→`h2`→`h3`), descriptive anchor text, `lang="en"` on `<html>`, `viewport` meta, canonical absolute URL matching hosting domain, no hash-only routing for landing (use `BrowserRouter` with static fallback rewrite). Perf budget (<2s) directly helps Core Web Vitals/Lighthouse SEO score — keep landing JS lean, defer builder chunk.
   - **Verification checklist (run before marking SEO done):** Lighthouse SEO ≥95, `view-source:` shows title/description/canonical/OG without JS, `curl /sitemap.xml` and `curl /robots.txt` return 200 with correct content, `noindex` on `/builder` verified, social preview tested (e.g. opengraph.xyz), no `fetch`-based head injection that breaks crawler snapshot. Add unit test for `seo.ts` exports and a Playwright assertion for head tags on `/`.

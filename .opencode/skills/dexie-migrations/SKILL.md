@@ -1,4 +1,4 @@
-# Dexie / IndexedDB Migration Skill — PureCV
+# Dexie / IndexedDB Migration Skill — Prosume
 
 Load this skill for any task touching `src/lib/db.ts`, `src/lib/schema.ts`, `src/types/resume.ts`, Zustand persistence, or JSON import/export (`FR-02`, `FR-07`).
 
@@ -6,10 +6,10 @@ Load this skill for any task touching `src/lib/db.ts`, `src/lib/schema.ts`, `src
 
 ### 1. Single Source, Single DB
 
-- One Dexie instance: `purecv` in `src/lib/db.ts`. All components/stores go through it — never import `Dexie` or `indexedDB` elsewhere. Export typed helpers: `saveResume(data)`, `loadResume()`, `clearResume()`.
+- One Dexie instance: `prosume` in `src/lib/db.ts`. All components/stores go through it — never import `Dexie` or `indexedDB` elsewhere. Export typed helpers: `saveResume(data)`, `loadResume()`, `clearResume()`.
 - Schema versioning is additive and explicit:
   ```ts
-  export const db = new Dexie('purecv') as Dexie & { resumes: Table<ResumeData, string> };
+  export const db = new Dexie('prosume') as Dexie & { resumes: Table<ResumeData, string> };
   db.version(1).stores({ resumes: 'id, updatedAt' });
   // v2 example: never mutate v1, add a new .version():
   db.version(2).stores({ resumes: 'id, updatedAt, meta.templateId' }).upgrade(tx => { ... });
@@ -28,7 +28,7 @@ Load this skill for any task touching `src/lib/db.ts`, `src/lib/schema.ts`, `src
 
 ### 4. JSON Import/Export (FR-07)
 
-- Export: `JSON.stringify(resumeData, null, 2)` → Blob → anchor download `purecv-backup-YYYY-MM-DD.json`. Import: file input → `JSON.parse` → `schema.parse` (Zod) → `saveResume`. On validation failure, show a human error ("That file doesn't look like a PureCV backup...") — never crash.
+- Export: `JSON.stringify(resumeData, null, 2)` → Blob → anchor download `prosume-backup-YYYY-MM-DD.json`. Import: file input → `JSON.parse` → `schema.parse` (Zod) → `saveResume`. On validation failure, show a human error ("That file doesn't look like a Prosume backup...") — never crash.
 - Import must not require network. Validate locally.
 
 ### 5. Testing

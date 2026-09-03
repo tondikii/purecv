@@ -29,7 +29,11 @@ const minimal: ResumeData = {
   skills: [],
   languages: [],
   projects: [],
-  meta: { templateId: 'ats-clean', updatedAt: new Date().toISOString(), showMadeWithPureCV: false },
+  meta: {
+    templateId: 'ats-clean',
+    updatedAt: new Date().toISOString(),
+    showMadeWithProsume: false,
+  },
 }
 
 const empty: ResumeData = {
@@ -40,7 +44,11 @@ const empty: ResumeData = {
   skills: [],
   languages: [],
   projects: [],
-  meta: { templateId: 'ats-clean', updatedAt: new Date().toISOString(), showMadeWithPureCV: false },
+  meta: {
+    templateId: 'ats-clean',
+    updatedAt: new Date().toISOString(),
+    showMadeWithProsume: false,
+  },
 }
 
 function makeMaximal(): ResumeData {
@@ -71,9 +79,9 @@ describe('AtsCleanPdf', () => {
     const maximal = makeMaximal()
     await expect(pdf(<AtsCleanPdf data={maximal} />).toString()).resolves.toBeDefined()
   })
-  it('footer controlled by showMadeWithPureCV', async () => {
-    const withFooter = { ...minimal, meta: { ...minimal.meta, showMadeWithPureCV: true } }
-    const withoutFooter = { ...minimal, meta: { ...minimal.meta, showMadeWithPureCV: false } }
+  it('footer controlled by showMadeWithProsume', async () => {
+    const withFooter = { ...minimal, meta: { ...minimal.meta, showMadeWithProsume: true } }
+    const withoutFooter = { ...minimal, meta: { ...minimal.meta, showMadeWithProsume: false } }
     // Both should render without throw; footer text is rendered as PDF content (not plain in string due to encoding) so we just verify both generate
     await expect(pdf(<AtsCleanPdf data={withFooter} />).toString()).resolves.toBeDefined()
     await expect(pdf(<AtsCleanPdf data={withoutFooter} />).toString()).resolves.toBeDefined()

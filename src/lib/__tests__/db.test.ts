@@ -19,7 +19,11 @@ const sample: Parameters<typeof saveResume>[0] = {
   skills: [],
   languages: [],
   projects: [],
-  meta: { templateId: 'ats-clean', updatedAt: new Date().toISOString(), showMadeWithPureCV: false },
+  meta: {
+    templateId: 'ats-clean',
+    updatedAt: new Date().toISOString(),
+    showMadeWithProsume: false,
+  },
 }
 
 describe('db', () => {

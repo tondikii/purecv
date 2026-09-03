@@ -88,7 +88,7 @@ export function Builder() {
   const setPreviewTab = useUiStore((s) => s.setPreviewTab)
 
   useEffect(() => {
-    document.title = 'PureCV Builder'
+    document.title = 'Prosume Builder'
     let meta = document.querySelector('meta[name="robots"]') as HTMLMetaElement | null
     if (!meta) {
       meta = document.createElement('meta')

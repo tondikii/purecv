@@ -70,18 +70,16 @@ export function ExperienceEntryAi({ experienceId }: ExperienceEntryAiProps) {
         </div>
       </div>
 
-      <p className="mb-1.5 flex items-start gap-1.5 text-[11px] leading-snug text-neutral-500">
+      <p
+        className={`mb-1.5 flex items-start gap-1.5 text-[11px] leading-snug ${
+          hasSupporting ? 'text-neutral-500' : 'text-amber-700'
+        }`}
+      >
         <Info className="mt-0.5 h-3 w-3 shrink-0" aria-hidden />
-        Let AI turn your notes into strong, achievement-focused bullet points, using your skills and
-        projects for extra context recruiters look for.
+        {hasSupporting
+          ? 'Turns your notes into achievement-focused bullets.'
+          : "Add some skills or projects first — that's what it uses for context."}
       </p>
-      {!hasSupporting && (
-        <p className="mb-1.5 flex items-start gap-1.5 text-[11px] leading-snug text-amber-700">
-          <Info className="mt-0.5 h-3 w-3 shrink-0" aria-hidden />
-          Add some skills or projects first — the AI uses them to make your bullet points stronger
-          and more specific.
-        </p>
-      )}
 
       <div className="space-y-1.5">
         <AnimatePresence initial={false}>

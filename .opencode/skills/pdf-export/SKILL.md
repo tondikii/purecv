@@ -1,4 +1,4 @@
-# PDF Export Skill — PureCV (`@react-pdf/renderer`)
+# PDF Export Skill — Prosume (`@react-pdf/renderer`)
 
 Load this skill for any task touching `FR-05`, templates' `*Pdf.tsx`, `src/lib/pdf.ts`, fonts, or the Export button flow. The stack decision is locked: `@react-pdf/renderer` with two render trees (DOM preview vs PDF) — see `AGENTS.md:47`.
 
@@ -30,13 +30,13 @@ Load this skill for any task touching `FR-05`, templates' `*Pdf.tsx`, `src/lib/p
 
 ### 4. Export Flow
 
-- One-click download: `const blob = await pdf(<AtsCleanPdf data={resumeData} />).toBlob(); const url = URL.createObjectURL(blob);` + anchor `download="PureCV-Resume.pdf"` + `URL.revokeObjectURL` after click. No server round-trip.
+- One-click download: `const blob = await pdf(<AtsCleanPdf data={resumeData} />).toBlob(); const url = URL.createObjectURL(blob);` + anchor `download="Prosume-Resume.pdf"` + `URL.revokeObjectURL` after click. No server round-trip.
 - Disable the Export button until `ResumeData` is hydrated from Dexie. Show a spinner, not a silent failure.
-- Filename: `PureCV-<kebab-name>.pdf` or `PureCV-Resume.pdf` if name empty.
+- Filename: `Prosume-<kebab-name>.pdf` or `Prosume-Resume.pdf` if name empty.
 
 ### 5. Footer Credit
 
-- Flag `meta.showMadeWithPureCV` (default `false`, opt-in). When true, render a small footer at page bottom: `<Text style={{ fontSize: 7, color: '#999', textAlign: 'center' }}>Made with PureCV</Text>` — discreet, last page only. When false, render nothing (no empty space reserved).
+- Flag `meta.showMadeWithProsume` (default `false`, opt-in). When true, render a small footer at page bottom: `<Text style={{ fontSize: 7, color: '#999', textAlign: 'center' }}>Made with Prosume</Text>` — discreet, last page only. When false, render nothing (no empty space reserved).
 
 ### 6. Testing
 

@@ -1,4 +1,4 @@
-# Copywriting Skill — PureCV
+# Copywriting Skill — Prosume
 
 Load this skill whenever you write or edit any user-facing text: landing hero/sections, navigation, form labels/placeholders/empty states, tooltips, button labels, error/validation messages, confirmation dialogs, and demo resume content (`data/demoResume.ts`). This is not landing-only — it applies to every string a user reads.
 
@@ -10,7 +10,7 @@ Write like a person talks. Mix short and longer sentences. Avoid uniform, rhythm
 
 ### 2. No generic SaaS clichés
 
-Banned words/phrases (non-exhaustive): unlock, seamlessly, revolutionize, empower, supercharge, unleash, cutting-edge, next-generation, world-class, game-changer, leverage, synergy, elevate, holistic. If a phrase could describe any SaaS product, it's not describing PureCV.
+Banned words/phrases (non-exhaustive): unlock, seamlessly, revolutionize, empower, supercharge, unleash, cutting-edge, next-generation, world-class, game-changer, leverage, synergy, elevate, holistic. If a phrase could describe any SaaS product, it's not describing Prosume.
 
 ### 3. Concrete and specific over vague and grand
 
@@ -18,15 +18,15 @@ Name the actual thing, number, and outcome. "Free forever" means something; "aff
 
 ### 4. Contractions where natural
 
-Use you'll, don't, it's, we've, you're when spoken English would. PureCV is a direct, helpful tool — not a legal document. Exception: avoid contractions only when the tone must be deliberately formal (e.g., privacy commitment).
+Use you'll, don't, it's, we've, you're when spoken English would. Prosume is a direct, helpful tool — not a legal document. Exception: avoid contractions only when the tone must be deliberately formal (e.g., privacy commitment).
 
 ### 5. Trust through plain language
 
-PureCV's core claim is privacy (`PRD.md:114`). Copy must never overpromise or sound like marketing fluff that undermines trust. Prefer understatement. Let facts carry weight.
+Prosume's core claim is privacy (`PRD.md:114`). Copy must never overpromise or sound like marketing fluff that undermines trust. Prefer understatement. Let facts carry weight.
 
 ### 6. Relevance over completeness
 
-Every string must be essential to the product promise: build an ATS-ready resume, offline, free, no account, data stays on the device. If a fact doesn't help someone decide to use PureCV, drop it. Never include copy just to "fill the page" or because a section "should" have text.
+Every string must be essential to the product promise: build an ATS-ready resume, offline, free, no account, data stays on the device. If a fact doesn't help someone decide to use Prosume, drop it. Never include copy just to "fill the page" or because a section "should" have text.
 
 ### 7. Human, not AI
 
@@ -92,7 +92,7 @@ Every string pushes toward the single goal of the view it lives in. Ask: "does t
 - [ ] Read it aloud. Does it sound like a human — not like a language model?
 - [ ] Varied sentence lengths? No three same-length sentences in a row.
 - [ ] Zero banned clichés and zero AI-sounding tells (§7)?
-- [ ] Could this describe any other product? If yes, make it specific to PureCV.
+- [ ] Could this describe any other product? If yes, make it specific to Prosume.
 - [ ] Contractions used where natural?
 - [ ] Concise? Nothing left that's non-essential (no TMI, §6 §8)?
 - [ ] Every claim stated exactly once — no redundancy within this view or across views (§9)?

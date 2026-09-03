@@ -5,18 +5,18 @@ import type { ResumeData } from '../types/resume'
 
 type StoredResume = ResumeData & { id: string }
 
-class PureCvDb extends Dexie {
+class ProsumeDb extends Dexie {
   resumes!: Table<StoredResume, string>
 
   constructor() {
-    super('purecv')
+    super('prosume')
     this.version(1).stores({
       resumes: 'id',
     })
   }
 }
 
-export const db = new PureCvDb()
+export const db = new ProsumeDb()
 
 const CURRENT_ID = 'current'
 

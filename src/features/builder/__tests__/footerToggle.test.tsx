@@ -19,7 +19,7 @@ describe('FooterToggle', () => {
         meta: {
           templateId: 'ats-clean',
           updatedAt: new Date().toISOString(),
-          showMadeWithPureCV: false,
+          showMadeWithProsume: false,
         },
       },
     })
@@ -31,9 +31,9 @@ describe('FooterToggle', () => {
     const checkbox = screen.getByRole('checkbox') as HTMLInputElement
     expect(checkbox.checked).toBe(false)
     await user.click(checkbox)
-    expect(useResumeStore.getState().data.meta.showMadeWithPureCV).toBe(true)
+    expect(useResumeStore.getState().data.meta.showMadeWithProsume).toBe(true)
     expect(checkbox.checked).toBe(true)
     await user.click(checkbox)
-    expect(useResumeStore.getState().data.meta.showMadeWithPureCV).toBe(false)
+    expect(useResumeStore.getState().data.meta.showMadeWithProsume).toBe(false)
   })
 })

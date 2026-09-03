@@ -10,10 +10,10 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'og-image.png', 'fonts/*'],
+      includeAssets: ['favicon.ico', 'og-image.png', 'fonts/*'],
       manifest: {
-        name: 'PureCV',
-        short_name: 'PureCV',
+        name: 'Prosume',
+        short_name: 'Prosume',
         description: 'Free, offline resume builder that stays on your device',
         theme_color: '#111827',
         background_color: '#ffffff',

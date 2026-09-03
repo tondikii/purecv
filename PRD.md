@@ -1,4 +1,4 @@
-# PRD — PureCV
+# PRD — Prosume
 
 ### A privacy-first, offline-first resume builder
 
@@ -6,11 +6,11 @@
 
 ## 1. Overview
 
-**Product name:** PureCV
+**Product name:** Prosume
 
 **One-liner:** A resume builder that never leaves your device — your data stays local, PDF export is free forever, it works offline, and there's no account to create.
 
-**Elevator pitch:** Popular resume tools (Kickresume, Canva) charge $12–25/month, force account creation, and store your personal data on their servers. PureCV is a client-side web app: everything — your name, work history, the resume itself — lives in your browser's local storage. Nothing is ever sent anywhere. No login, no server, no cost.
+**Elevator pitch:** Popular resume tools (Kickresume, Canva) charge $12–25/month, force account creation, and store your personal data on their servers. Prosume is a client-side web app: everything — your name, work history, the resume itself — lives in your browser's local storage. Nothing is ever sent anywhere. No login, no server, no cost.
 
 ---
 
@@ -83,7 +83,7 @@ Ship a resume builder where a first-time visitor can go from a blank page to a d
 | FR-02 | Autosave           | Every change is persisted to IndexedDB on a ~300ms debounce at the persistence layer; a refresh or closed tab does not lose data                                                                                                                          |
 | FR-03 | Live preview       | Resume renders in real time, in the selected template, as the form is filled in                                                                                                                                                                           |
 | FR-04 | 3 templates        | **ATS Clean** (single column, no graphics — built to pass parsers), **Modern** (accent color, skill bars), **Minimal** (clean typography, no color)                                                                                                       |
-| FR-05 | PDF export         | A4 PDF via `@react-pdf/renderer`: embedded fonts, pagination that never splits an entry or orphans a heading, one-click download; opt-in "Made with PureCV" footer credit off by default                                                                  |
+| FR-05 | PDF export         | A4 PDF via `@react-pdf/renderer`: embedded fonts, pagination that never splits an entry or orphans a heading, one-click download; opt-in "Made with Prosume" footer credit off by default                                                                 |
 | FR-06 | Demo data          | One click loads a neutral-global sample resume (Alex Morgan, Product Marketing Manager, Toronto) so the product can be evaluated instantly, with no data entry                                                                                            |
 | FR-07 | Import/Export JSON | Backup and restore all user data via a `.json` file                                                                                                                                                                                                       |
 
@@ -144,7 +144,7 @@ The entire value proposition of this product rests on trust and clarity. Copy th
 
 - **Activation** — a user exports their first PDF within 5 minutes of landing on the page.
 - **Retention** — a user returns for a second editing session.
-- **Growth** — organic sharing, e.g. a small, opt-in "Made with PureCV" credit in the exported footer.
+- **Growth** — organic sharing, e.g. a small, opt-in "Made with Prosume" credit in the exported footer.
 
 ---
 
@@ -155,4 +155,4 @@ These were open questions during setup; each is now locked and reflected in `AGE
 1. **PDF export (FR-05):** `@react-pdf/renderer` — dedicated PDF render tree with embedded fonts and deterministic A4 pagination; screen preview and PDF use two render trees by design.
 2. **Template directions:** locked one-liners per template (ATS Clean = single-column parser-safe; Modern = accent + skill bars, two-zone; Minimal = monochrome typographic hierarchy), see `AGENTS.md` §6.
 3. **Demo data (FR-06):** a neutral-global profile (Alex Morgan, Product Marketing Manager, Toronto) rather than Indonesia-specific, matching the global target in section 6.
-4. **"Made with PureCV" footer credit:** opt-in, off by default; controlled by an explicit user toggle and rendered only when enabled.
+4. **"Made with Prosume" footer credit:** opt-in, off by default; controlled by an explicit user toggle and rendered only when enabled.

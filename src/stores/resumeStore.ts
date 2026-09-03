@@ -37,7 +37,7 @@ type ResumeStore = {
   addProject: () => void
   updateProject: (id: string, patch: Partial<Omit<ResumeData['projects'][number], 'id'>>) => void
   removeProject: (id: string) => void
-  setShowMadeWithPureCV: (v: boolean) => void
+  setShowMadeWithProsume: (v: boolean) => void
 }
 
 const initialData: ResumeData = {
@@ -48,7 +48,11 @@ const initialData: ResumeData = {
   skills: [],
   languages: [],
   projects: [],
-  meta: { templateId: 'ats-clean', updatedAt: new Date().toISOString(), showMadeWithPureCV: false },
+  meta: {
+    templateId: 'ats-clean',
+    updatedAt: new Date().toISOString(),
+    showMadeWithProsume: false,
+  },
 }
 
 export const useResumeStore = create<ResumeStore>((set) => ({
@@ -268,11 +272,11 @@ export const useResumeStore = create<ResumeStore>((set) => ({
         meta: { ...s.data.meta, updatedAt: new Date().toISOString() },
       },
     })),
-  setShowMadeWithPureCV: (v) =>
+  setShowMadeWithProsume: (v) =>
     set((s) => ({
       data: {
         ...s.data,
-        meta: { ...s.data.meta, showMadeWithPureCV: v, updatedAt: new Date().toISOString() },
+        meta: { ...s.data.meta, showMadeWithProsume: v, updatedAt: new Date().toISOString() },
       },
     })),
 }))

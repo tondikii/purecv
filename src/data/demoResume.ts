@@ -109,7 +109,7 @@ export const demoResume: ResumeData = {
   meta: {
     templateId: 'ats-clean',
     updatedAt: new Date().toISOString(),
-    showMadeWithPureCV: false,
+    showMadeWithProsume: false,
   },
 }
 

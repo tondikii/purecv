@@ -9,7 +9,7 @@ import { loadDemoResume } from '../../data/demoResume'
 import { hydrateResumeStore, useResumeStore } from '../../stores/resumeStore'
 import { useUiStore } from '../../stores/uiStore'
 import { ExportButton } from '../export/ExportButton'
-import { TemplatePickerSegmented } from './template-picker-segmented'
+import { TemplatePicker } from './TemplatePicker'
 
 /**
  * The builder's navbar holds all controls in one place.
@@ -49,7 +49,7 @@ export function BuilderToolbar() {
       />
       {/* Desktop toolbar */}
       <div className="hidden items-center gap-2 md:flex">
-        <TemplatePickerSegmented />
+        <TemplatePicker />
         <ToolsMenu fileRef={fileRef} />
         <ExportButton compact />
       </div>
@@ -150,7 +150,7 @@ function ToolsMenu({
         <div className="mb-1">
           <SectionLabel>Template</SectionLabel>
           <div className="px-1 pb-1">
-            <TemplatePickerSegmented />
+            <TemplatePicker />
           </div>
           <div className="mx-2 my-1.5 h-px bg-neutral-100" aria-hidden />
         </div>

@@ -80,18 +80,16 @@ export function ProjectEntryAi({ projectId }: ProjectEntryAiProps) {
           </Button>
         </div>
 
-        <p className="mb-1.5 flex items-start gap-1.5 text-[11px] leading-snug text-neutral-500">
+        <p
+          className={`mb-1.5 flex items-start gap-1.5 text-[11px] leading-snug ${
+            hasSupporting ? 'text-neutral-500' : 'text-amber-700'
+          }`}
+        >
           <Info className="mt-0.5 h-3 w-3 shrink-0" aria-hidden />
-          Let AI help you describe this project clearly, using your skills and tech stack for extra
-          context.
+          {hasSupporting
+            ? 'Describes the project from your skills and tech stack.'
+            : "Add some skills or experience first — that's what it uses for context."}
         </p>
-        {!hasSupporting && (
-          <p className="mb-1.5 flex items-start gap-1.5 text-[11px] leading-snug text-amber-700">
-            <Info className="mt-0.5 h-3 w-3 shrink-0" aria-hidden />
-            Add some skills or experience first — the AI uses them to describe your project with the
-            right tech context.
-          </p>
-        )}
 
         <AutoGrowTextarea
           aria-label="Project description"

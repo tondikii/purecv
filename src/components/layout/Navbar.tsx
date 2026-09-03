@@ -4,6 +4,8 @@ import { useState } from 'react'
 
 import { BuilderToolbar } from '../../features/builder/builder-toolbar'
 
+import logo from '../../assets/logo.png'
+
 export function Navbar() {
   const { pathname } = useLocation()
   const isBuilder = pathname === '/builder'
@@ -27,12 +29,14 @@ export function Navbar() {
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6 xl:max-w-7xl 2xl:max-w-[1480px]">
         <Link
           to="/"
-          className="group flex items-center gap-2 font-bold tracking-tight text-neutral-900"
+          className="group flex items-center gap-1 font-bold tracking-tight text-neutral-900"
         >
-          <span className="flex h-7 w-7 items-center justify-center rounded-md bg-neutral-900 text-xs font-bold text-white transition-colors group-hover:bg-neutral-700">
-            PC
-          </span>
-          PureCV
+          <img
+            src={logo}
+            alt="Prosume logo"
+            className="h-10 w-10 rounded-md transition-transform group-hover:scale-105"
+          />
+          <span className="text-xl">Prosume</span>
         </Link>
 
         {isBuilder && <BuilderToolbar />}

@@ -35,7 +35,7 @@ test.describe('preview pagination', () => {
     await page.getByRole('menuitem', { name: /Import JSON/ }).click()
     const chooser = await chooserPromise
     await chooser.setFiles({
-      name: 'purecv-backup.json',
+      name: 'prosume-backup.json',
       mimeType: 'application/json',
       buffer: Buffer.from(JSON.stringify(long)),
     })
