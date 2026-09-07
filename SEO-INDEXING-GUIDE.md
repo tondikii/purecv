@@ -135,6 +135,29 @@ Polanya sama untuk keduanya: daftar → verifikasi (file/meta tag) → submit `s
 
 ---
 
+## 4.5 Daftar Target Keyword SEO (sumber: `src/lib/seo.ts` & `AGENTS.md`)
+
+Gunakan bagian ini untuk tes satu per satu. Setiap keyword harus muncul di hasil pencarian (`site:prosume-ai.web.app`) atau setidaknya di snapshot/index halaman utama.
+
+| No  | Keyword / Frasa                   | Sumber (`seo.ts`)                                         | Lokasi tag / elemen                      |
+| --- | --------------------------------- | --------------------------------------------------------- | ---------------------------------------- |
+| 1   | `Prosume`                         | `title`, `jsonLd.name`, `og.title`, `twitter.title`       | `<title>`, JSON-LD, OG, Twitter          |
+| 2   | `free resume builder`             | `title`, `description`, `jsonLd.featureList`, `AGENTS.md` | `<title>`, `<meta description>`, JSON-LD |
+| 3   | `CV maker`                        | `title`, `description`, `jsonLd.featureList`              | `<title>`, `<meta description>`, JSON-LD |
+| 4   | `CV builder`                      | `description`, `jsonLd.featureList`                       | `<meta description>`, JSON-LD            |
+| 5   | `resume maker`                    | `jsonLd.featureList`, `AGENTS.md`                         | JSON-LD                                  |
+| 6   | `offline resume builder`          | `title`, `jsonLd.featureList`, `AGENTS.md`                | `<title>`, JSON-LD                       |
+| 7   | `ATS-ready templates`             | `jsonLd.featureList`, `AGENTS.md`                         | JSON-LD                                  |
+| 8   | `no account` / `needs no account` | `description`, `jsonLd.featureList`                       | `<meta description>`, JSON-LD            |
+| 9   | `privacy-first`                   | `jsonLd.featureList`, `AGENTS.md`                         | JSON-LD                                  |
+| 10  | `ATS-friendly resume maker`       | `description`                                             | `<meta description>`                     |
+| 11  | `resume builder no account`       | `AGENTS.md` §9                                            | Target pencarian                         |
+| 12  | `privacy resume builder`          | `AGENTS.md` §9                                            | Target pencarian                         |
+
+> **Catatan tes:** Buka `https://prosume-ai.web.app/`, lalu di Google Search Console → URL Inspection → ketik URL utama, kemudian periksa snapshot rendered. Keyword di atas harus terlihat di teks halaman (judul, deskripsi, atau FAQ). Untuk tes manual di Google: ketik `"free resume builder" "prosume"` atau `site:prosume-ai.web.app`.
+
+---
+
 ## 4. Aturan kunci yang sudah terpasang di repo (jangan diubah sembarangan)
 
 - ✅ Landing `/` → `index, follow` (meta robots + canonical `https://prosume-ai.web.app/`)
