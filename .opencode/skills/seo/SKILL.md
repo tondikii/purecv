@@ -10,7 +10,7 @@ Load this skill for any task touching `src/lib/seo.ts`, `src/features/landing/**
 
 ### 2. Keyword Targeting (natural, not stuffed)
 
-Primary: "free resume builder", "offline resume builder", "ATS resume builder", "resume builder no account", "privacy resume builder"
+Primary: "free resume builder", "offline resume builder", "ATS resume builder", "resume builder no account", "privacy resume builder", "CV maker", "CV builder", "resume maker". Live host is `https://prosume-ai.web.app` (T-56) — every canonical/OG/sitemap/robots URL must point there.
 
 - `<title>` 50–60 chars, primary keyword near front: e.g., `"Prosume — Free, Offline Resume Builder That Stays on Your Device"` (~60 chars)
 - `<meta name="description">` 140–160 chars, includes 1–2 secondary keywords + benefit: e.g., `"Build an ATS-ready resume in minutes. Prosume runs entirely in your browser — no account, no uploads, works offline. Free forever."`

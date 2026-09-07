@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /builder
-Sitemap: https://prosume.app/sitemap.xml
+Sitemap: https://prosume-ai.web.app/sitemap.xml

@@ -18,7 +18,7 @@ import type { ReactNode } from 'react'
 import { demoResume, loadDemoResume } from '../../data/demoResume'
 import { ResponsivePaper } from '../../components/ui/responsive-paper'
 import { AtsCleanPreview } from '../../templates/ats-clean/AtsCleanPreview'
-import { seoConfig } from '../../lib/seo'
+import { seoConfig, faqItems } from '../../lib/seo'
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1]
 
@@ -103,20 +103,7 @@ const AI_FEATURES = [
   },
 ]
 
-const FAQ = [
-  {
-    q: 'Will my resume get through ATS?',
-    a: "One column of real, selectable text. No tables, no images, no text-as-picture — that's exactly what scanners expect.",
-  },
-  {
-    q: 'How does the AI writing work?',
-    a: 'A suggestion shows up in the form and you decide — keep it or discard it. Nothing changes until you accept.',
-  },
-  {
-    q: 'Where is my data stored?',
-    a: "In your browser's IndexedDB, same as your other site data. Nothing syncs to a server, and you can export a JSON backup any time.",
-  },
-]
+// FAQ copy lives in seo.ts so the on-page FAQ and the FAQPage JSON-LD never drift.
 
 export function Landing() {
   useEffect(() => {
@@ -145,6 +132,8 @@ export function Landing() {
     setOg('og:description', seoConfig.og.description)
     setOg('og:image', seoConfig.og.image)
     setOg('og:url', seoConfig.og.url)
+    setOg('og:locale', seoConfig.og.locale)
+    setOg('og:site_name', seoConfig.og.siteName)
     const canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null
     if (canonical) canonical.href = seoConfig.canonical
   }, [])
@@ -273,7 +262,7 @@ export function Landing() {
             How it works
           </p>
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-neutral-900 md:text-4xl xl:text-[40px]">
-            Three steps
+            Build a CV in three steps
           </h2>
         </Reveal>
 
@@ -305,7 +294,7 @@ export function Landing() {
               Why Prosume
             </p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-neutral-900 md:text-4xl xl:text-[40px]">
-              The essentials
+              Works offline, stays on your device
             </h2>
           </Reveal>
 
@@ -361,7 +350,7 @@ export function Landing() {
           </h2>
         </Reveal>
         <div className="mt-10 space-y-3">
-          {FAQ.map((f, i) => (
+          {faqItems.map((f, i) => (
             <Reveal key={f.q} delay={i * 0.06}>
               <div className="rounded-xl border border-neutral-200 bg-white p-5 transition-colors hover:border-neutral-300">
                 <h3 className="text-sm font-semibold text-neutral-900">{f.q}</h3>

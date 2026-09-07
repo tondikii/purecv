@@ -14,7 +14,7 @@ export default defineConfig({
       manifest: {
         name: 'Prosume',
         short_name: 'Prosume',
-        description: 'Free, offline resume builder that stays on your device',
+        description: 'Free, offline CV maker and resume builder that stays on your device',
         theme_color: '#111827',
         background_color: '#ffffff',
         display: 'standalone',
@@ -36,5 +36,9 @@ export default defineConfig({
     setupFiles: ['./src/test/setup.ts'],
     include: ['src/**/*.{test,spec}.{ts,tsx}', 'tests/unit/**/*.{test,spec}.{ts,tsx}'],
     exclude: ['tests/e2e/**/*', 'node_modules/**', 'dist/**'],
+    // Default 5s per-test timeout flakes when parallel workers saturate the
+    // CPU; the heaviest form test (12 sequential user events) takes ~3.5s alone
+    // but >10s under full-suite contention, e.g. experience.test.tsx.
+    testTimeout: 30_000,
   },
 })
