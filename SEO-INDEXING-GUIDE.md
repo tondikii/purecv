@@ -147,7 +147,7 @@ Polanya sama untuk keduanya: daftar → verifikasi (file/meta tag) → submit `s
 
 ## 5. Checklist penyelesaian
 
-- [ ] `https://prosume-ai.web.app/` terbuka (HTTP 200)
+- [x] `https://prosume-ai.web.app/` terbuka (HTTP 200)
 - [ ] Verifikasi GSC sukses (URL prefix)
 - [ ] Sitemap ter-submit dan berstatus _Success_ di GSC
 - [ ] URL Inspection: `/` berstatus **Indexed** (minimal _Crawled_)
