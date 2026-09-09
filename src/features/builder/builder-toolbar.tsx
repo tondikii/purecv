@@ -149,8 +149,8 @@ function ToolsMenu({
       {mobile && (
         <div className="mb-1">
           <SectionLabel>Template</SectionLabel>
-          <div className="px-1 pb-1">
-            <TemplatePicker />
+          <div className="w-full px-1 pb-1">
+            <TemplatePicker className="w-full" />
           </div>
           <div className="mx-2 my-1.5 h-px bg-neutral-100" aria-hidden />
         </div>

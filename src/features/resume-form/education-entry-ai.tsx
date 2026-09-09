@@ -45,7 +45,7 @@ export function EducationEntryAi({ educationId }: EducationEntryAiProps) {
 
   return (
     <div>
-      <div className="mb-1.5 flex items-center justify-between gap-2">
+      <div className="mb-1.5 hidden items-center justify-between gap-2 md:flex">
         <p className="text-xs font-medium text-neutral-900">Achievements</p>
         <div className="flex items-center gap-2">
           <span className="text-[11px] text-neutral-400">
@@ -71,7 +71,7 @@ export function EducationEntryAi({ educationId }: EducationEntryAiProps) {
       </div>
 
       <p
-        className={`mb-1.5 flex items-start gap-1.5 text-[11px] leading-snug ${
+        className={`mb-1.5 hidden items-start gap-1.5 text-[11px] leading-snug md:flex ${
           hasSupporting ? 'text-neutral-500' : 'text-amber-700'
         }`}
       >
@@ -112,7 +112,7 @@ export function EducationEntryAi({ educationId }: EducationEntryAiProps) {
                 type="button"
                 onClick={() => removeBullet(entry.id, idx)}
                 aria-label={`Remove achievement ${idx + 1}`}
-                className="absolute right-1 top-1 flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-sm text-neutral-300 opacity-0 transition-all hover:bg-red-50 hover:text-red-700 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 group-hover:opacity-100"
+                className="absolute right-1 top-1 flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-sm text-neutral-400 transition-all hover:bg-red-50 hover:text-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 md:opacity-0 md:focus-visible:opacity-100 md:group-hover:opacity-100"
               >
                 <Trash2 className="h-3.5 w-3.5" />
               </button>

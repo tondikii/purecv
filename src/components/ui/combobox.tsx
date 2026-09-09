@@ -89,7 +89,7 @@ export function ComboBox({
             "forgot to call getMenuProps" warning. */}
         <ul
           {...getMenuProps({
-            className: `absolute left-0 right-0 top-full z-50 mt-1 max-h-64 overflow-auto rounded-sm border border-neutral-200 bg-white shadow-[0_8px_24px_-12px_rgba(0,0,0,0.2)] ${
+            className: `absolute left-0 right-0 top-full z-50 mt-1 max-h-64 overflow-auto rounded-sm bg-white shadow-[0_8px_24px_-12px_rgba(0,0,0,0.2)] ${
               isOpen && filtered.length > 0 ? 'py-1' : 'pointer-events-none'
             }`,
           })}
